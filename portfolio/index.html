@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Websites, AI assistants and marketing for small businesses by Muhammad Fahad Asad. Packages, prices, a sample assistant and recent work.">
+<meta property="og:title" content="Fahad Asad | Websites, AI Assistants and Marketing">
+<meta property="og:description" content="A new website and an AI assistant that answers your customers, day and night. Packages and prices inside.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.jpg">
+<title>Fahad Asad | Websites, AI Assistants and Marketing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow reading column, wide bands for work and prices, cobalt used only for actions and the recommended plan */
+:root{
+  --bg:#F2F5F3; --surface:#FFFFFF; --sunk:#E6ECE8; --fg:#13201B; --muted:#55645E; --line:#D3DCD7;
+  --accent:#2B54E0; --accent-fg:#FFFFFF; --accent-soft:#E3E9FF; --ok:#1F7A4D;
+  --display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body:"Figtree", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1412; --surface:#151D1A; --sunk:#1B2521; --fg:#E5ECE8; --muted:#9AA9A2; --line:#2A3631;
+  --accent:#7D9BFF; --accent-fg:#0B1020; --accent-soft:#1D2747; --ok:#5FD39A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1412; --surface:#151D1A; --sunk:#1B2521; --fg:#E5ECE8; --muted:#9AA9A2; --line:#2A3631;
+  --accent:#7D9BFF; --accent-fg:#0B1020; --accent-soft:#1D2747; --ok:#5FD39A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:72px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1;margin:0}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.15rem;color:var(--muted);max-width:60ch}
+a{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--accent);font:600 1rem var(--body);cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-fg)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.head{display:flex;flex-direction:column;gap:14px;margin-bottom:36px}
+
+/* hero */
+.hero{padding-block:56px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:56px}
+.mark{font-family:var(--display);font-weight:800;font-size:1.1rem}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted)}
+.avail i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lede{margin-top:20px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:48px}
+.facts div{background:var(--surface);padding:16px 18px}
+.facts b{display:block;font-family:var(--display);font-size:1.3rem}
+.facts span{font-size:.88rem;color:var(--muted)}
+
+/* work */
+.band{background:var(--sunk)}
+.work{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.browser{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(0,0,0,.35);text-decoration:none;color:inherit;display:block}
+.browser .bar{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.browser .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.browser .bar span{margin-left:10px}
+.shot{aspect-ratio:16/10;max-width:100%;position:relative;background:
+  radial-gradient(120% 90% at 20% 10%, #3a2a22 0%, #1c1512 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;color:#F6EFE7}
+.shot .nav{position:absolute;top:18px;left:24px;right:24px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:.7rem;opacity:.8}
+.shot .t{font-family:var(--display);font-size:clamp(1.4rem,3.4vw,2.2rem);font-weight:800}
+.shot .s{font-size:.9rem;opacity:.85}
+.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.play::after{content:"";border-left:18px solid #1c1512;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.browser:hover .play{transform:translate(-50%,-50%) scale(1.06)}
+.work ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.work li{display:flex;gap:10px}
+.work li::before{content:"✓";color:var(--ok);font-weight:700}
+
+/* demo */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.chat header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.chat header .av{width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-family:var(--display)}
+.chat header small{display:block;color:var(--muted);font-size:.8rem}
+.tag{margin-left:auto;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--sunk);color:var(--muted)}
+.log{padding:16px;display:flex;flex-direction:column;gap:10px;min-height:290px;max-height:380px;overflow-y:auto}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:.95rem}
+.msg.bot{background:var(--sunk);border-bottom-left-radius:4px}
+.msg.me{background:var(--accent);color:var(--accent-fg);align-self:flex-end;border-bottom-right-radius:4px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px;border-top:1px solid var(--line)}
+.quick button{font:500 .88rem var(--body);padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.quick button:hover{border-color:var(--accent);color:var(--accent)}
+.can{display:grid;gap:14px;margin-top:22px}
+.can div{display:grid;grid-template-columns:28px 1fr;gap:10px}
+.can b{font-family:var(--mono);color:var(--accent);font-weight:500}
+.note{margin-top:20px;font-size:.9rem;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+
+/* pricing */
+.cur{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:var(--surface);gap:2px}
+.cur button{font:600 .9rem var(--body);border:0;background:transparent;color:var(--muted);padding:7px 14px;border-radius:999px;cursor:pointer}
+.cur button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.plan.rec{border:2px solid var(--accent);position:relative}
+.plan.rec::before{content:"Most picked";position:absolute;top:-12px;left:22px;background:var(--accent);color:var(--accent-fg);font:600 .75rem var(--body);padding:3px 10px;border-radius:999px}
+.plan .who{color:var(--muted);font-size:.93rem}
+.price{display:flex;flex-direction:column;gap:2px;font-variant-numeric:tabular-nums}
+.price .big{font-family:var(--display);font-weight:800;font-size:2.2rem;line-height:1}
+.price .big small{font-size:.95rem;font-weight:500;color:var(--muted);font-family:var(--body)}
+.price .then{font-size:.92rem;color:var(--muted)}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:.95rem}
+.plan li{display:grid;grid-template-columns:18px 1fr;gap:6px}
+.plan li::before{content:"✓";color:var(--ok);font-weight:700}
+.plan .btn{margin-top:auto;justify-content:center}
+
+.sub{margin-top:64px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;min-width:640px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.95rem}
+th{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+td b{font-family:var(--display);font-size:1.05rem}
+td .d{display:block;color:var(--muted);font-size:.86rem}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.extras div{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface)}
+.extras b{display:block;font-family:var(--display);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.extras span{color:var(--muted);font-size:.9rem}
+.fine{margin-top:16px;color:var(--muted);font-size:.88rem}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.steps div{border-top:2px solid var(--fg);padding-top:14px;counter-increment:s}
+.steps div::before{content:"Step " counter(s);font-family:var(--mono);font-size:.75rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.steps h3{margin:6px 0 6px}
+.steps p{color:var(--muted);font-size:.95rem}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:760px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 18px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:10px;color:var(--muted)}
+
+/* contact */
+.contact{background:var(--fg);color:var(--bg)}
+.contact .lede{color:color-mix(in srgb,var(--bg) 70%,var(--fg))}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.cbox{border:1px solid color-mix(in srgb,var(--bg) 25%,var(--fg));border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cbox .eyebrow{color:color-mix(in srgb,var(--bg) 60%,var(--fg))}
+.cbox .v{font-family:var(--display);font-size:1.15rem;font-weight:700;overflow-wrap:anywhere;user-select:all}
+.cbox button{align-self:flex-start;font:600 .85rem var(--body);background:var(--bg);color:var(--fg);border:0;padding:7px 12px;border-radius:999px;cursor:pointer}
+footer{padding-block:28px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:860px){
+  .work,.demo{grid-template-columns:1fr}
+  .plans,.extras,.cards{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  section{padding-block:56px}
+}
+@media (max-width:460px){.steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.msg{animation:in .25s ease-out}@keyframes in{from{transform:translateY(4px)}to{transform:none}}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="top">
+      <span class="mark">Fahad Asad</span>
+      <span class="avail"><i></i>Taking new projects · replies within 24 hours</span>
+    </div>
+    <p class="eyebrow">Websites · AI assistants · Marketing</p>
+    <h1 style="margin-top:14px">A new website and an <em>AI assistant</em> that answers your customers, day and night.</h1>
+    <p class="lede">I'm Muhammad Fahad Asad, a web designer and AI assistant builder based in Ancona, Italy. I build fast, mobile-friendly sites for small businesses, connect an assistant that answers calls and chats and takes bookings, and help you get found online. I work remotely with clients in the US, UK and Europe.</p>
+    <div class="cta">
+      <a class="btn primary" href="#prices">See packages and prices</a>
+      <a class="btn ghost" href="#contact">Book a free 15-minute call</a>
+    </div>
+    <div class="facts">
+      <div><b>~1 week</b><span>from go-ahead to a live site</span></div>
+      <div><b>24/7</b><span>your AI assistant never closes</span></div>
+      <div><b>Free mock-up</b><span>before you pay anything</span></div>
+      <div><b>EN · IT</b><span>English and Italian</span></div>
+    </div>
+  </header>
+</div>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Recent work</p>
+      <h2>A website for a bistro in Italy</h2>
+    </div>
+    <div class="work">
+      <a class="browser" href="https://drive.google.com/file/d/1bKZO3XcnaiDJxayZ0mEvNPa90syqlJb4/view" target="_blank" rel="noopener">
+        <div class="bar"><i></i><i></i><i></i><span>Gnaoo Gatti Bistrot · Ancona</span></div>
+        <div class="shot">
+          <div class="nav"><span>MENU</span><span>BOOK A TABLE</span></div>
+          <div class="play" aria-hidden="true"></div>
+          <div class="t">Gnaoo Gatti Bistrot</div>
+          <div class="s">Watch the site preview video ↗</div>
+        </div>
+      </a>
+      <div>
+        <p>A full website for Gnaoo Gatti Bistrot in Ancona: menu, photos, opening hours, location and a clear way to get in touch, designed to look good and load fast on a phone, where most diners find a restaurant.</p>
+        <ul>
+          <li>Mobile-first design that matches the venue's look</li>
+          <li>Menu and opening hours easy to find in one tap</li>
+          <li>Map, phone and contact links on every page</li>
+          <li>Set up so Google can read and show the business</li>
+        </ul>
+        <p class="note">Tap the preview to watch the walkthrough video. I build sites like this for shops, restaurants, clinics, salons and trades.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap demo">
+    <div>
+      <p class="eyebrow">AI assistant</p>
+      <h2 style="margin-top:14px">Try a sample assistant</h2>
+      <p class="lede" style="margin-top:16px">This is a working sample for an example clinic, so you can see how an assistant on your own site would talk to customers. Yours is trained on your business: your services, prices, hours and booking rules.</p>
+      <div class="can">
+        <div><b>→</b><span>Answers phone calls, website chat and WhatsApp, in many languages</span></div>
+        <div><b>→</b><span>Takes bookings and enquiries when you're busy or closed</span></div>
+        <div><b>→</b><span>Hands over to you when a customer wants a person</span></div>
+        <div><b>→</b><span>Sends you a summary of every conversation</span></div>
+      </div>
+      <p class="note">Sample only: "Harbour Smile Clinic" is a made-up business. Ask me for a live test call to hear the voice version.</p>
+    </div>
+    <div class="chat" aria-label="Sample AI assistant chat">
+      <header>
+        <span class="av">H</span>
+        <div><b>Harbour Smile Clinic</b><small>Assistant · usually replies instantly</small></div>
+        <span class="tag">Sample</span>
+      </header>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="quick" id="quick"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prices">
+  <div class="wrap">
+    <div class="head" style="flex-direction:row;justify-content:space-between;align-items:end;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:620px">
+        <p class="eyebrow">Packages and prices</p>
+        <h2>Pick a package, or build your own</h2>
+        <p class="lede">Clear prices, no long contracts. The first month of any AI assistant is free when you get a website with me.</p>
+      </div>
+      <div class="cur" role="group" aria-label="Currency">
+        <button type="button" data-c="usd" aria-pressed="true">$ USD</button>
+        <button type="button" data-c="gbp" aria-pressed="false">£ GBP</button>
+        <button type="button" data-c="eur" aria-pressed="false">€ EUR</button>
+      </div>
+    </div>
+
+    <div class="plans">
+      <article class="plan">
+        <div><h3>Complete Growth</h3><p class="who">Website, voice assistant and monthly marketing, all handled for you.</p></div>
+        <div class="price"><span class="big" data-p="growthUp"></span><span class="then" data-p="growthMo"></span></div>
+        <ul>
+          <li>Everything in Website + Assistant</li>
+          <li>Voice assistant answers your phone, 150 minutes a month</li>
+          <li>Google Business profile set up and kept fresh</li>
+          <li>Monthly posts, small site updates and a short report</li>
+          <li>Local SEO: get found for "near me" searches</li>
+        </ul>
+        <a class="btn ghost" href="#contact">Ask about Complete Growth</a>
+      </article>
+      <article class="plan rec">
+        <div><h3>Website + Assistant</h3><p class="who">A new site with a chat assistant that answers questions and takes bookings.</p></div>
+        <div class="price"><span class="big" data-p="siteAiUp"></span><span class="then" data-p="siteAiMo"></span></div>
+        <ul>
+          <li>Everything in Website</li>
+          <li>AI chat assistant on your site and WhatsApp</li>
+          <li>Trained on your services, prices and hours</li>
+          <li>Bookings and enquiries sent straight to you</li>
+          <li>First month of the assistant free</li>
+        </ul>
+        <a class="btn primary" href="#contact">Start with this package</a>
+      </article>
+      <article class="plan">
+        <div><h3>Website</h3><p class="who">A fast, modern website that turns visitors into customers.</p></div>
+        <div class="price"><span class="big" data-p="siteUp"></span><span class="then">one-off · can be split into 3 payments</span></div>
+        <ul>
+          <li>Up to 5 pages, designed for phones first</li>
+          <li>Contact, map, booking or order buttons</li>
+          <li>Basic SEO and Google setup</li>
+          <li>Live in about a week</li>
+          <li>Free mock-up before you commit</li>
+        </ul>
+        <a class="btn ghost" href="#contact">Get a free mock-up</a>
+      </article>
+    </div>
+
+    <div class="sub">
+      <div class="head" style="margin-bottom:20px">
+        <p class="eyebrow">AI assistant plans</p>
+        <h3 style="font-size:1.6rem">Already have a website? Add an assistant on its own.</h3>
+      </div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Plan</th><th>Best for</th><th>Setup</th><th>Monthly</th><th>Included</th></tr></thead>
+          <tbody>
+            <tr><td><b>Chat Assistant</b></td><td>Website chat and WhatsApp<span class="d">Answers FAQs, takes bookings and enquiries</span></td><td data-p="chatSetup"></td><td data-p="chatMo"></td><td>Unlimited chats on 1 website and 1 WhatsApp number</td></tr>
+            <tr><td><b>Voice Starter</b></td><td>Answering your phone<span class="d">Picks up every call, books, takes messages</span></td><td data-p="vsSetup"></td><td data-p="vsMo"></td><td>150 call minutes, 1 assistant, 1 number<span class="d" data-p="vsExtra"></span></td></tr>
+            <tr><td><b>Voice Pro</b></td><td>Busy businesses<span class="d">Inbound calls plus follow-up and reminder calls</span></td><td data-p="vpSetup"></td><td data-p="vpMo"></td><td>700 call minutes, up to 3 assistants, outbound campaigns<span class="d" data-p="vpExtra"></span></td></tr>
+            <tr><td><b>Custom</b></td><td>Multiple locations or high call volume</td><td>Quote</td><td>Quote</td><td>Minutes, languages and integrations to fit</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="extras">
+        <div><b data-p="hourly"></b><span>Hourly rate for changes, extra pages or one-off jobs</span></div>
+        <div><b data-p="mkt"></b><span>Monthly marketing on its own: Google profile, posts, local SEO</span></div>
+        <div><b>2 months free</b><span>when you pay any monthly plan yearly</span></div>
+      </div>
+      <p class="fine">Prices are starting prices for a typical small business and exclude any local taxes. Domain and hosting are quoted at cost. Monthly plans can be cancelled with 30 days' notice.</p>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">How it works</p><h2>From first call to live in about a week</h2></div>
+    <div class="steps">
+      <div><h3>Free 15-minute call</h3><p>You tell me what you want more of: calls, bookings or orders.</p></div>
+      <div><h3>Free mock-up</h3><p>I send a design of your new homepage. You pay nothing until you like it.</p></div>
+      <div><h3>Build and train</h3><p>I build the site and teach the assistant your services, prices and hours.</p></div>
+      <div><h3>Go live</h3><p>Your site and assistant go live. I stay on hand for changes and support.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Questions</p><h2>Good to know</h2></div>
+    <div class="faq">
+      <details><summary>Do we need to meet in person?</summary><p>No. Everything happens over email, WhatsApp and video calls, so I can work with you wherever you are.</p></details>
+      <details><summary>Will the AI assistant say wrong things to my customers?</summary><p>It only answers from the information you approve. When it isn't sure, or a customer asks for a person, it passes the conversation to you.</p></details>
+      <details><summary>What if I go over my call minutes?</summary><p>Extra minutes are billed at the rate shown in your plan. I'll tell you if you're regularly going over, so we can move you to a plan that costs less per minute.</p></details>
+      <details><summary>Can I pay in parts?</summary><p>Yes. The website can be split into 3 payments.</p></details>
+      <details><summary>Who owns the website?</summary><p>You do. Your domain, content and site are yours.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow" style="color:inherit;opacity:.7">Contact</p>
+    <h2 style="margin-top:14px">Let's talk about your business</h2>
+    <p class="lede" style="margin-top:16px">Send a message with your business name and website (if you have one). I'll reply within 24 hours with a few ideas and a time for a free call.</p>
+    <div class="cards">
+      <div class="cbox"><span class="eyebrow">Email</span><span class="v" id="email">m.fahadasadshaikh@gmail.com</span><button type="button" data-copy="email">Copy email</button></div>
+      <div class="cbox"><span class="eyebrow">WhatsApp</span><span class="v" id="wa">+39 350 932 9662</span><button type="button" data-copy="wa">Copy number</button></div>
+      <div class="cbox"><span class="eyebrow">Based in</span><span class="v">Ancona, Italy</span><span style="opacity:.75;font-size:.9rem">Working remotely with clients worldwide</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><footer>© 2026 Muhammad Fahad Asad · Websites, AI assistants and marketing for small businesses · <a href="../">More of my work</a></footer></div>
+
+<script>
+(function(){
+  var P={
+    usd:{s:"$",site:299,chatSetup:149,chatMo:39,vsSetup:199,vsMo:99,vsX:"0.30",vpSetup:299,vpMo:249,vpX:"0.25",mkt:199,hr:35},
+    gbp:{s:"£",site:249,chatSetup:129,chatMo:35,vsSetup:169,vsMo:85,vsX:"0.26",vpSetup:259,vpMo:215,vpX:"0.22",mkt:169,hr:30},
+    eur:{s:"€",site:290,chatSetup:149,chatMo:39,vsSetup:199,vsMo:99,vsX:"0.30",vpSetup:299,vpMo:249,vpX:"0.25",mkt:199,hr:32}
+  };
+  function set(k,html){document.querySelectorAll('[data-p="'+k+'"]').forEach(function(e){e.innerHTML=html})}
+  function render(c){
+    var p=P[c],s=p.s;
+    set("siteUp",s+p.site+" <small>from</small>");
+    set("siteAiUp",s+(p.site+p.chatSetup)+" <small>from, one-off</small>");
+    set("siteAiMo","then "+s+p.chatMo+"/month for the assistant, first month free");
+    set("growthUp",s+(p.site+p.vsSetup)+" <small>from, one-off</small>");
+    set("growthMo","then "+s+(p.vsMo+p.mkt)+"/month for voice assistant and marketing, first assistant month free");
+    set("chatSetup",s+p.chatSetup); set("chatMo",s+p.chatMo);
+    set("vsSetup",s+p.vsSetup); set("vsMo",s+p.vsMo); set("vsExtra","Extra minutes "+s+p.vsX+" each");
+    set("vpSetup",s+p.vpSetup); set("vpMo",s+p.vpMo); set("vpExtra","Extra minutes "+s+p.vpX+" each");
+    set("hourly",s+p.hr+"/hour"); set("mkt",s+p.mkt+"/month");
+    document.querySelectorAll(".cur button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.c===c?"true":"false")});
+    try{localStorage.setItem("cur",c)}catch(e){}
+  }
+  var start="usd";
+  try{var saved=localStorage.getItem("cur");if(P[saved])start=saved;else{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";if(tz==="Europe/London")start="gbp";else if(tz.indexOf("Europe/")===0)start="eur";}}catch(e){}
+  render(start);
+  document.querySelectorAll(".cur button").forEach(function(b){b.addEventListener("click",function(){render(b.dataset.c)})});
+
+  document.querySelectorAll("[data-copy]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var el=document.getElementById(b.dataset.copy),t=el.textContent,label=b.textContent;
+      function done(){b.textContent="Copied";setTimeout(function(){b.textContent=label},1600)}
+      function fallback(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected, press copy"}
+      try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
+    });
+  });
+
+  var log=document.getElementById("log"),quick=document.getElementById("quick");
+  var flow={
+    start:{bot:"Hi! I'm the Harbour Smile Clinic assistant. I can help with opening hours, prices or booking a check-up. What do you need?",opts:["hours","price","book","human"]},
+    hours:{me:"When are you open?",bot:"We're open Monday to Friday 8:30–18:30 and Saturday 9:00–13:00. We're closed on Sundays. Would you like to book a visit?",opts:["book","price"]},
+    price:{me:"How much is a check-up?",bot:"A check-up with a clean is $95 and takes about 40 minutes. New patients get a free X-ray on their first visit.",opts:["book","hours"]},
+    book:{me:"I'd like to book a check-up",bot:"Great. The next free slots are Thursday at 10:00 or 16:30, or Friday at 11:15. Which works for you?",opts:["slot","human"]},
+    slot:{me:"Thursday at 16:30 please",bot:"You're booked for Thursday at 16:30. I've sent a confirmation by text, and you'll get a reminder the day before. Anything else?",opts:["restart"]},
+    human:{me:"Can I talk to a person?",bot:"Of course. I've sent your request to the front desk, and someone will call you back within the hour. You can also call us directly during opening hours.",opts:["restart"]},
+    restart:{me:"Start over",reset:true}
+  };
+  var labels={hours:"Opening hours",price:"Check-up price",book:"Book a check-up",slot:"Thursday 16:30",human:"Talk to a person",restart:"Start over"};
+  function bubble(cls,t){var d=document.createElement("div");d.className="msg "+cls;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+  function show(k){
+    var n=flow[k];
+    if(n.reset){log.innerHTML="";show("start");return}
+    if(n.me)bubble("me",n.me);
+    quick.innerHTML="";
+    setTimeout(function(){bubble("bot",n.bot);
+      (n.opts||[]).forEach(function(o){var b=document.createElement("button");b.type="button";b.textContent=labels[o];b.addEventListener("click",function(){show(o)});quick.appendChild(b)});
+    },n.me?450:0);
+  }
+  show("start");
+})();
+</script>
+
+</body>
+</html>

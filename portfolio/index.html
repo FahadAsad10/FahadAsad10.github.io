@@ -3,424 +3,918 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Websites, AI assistants and marketing for small businesses by Muhammad Fahad Asad. Packages, prices, a sample assistant and recent work.">
-<meta property="og:title" content="Fahad Asad | Websites, AI Assistants and Marketing">
-<meta property="og:description" content="A new website and an AI assistant that answers your customers, day and night. Packages and prices inside.">
-<meta property="og:type" content="website">
-<link rel="icon" href="../favicon.jpg">
 <title>Fahad Asad | Websites, AI Assistants and Marketing</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="description" content="Websites and AI assistants that answer your customers day and night, for small businesses anywhere in the world. Try a live assistant, see prices and book a free call.">
+<meta property="og:title" content="Fahad Asad | Websites, AI Assistants and Marketing">
+<meta property="og:description" content="Try a live AI assistant, drag through a before-and-after redesign, and see what missed calls cost you. Small businesses worldwide.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#07090D">
+<link rel="icon" href="../favicon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one narrow reading column, wide bands for work and prices, cobalt used only for actions and the recommended plan */
 :root{
-  --bg:#F2F5F3; --surface:#FFFFFF; --sunk:#E6ECE8; --fg:#13201B; --muted:#55645E; --line:#D3DCD7;
-  --accent:#2B54E0; --accent-fg:#FFFFFF; --accent-soft:#E3E9FF; --ok:#1F7A4D;
-  --display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
-  --body:"Figtree", "Segoe UI", system-ui, sans-serif;
-  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  --bg:#07090D; --bg2:#0C1017; --card:#111620; --card2:#161C28; --line:#222A38; --line2:#2E3748;
+  --fg:#EEF1F6; --muted:#97A1B3; --dim:#677186;
+  --a1:#7C8CFF; --a2:#4FE3C1; --a3:#FF8A65; --ok:#4FE3C1;
+  --grad:linear-gradient(100deg,#7C8CFF 0%,#4FE3C1 55%,#B8F36B 100%);
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:22px;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0E1412; --surface:#151D1A; --sunk:#1B2521; --fg:#E5ECE8; --muted:#9AA9A2; --line:#2A3631;
-  --accent:#7D9BFF; --accent-fg:#0B1020; --accent-soft:#1D2747; --ok:#5FD39A; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0E1412; --surface:#151D1A; --sunk:#1B2521; --fg:#E5ECE8; --muted:#9AA9A2; --line:#2A3631;
-  --accent:#7D9BFF; --accent-fg:#0B1020; --accent-soft:#1D2747; --ok:#5FD39A; color-scheme:dark}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-section{padding-block:72px}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1;margin:0}
-h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;letter-spacing:-.02em}
-h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;letter-spacing:-.01em}
-h3{font-size:1.25rem;font-weight:700}
-p{margin:0}
-.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.lede{font-size:1.15rem;color:var(--muted);max-width:60ch}
-a{color:var(--accent)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--accent);font:600 1rem var(--body);cursor:pointer}
-.btn.primary{background:var(--accent);color:var(--accent-fg)}
-.btn.ghost{background:transparent;color:var(--accent)}
-.btn:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.head{display:flex;flex-direction:column;gap:14px;margin-bottom:36px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--a2);outline-offset:3px;border-radius:8px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+h1,h2,h3{font-family:var(--display);line-height:1.04;letter-spacing:-.02em;font-weight:800}
+h2{font-size:clamp(2.1rem,5vw,3.6rem)}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--a2)}
+.lede{color:var(--muted);font-size:1.12rem;max-width:620px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+section{position:relative;padding:120px 0}
+@media (max-width:700px){section{padding:84px 0}}
+.head{display:flex;flex-direction:column;gap:16px;margin-bottom:48px;max-width:760px}
+
+/* progress + nav */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:60}
+nav.top{position:fixed;top:12px;left:0;right:0;z-index:50;pointer-events:none}
+nav.top .in{pointer-events:auto;display:flex;align-items:center;gap:18px;justify-content:space-between;background:rgba(12,16,23,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.07);border-radius:999px;padding:9px 9px 9px 20px;max-width:1132px;margin:0 auto}
+@media (max-width:1180px){nav.top .in{margin:0 16px}}
+.logo{font-family:var(--display);font-weight:800;font-size:1.08rem;text-decoration:none;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.logo i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(79,227,193,.6);animation:ping 2.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(79,227,193,.55)}80%,100%{box-shadow:0 0 0 10px rgba(79,227,193,0)}}
+nav.top ul{display:flex;gap:4px;list-style:none}
+nav.top ul a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:.94rem;transition:color .2s,background .2s}
+nav.top ul a:hover,nav.top ul a.on{color:var(--fg);background:rgba(255,255,255,.06)}
+@media (max-width:860px){nav.top ul{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s;will-change:transform;white-space:nowrap}
+.btn.primary{background:var(--fg);color:#090B10}
+.btn.primary:hover{box-shadow:0 10px 40px -8px rgba(124,140,255,.7)}
+.btn.glow{background:var(--grad);color:#06110D}
+.btn.glow:hover{box-shadow:0 12px 44px -6px rgba(79,227,193,.6)}
+.btn.ghost{border:1px solid var(--line2);color:var(--fg)}
+.btn.ghost:hover{background:rgba(255,255,255,.05)}
+.btn.sm{padding:10px 18px;font-size:.92rem}
 
 /* hero */
-.hero{padding-block:56px 40px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:56px}
-.mark{font-family:var(--display);font-weight:800;font-size:1.1rem}
-.avail{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted)}
-.avail i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero .lede{margin-top:20px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:48px}
-.facts div{background:var(--surface);padding:16px 18px}
-.facts b{display:block;font-family:var(--display);font-size:1.3rem}
-.facts span{font-size:.88rem;color:var(--muted)}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:140px 0 80px;overflow:hidden}
+#mesh{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .aur{position:absolute;inset:-20%;z-index:0;background:
+  radial-gradient(40% 40% at 20% 30%,rgba(124,140,255,.22),transparent 70%),
+  radial-gradient(35% 35% at 80% 20%,rgba(79,227,193,.16),transparent 70%),
+  radial-gradient(40% 40% at 60% 90%,rgba(255,138,101,.10),transparent 70%);filter:blur(20px);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(4%,-3%,0) rotate(6deg)}}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
+.hero .wrap>div{min-width:0}
+@media (max-width:980px){.hero .wrap{grid-template-columns:1fr;gap:48px}}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);font-size:.88rem;color:var(--muted);max-width:100%}
+.pill b{background:var(--ok);color:#04130E;border-radius:999px;padding:2px 9px;font-size:.74rem;font-family:var(--mono);font-weight:600;letter-spacing:.04em}
+.pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.9rem);margin:22px 0 24px}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotate(3deg);filter:blur(8px);transition:all .9s cubic-bezier(.2,.8,.2,1)}
+.hero h1.in .w{opacity:1;transform:none;filter:none}
+.hero h1 .rot{display:inline-grid;vertical-align:bottom}
+.rot>span{grid-area:1/1;opacity:0;transform:translateY(60%);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.rot>span.on{opacity:1;transform:none}
+.rot>span.out{opacity:0;transform:translateY(-60%)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:48px}
+.stats div{background:rgba(12,16,23,.85);padding:16px 18px}
+.stats b{display:block;font-family:var(--display);font-size:1.6rem;font-weight:800}
+.stats span{font-size:.84rem;color:var(--muted);line-height:1.35;display:block}
+.stats b span.cnt{display:inline;font-size:inherit;color:inherit;line-height:inherit}
+@media (max-width:600px){.stats{grid-template-columns:1fr 1fr}}
 
-/* work */
-.band{background:var(--sunk)}
-.work{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
-.browser{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(0,0,0,.35);text-decoration:none;color:inherit;display:block}
-.browser .bar{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.75rem;color:var(--muted)}
-.browser .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
-.browser .bar span{margin-left:10px}
-.shot{aspect-ratio:16/10;max-width:100%;position:relative;background:
-  radial-gradient(120% 90% at 20% 10%, #3a2a22 0%, #1c1512 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;color:#F6EFE7}
-.shot .nav{position:absolute;top:18px;left:24px;right:24px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:.7rem;opacity:.8}
-.shot .t{font-family:var(--display);font-size:clamp(1.4rem,3.4vw,2.2rem);font-weight:800}
-.shot .s{font-size:.9rem;opacity:.85}
-.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
-.play::after{content:"";border-left:18px solid #1c1512;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
-.browser:hover .play{transform:translate(-50%,-50%) scale(1.06)}
-.work ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
-.work li{display:flex;gap:10px}
-.work li::before{content:"✓";color:var(--ok);font-weight:700}
+/* phone */
+.phone{position:relative;width:min(340px,100%);margin:0 auto;aspect-ratio:9/18.5;border-radius:46px;padding:12px;background:linear-gradient(160deg,#2a3242,#0d1118);box-shadow:0 50px 120px -30px rgba(124,140,255,.45),inset 0 0 0 1px rgba(255,255,255,.08);transform-style:preserve-3d;transition:transform .2s}
+.phone .scr{height:100%;border-radius:36px;overflow:hidden;background:#0B141A;display:flex;flex-direction:column}
+.phone .wa{display:flex;align-items:center;gap:10px;padding:34px 14px 12px;background:#1F2C34}
+.phone .wa .av{width:36px;height:36px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:800;color:#06110D}
+.phone .wa b{font-size:.92rem;display:block;line-height:1.2}
+.phone .wa small{font-size:.74rem;color:#8FA4AE}
+.phone .msgs{flex:1;padding:14px 10px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.025) 1px,transparent 1.5px) 0 0/18px 18px}
+.bub{max-width:82%;padding:8px 11px;border-radius:12px;font-size:.84rem;line-height:1.4;animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
+.bub.u{align-self:flex-end;background:#005C4B;border-top-right-radius:3px}
+.bub.b{align-self:flex-start;background:#1F2C34;border-top-left-radius:3px}
+.bub small{display:block;text-align:right;font-size:.66rem;color:rgba(255,255,255,.5);margin-top:2px}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.95)}}
+.typing{display:inline-flex;gap:4px;padding:11px 13px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#8FA4AE;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.float-tag{position:absolute;padding:10px 14px;border-radius:14px;background:rgba(17,22,32,.9);border:1px solid var(--line2);font-size:.82rem;backdrop-filter:blur(10px);box-shadow:0 20px 40px -20px #000;animation:bob 5s ease-in-out infinite}
+.float-tag b{display:block;font-family:var(--display);font-size:1.05rem}
+.float-tag.t1{left:-34px;top:16%}.float-tag.t2{right:-30px;bottom:18%;animation-delay:-2.5s}
+@media (max-width:600px){.float-tag.t1{left:-6px}.float-tag.t2{right:-6px}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+/* world marquee */
+.world{padding:0;border-block:1px solid var(--line);background:var(--bg2);overflow:hidden}
+.world .row{display:flex;gap:0;white-space:nowrap;animation:marq 48s linear infinite;width:max-content}
+.world:hover .row{animation-play-state:paused}
+.city{display:inline-flex;align-items:center;gap:10px;padding:18px 28px;border-right:1px solid var(--line);font-size:.95rem;color:var(--muted)}
+.city b{color:var(--fg);font-family:var(--mono);font-weight:500}
+.city .d{width:7px;height:7px;border-radius:50%}
+@keyframes marq{to{transform:translateX(-50%)}}
+.you{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:center;padding:22px 16px;font-size:1rem;color:var(--muted);text-align:center}
+.you b{color:var(--fg)}
 
 /* demo */
-.demo{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.chat{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.chat header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
-.chat header .av{width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-family:var(--display)}
-.chat header small{display:block;color:var(--muted);font-size:.8rem}
-.tag{margin-left:auto;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--sunk);color:var(--muted)}
-.log{padding:16px;display:flex;flex-direction:column;gap:10px;min-height:290px;max-height:380px;overflow-y:auto}
-.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:.95rem}
-.msg.bot{background:var(--sunk);border-bottom-left-radius:4px}
-.msg.me{background:var(--accent);color:var(--accent-fg);align-self:flex-end;border-bottom-right-radius:4px}
-.quick{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px;border-top:1px solid var(--line)}
-.quick button{font:500 .88rem var(--body);padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
-.quick button:hover{border-color:var(--accent);color:var(--accent)}
-.can{display:grid;gap:14px;margin-top:22px}
-.can div{display:grid;grid-template-columns:28px 1fr;gap:10px}
-.can b{font-family:var(--mono);color:var(--accent);font-weight:500}
-.note{margin-top:20px;font-size:.9rem;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+.demo{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
+@media (max-width:980px){.demo{grid-template-columns:1fr}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 18px}
+.tab{padding:10px 16px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);font-weight:600;font-size:.94rem;transition:all .2s}
+.tab[aria-selected="true"]{background:var(--fg);color:#090B10;border-color:var(--fg)}
+.feat{display:grid;gap:12px;margin-top:26px}
+.feat div{display:flex;gap:12px;align-items:flex-start;color:var(--muted)}
+.feat svg{flex:none;margin-top:4px}
+.chatbox{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 40px 100px -40px rgba(124,140,255,.35);display:flex;flex-direction:column;height:600px;max-height:82svh}
+.chatbox header{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);background:var(--card2)}
+.chatbox .av{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;background:rgba(124,140,255,.15)}
+.chatbox header>div:nth-child(2){min-width:0;flex:1}
+.chatbox header b{display:block;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chatbox header small{color:var(--ok);font-size:.8rem;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.chatbox header small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.mode{margin-left:auto;display:flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+.mode button{padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--muted)}
+.mode button[aria-pressed="true"]{background:var(--card2);color:var(--fg)}
+.log{flex:1;overflow-y:auto;padding:20px 18px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.m{max-width:84%;padding:11px 14px;border-radius:18px;font-size:.95rem;line-height:1.45;animation:pop .35s cubic-bezier(.2,.9,.3,1.3);white-space:pre-line}
+.m.u{align-self:flex-end;background:var(--a1);color:#070A18;border-bottom-right-radius:6px}
+.m.b{align-self:flex-start;background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:6px}
+.m .lang{display:block;font-family:var(--mono);font-size:.68rem;color:var(--a2);margin-bottom:4px;letter-spacing:.06em}
+.slots{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;animation:pop .35s}
+.slots button{padding:9px 14px;border-radius:12px;border:1px solid var(--a2);color:var(--a2);font-weight:600;font-size:.9rem;transition:all .2s}
+.slots button:hover{background:var(--a2);color:#06110D}
+.ticket{align-self:flex-start;width:min(300px,90%);border-radius:18px;padding:16px;background:linear-gradient(135deg,rgba(79,227,193,.16),rgba(124,140,255,.16));border:1px solid rgba(79,227,193,.4);animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}
+.ticket .k{font-family:var(--mono);font-size:.72rem;color:var(--a2);letter-spacing:.08em}
+.ticket b{display:block;font-family:var(--display);font-size:1.25rem;margin:4px 0}
+.ticket p{font-size:.86rem;color:var(--muted)}
+.chips{display:flex;gap:8px;padding:0 18px 12px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;padding:8px 13px;border-radius:999px;background:var(--bg);border:1px solid var(--line2);font-size:.85rem;color:var(--muted);transition:all .2s}
+.chips button:hover{color:var(--fg);border-color:var(--a1)}
+form.send{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card2)}
+form.send input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line2);border-radius:999px;padding:13px 18px;color:var(--fg);font:inherit;font-size:16px}
+form.send input:focus{outline:none;border-color:var(--a1)}
+form.send button{width:48px;height:48px;border-radius:50%;background:var(--grad);display:grid;place-items:center;flex:none;transition:transform .2s}
+form.send button:hover{transform:scale(1.06)}
+.voice{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
+.chatbox.v .log,.chatbox.v .chips,.chatbox.v form.send{display:none}
+.chatbox.v .voice{display:flex}
+.orb{width:150px;height:150px;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 30%,#B9C2FF,#7C8CFF 40%,#2B3480 75%);box-shadow:0 0 80px rgba(124,140,255,.5);transition:transform .1s}
+.orb::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(79,227,193,.35);animation:ring 2.4s infinite}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
+.wave{display:flex;gap:4px;align-items:center;height:44px}
+.wave i{width:4px;border-radius:4px;background:var(--a2);height:8px;transition:height .12s}
+.vline{min-height:76px;max-width:420px;font-size:1rem;color:var(--muted)}
+.vline b{color:var(--fg);display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;margin-bottom:4px}
+.note{font-size:.86rem;color:var(--dim);margin-top:14px}
 
-/* pricing */
-.cur{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:var(--surface);gap:2px}
-.cur button{font:600 .9rem var(--body);border:0;background:transparent;color:var(--muted);padding:7px 14px;border-radius:999px;cursor:pointer}
-.cur button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
-.plan{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:16px;min-width:0}
-.plan.rec{border:2px solid var(--accent);position:relative}
-.plan.rec::before{content:"Most picked";position:absolute;top:-12px;left:22px;background:var(--accent);color:var(--accent-fg);font:600 .75rem var(--body);padding:3px 10px;border-radius:999px}
-.plan .who{color:var(--muted);font-size:.93rem}
-.price{display:flex;flex-direction:column;gap:2px;font-variant-numeric:tabular-nums}
-.price .big{font-family:var(--display);font-weight:800;font-size:2.2rem;line-height:1}
-.price .big small{font-size:.95rem;font-weight:500;color:var(--muted);font-family:var(--body)}
-.price .then{font-size:.92rem;color:var(--muted)}
-.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:.95rem}
-.plan li{display:grid;grid-template-columns:18px 1fr;gap:6px}
-.plan li::before{content:"✓";color:var(--ok);font-weight:700}
-.plan .btn{margin-top:auto;justify-content:center}
+/* before/after */
+.ba{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;user-select:none;touch-action:pan-y;cursor:ew-resize;background:#fff}
+@media (max-width:700px){.ba{aspect-ratio:4/5}}
+.ba .pane{position:absolute;inset:0}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .hd{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;transform:translateX(-1px);box-shadow:0 0 30px rgba(0,0,0,.5)}
+.ba .hd span{position:absolute;top:50%;left:50%;width:54px;height:54px;border-radius:50%;background:#fff;color:#111;transform:translate(-50%,-50%);display:grid;place-items:center;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ba .lab{position:absolute;bottom:16px;padding:6px 12px;border-radius:999px;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;z-index:3}
+.ba .lab.l{left:16px;background:#222;color:#ddd}.ba .lab.r{right:16px;background:var(--a2);color:#06110D}
+.old{background:#E9E4D6;font-family:"Times New Roman",serif;color:#222;padding:4% 5%;height:100%;overflow:hidden}
+.old .ob{background:#3A5F8F;color:#FFE97A;font-size:clamp(14px,2.4vw,30px);padding:10px;text-align:center;font-weight:bold;border:3px ridge #9cb}
+.old .mq{display:block;background:#FFE97A;color:#B00;font-size:clamp(9px,1.2vw,14px);padding:4px;margin:6px 0;white-space:nowrap;overflow:hidden}
+.old .cols{display:grid;grid-template-columns:28% 1fr;gap:12px;margin-top:8px}
+.old .side{background:#CFC6AE;padding:8px;font-size:clamp(9px,1.1vw,13px);line-height:1.8;color:#00E;text-decoration:underline}
+.old p{font-size:clamp(9px,1.15vw,14px);line-height:1.4;margin-bottom:6px}
+.old .ph{background:repeating-linear-gradient(45deg,#bbb 0 6px,#ccc 6px 12px);height:clamp(50px,12vw,150px);margin:6px 0;display:grid;place-items:center;font-size:clamp(9px,1.1vw,13px);color:#555}
+.old .ct{font-size:clamp(8px,1vw,12px);color:#555;margin-top:6px}
+.new{background:linear-gradient(160deg,#0F1A17,#13251F);color:#F3EFE6;height:100%;padding:4% 6%;display:flex;flex-direction:column;font-family:var(--body);overflow:hidden}
+.new .nb{display:flex;justify-content:space-between;align-items:center;font-size:clamp(10px,1.2vw,15px)}
+.new .nb b{font-family:var(--display);font-size:clamp(13px,1.8vw,22px)}
+.new .nb span{background:#E9B872;color:#1A1208;padding:6px 14px;border-radius:999px;font-weight:700}
+.new .big{margin-top:auto;font-family:var(--display);font-weight:800;font-size:clamp(26px,5.6vw,76px);line-height:.95;letter-spacing:-.03em}
+.new .big em{font-style:normal;color:#E9B872}
+.new .sm{color:#B9C4BE;font-size:clamp(10px,1.3vw,16px);margin:10px 0 16px;max-width:60%}
+.new .row{display:flex;gap:10px;flex-wrap:wrap}
+.new .row span{padding:clamp(6px,1vw,12px) clamp(10px,1.6vw,20px);border-radius:999px;font-weight:700;font-size:clamp(10px,1.2vw,15px)}
+.new .row span:first-child{background:#F3EFE6;color:#13251F}.new .row span:last-child{border:1px solid #4F6B60}
+.new .rate{position:absolute;right:6%;top:24%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 16px;font-size:clamp(10px,1.1vw,14px);backdrop-filter:blur(6px)}
+.new .rate b{display:block;font-size:clamp(14px,2vw,26px);font-family:var(--display)}
+@media (max-width:700px){.new .rate{display:none}.new .sm{max-width:100%}}
+.bapts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.bapts div{padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.bapts b{color:var(--fg);display:block;font-family:var(--display);font-size:1.5rem}
+@media (max-width:700px){.bapts{grid-template-columns:1fr}}
 
-.sub{margin-top:64px}
-.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-table{width:100%;border-collapse:collapse;min-width:640px;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.95rem}
-th{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
-tr:last-child td{border-bottom:0}
-td b{font-family:var(--display);font-size:1.05rem}
-td .d{display:block;color:var(--muted);font-size:.86rem}
-.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
-.extras div{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface)}
-.extras b{display:block;font-family:var(--display);font-size:1.25rem;font-variant-numeric:tabular-nums}
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+@media (max-width:900px){.calc{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px}
+.rg{margin-bottom:28px}
+.rg label{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:12px}
+.rg label output{font-family:var(--mono);color:var(--a2);font-weight:500}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--a1) var(--p,50%),var(--line2) var(--p,50%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(124,140,255,.25);cursor:grab}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(124,140,255,.25);cursor:grab}
+.res{display:flex;flex-direction:column;justify-content:center;background:radial-gradient(120% 90% at 100% 0%,rgba(255,138,101,.18),transparent 60%),var(--card)}
+.res .k{color:var(--muted)}
+.res .huge{font-family:var(--display);font-weight:800;font-size:clamp(3rem,8vw,5.4rem);line-height:1;margin:10px 0;background:linear-gradient(100deg,#FF8A65,#FFC46B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.res .vs{margin-top:22px;padding-top:22px;border-top:1px solid var(--line);display:grid;gap:10px}
+.res .vs div{display:flex;justify-content:space-between;gap:12px}
+.res .vs b{font-family:var(--mono);font-weight:500}
+.bar2{height:12px;border-radius:999px;background:var(--line2);overflow:hidden;margin-top:6px}
+.bar2 i{display:block;height:100%;width:0;background:var(--grad);border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+
+/* work */
+.work{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+@media (max-width:900px){.work{grid-template-columns:1fr}}
+.tilt{display:block;text-decoration:none;border-radius:26px;overflow:hidden;border:1px solid var(--line2);transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
+.tilt:hover{box-shadow:0 50px 110px -40px rgba(233,184,114,.4)}
+.tilt .bar{display:flex;align-items:center;gap:6px;padding:12px 14px;background:#1A1F2A;font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+.tilt .bar i{width:10px;height:10px;border-radius:50%;background:#3A4254}
+.tilt .bar span{margin-left:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tilt .shot{aspect-ratio:16/10;position:relative;background:radial-gradient(120% 120% at 70% 20%,#5A3A22,#1A100A 60%);color:#F5E9D8;padding:6%;display:flex;flex-direction:column}
+.tilt .shot .nv{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;opacity:.8}
+.tilt .shot .t{margin-top:auto;font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4.4vw,3.2rem);line-height:1}
+.tilt .shot .s{opacity:.8;margin-top:8px}
+.tilt .play{position:absolute;top:50%;left:50%;width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.92);transform:translate(-50%,-50%) translateZ(40px);display:grid;place-items:center;transition:transform .3s}
+.tilt:hover .play{transform:translate(-50%,-50%) translateZ(40px) scale(1.1)}
+.tilt .play::after{content:"";border-left:22px solid #1A100A;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.ticks{list-style:none;display:grid;gap:12px;margin:22px 0}
+.ticks li{display:flex;gap:12px;color:var(--muted)}
+.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:rgba(79,227,193,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%234FE3C1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+
+/* prices */
+.ptop{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.seg button{padding:9px 15px;border-radius:999px;font-weight:600;font-size:.9rem;color:var(--muted);transition:all .2s}
+.seg button[aria-pressed="true"]{background:var(--fg);color:#090B10}
+.ctrls{display:flex;gap:10px;flex-wrap:wrap}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:980px){.plans{grid-template-columns:1fr}}
+.plan{position:relative;display:flex;flex-direction:column;gap:20px;padding:30px;border-radius:28px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .3s,border-color .3s}
+.plan::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(124,140,255,.16),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.plan:hover{transform:translateY(-6px);border-color:var(--line2)}
+.plan:hover::before{opacity:1}
+.plan.rec{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;border:1.5px solid transparent}
+.plan .badge{position:absolute;top:18px;right:18px;font-family:var(--mono);font-size:.7rem;padding:4px 10px;border-radius:999px;background:var(--grad);color:#06110D;font-weight:600;letter-spacing:.06em}
+.plan h3{font-size:1.5rem}
+.plan .who{color:var(--muted);font-size:.95rem;margin-top:6px}
+.plan .big{font-family:var(--display);font-weight:800;font-size:2.8rem;line-height:1;display:block}
+.plan .big small{font-family:var(--body);font-size:.9rem;font-weight:500;color:var(--muted)}
+.plan .then{display:block;color:var(--muted);font-size:.9rem;margin-top:8px;min-height:2.6em}
+.plan ul{list-style:none;display:grid;gap:10px;flex:1}
+.plan li{display:flex;gap:10px;font-size:.95rem;color:#C9D0DC}
+.plan li::before{content:"✓";color:var(--a2);font-weight:700}
+.flip{display:inline-block;transition:transform .35s,opacity .35s}
+.flip.go{transform:translateY(-30%);opacity:0}
+.ai-plans{margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:980px){.ai-plans{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.ai-plans{grid-template-columns:1fr}}
+.ap{padding:22px;border-radius:22px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.ap h4{font-family:var(--display);font-size:1.15rem}
+.ap .for{color:var(--muted);font-size:.88rem}
+.ap .pr{font-family:var(--display);font-weight:800;font-size:1.7rem;margin-top:6px}
+.ap .pr small{font-family:var(--body);font-size:.82rem;color:var(--muted);font-weight:500}
+.ap .inc{font-size:.86rem;color:#C9D0DC;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.ap .inc span{display:block;color:var(--dim);font-size:.8rem}
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+@media (max-width:760px){.extras{grid-template-columns:1fr}}
+.extras div{padding:18px 20px;border-radius:18px;border:1px dashed var(--line2)}
+.extras b{display:block;font-family:var(--display);font-size:1.3rem}
 .extras span{color:var(--muted);font-size:.9rem}
-.fine{margin-top:16px;color:var(--muted);font-size:.88rem}
+.fine{color:var(--dim);font-size:.84rem;margin-top:18px}
 
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
-.steps div{border-top:2px solid var(--fg);padding-top:14px;counter-increment:s}
-.steps div::before{content:"Step " counter(s);font-family:var(--mono);font-size:.75rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-.steps h3{margin:6px 0 6px}
-.steps p{color:var(--muted);font-size:.95rem}
+/* process */
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tl::before{content:"";position:absolute;top:22px;left:0;right:0;height:2px;background:var(--line2)}
+.tl .fill{position:absolute;top:22px;left:0;height:2px;width:0;background:var(--grad);transition:width .2s linear}
+.st{position:relative;padding-top:64px}
+.st .n{position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;background:var(--bg);border:2px solid var(--line2);display:grid;place-items:center;font-family:var(--mono);transition:all .4s}
+.st.on .n{border-color:var(--a2);background:var(--a2);color:#06110D;box-shadow:0 0 30px rgba(79,227,193,.5)}
+.st h3{font-size:1.3rem;margin-bottom:8px}
+.st p{color:var(--muted);font-size:.95rem}
+.st .when{font-family:var(--mono);font-size:.74rem;color:var(--a1);margin-bottom:6px;display:block}
+@media (max-width:860px){.tl{grid-template-columns:1fr;gap:28px;padding-left:64px}.tl::before{top:0;bottom:0;left:22px;width:2px;height:auto;right:auto}.tl .fill{top:0;left:22px;width:2px;height:0;transition:height .2s linear}.st{padding-top:0}.st .n{left:-64px}}
 
 /* faq */
-.faq{display:grid;gap:10px;max-width:760px}
-details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 18px}
-summary{cursor:pointer;font-weight:600}
-details p{margin-top:10px;color:var(--muted)}
+.faq{display:grid;gap:12px;max-width:860px}
+.faq details{border-radius:20px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:border-color .3s}
+.faq details[open]{border-color:var(--line2)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:600;font-size:1.05rem;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;font-weight:400;color:var(--a2);transition:transform .3s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{padding:0 24px 22px;color:var(--muted);animation:pop .35s}
 
 /* contact */
-.contact{background:var(--fg);color:var(--bg)}
-.contact .lede{color:color-mix(in srgb,var(--bg) 70%,var(--fg))}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
-.cbox{border:1px solid color-mix(in srgb,var(--bg) 25%,var(--fg));border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.cbox .eyebrow{color:color-mix(in srgb,var(--bg) 60%,var(--fg))}
-.cbox .v{font-family:var(--display);font-size:1.15rem;font-weight:700;overflow-wrap:anywhere;user-select:all}
-.cbox button{align-self:flex-start;font:600 .85rem var(--body);background:var(--bg);color:var(--fg);border:0;padding:7px 12px;border-radius:999px;cursor:pointer}
-footer{padding-block:28px;color:var(--muted);font-size:.85rem}
+.contact{padding:140px 0 60px;overflow:hidden}
+.contact .glow{position:absolute;left:50%;top:40%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(124,140,255,.25),transparent);pointer-events:none}
+.contact h2{font-size:clamp(2.6rem,7.5vw,6rem);max-width:900px}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+@media (max-width:860px){.cgrid{grid-template-columns:1fr}}
+.cb{padding:24px;border-radius:24px;background:rgba(17,22,32,.8);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:transform .3s,border-color .3s;min-width:0}
+a.cb:hover{transform:translateY(-4px);border-color:var(--a2)}
+.cb .eyebrow{color:var(--dim)}
+.cb .v{font-family:var(--display);font-size:clamp(1.05rem,4.6vw,1.35rem);font-weight:700;overflow-wrap:anywhere}
+.cb small{color:var(--muted)}
+.cb .cp{align-self:flex-start;margin-top:4px;font-size:.82rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:80px;padding:28px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:.88rem}
+footer a{color:var(--muted)}
 
-@media (max-width:860px){
-  .work,.demo{grid-template-columns:1fr}
-  .plans,.extras,.cards{grid-template-columns:1fr}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  section{padding-block:56px}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+#cursor{position:fixed;left:0;top:0;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(124,140,255,.10),transparent);pointer-events:none;z-index:1;transform:translate(-50%,-50%);transition:opacity .3s}
+@media (hover:none){#cursor{display:none}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--card2);border:1px solid var(--a2);padding:12px 18px;border-radius:14px;z-index:70;font-size:.92rem;transition:transform .5s cubic-bezier(.2,.9,.3,1.2);max-width:calc(100% - 32px);box-shadow:0 20px 50px -20px #000}
+.toast.on{transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .hero h1 .w{opacity:1;transform:none;filter:none}
+  html{scroll-behavior:auto}
 }
-@media (max-width:460px){.steps{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:no-preference){.msg{animation:in .25s ease-out}@keyframes in{from{transform:translateY(4px)}to{transform:none}}}
 </style>
-
 </head>
 <body>
-<div class="wrap">
-  <header class="hero">
-    <div class="top">
-      <span class="mark">Fahad Asad</span>
-      <span class="avail"><i></i>Taking new projects · replies within 24 hours</span>
-    </div>
-    <p class="eyebrow">Websites · AI assistants · Marketing</p>
-    <h1 style="margin-top:14px">A new website and an <em>AI assistant</em> that answers your customers, day and night.</h1>
-    <p class="lede">I'm Muhammad Fahad Asad, a web designer and AI assistant builder based in Ancona, Italy. I build fast, mobile-friendly sites for small businesses, connect an assistant that answers calls and chats and takes bookings, and help you get found online. I work remotely with clients in the US, UK and Europe.</p>
-    <div class="cta">
-      <a class="btn primary" href="#prices">See packages and prices</a>
-      <a class="btn ghost" href="#contact">Book a free 15-minute call</a>
-    </div>
-    <div class="facts">
-      <div><b>~1 week</b><span>from go-ahead to a live site</span></div>
-      <div><b>24/7</b><span>your AI assistant never closes</span></div>
-      <div><b>Free mock-up</b><span>before you pay anything</span></div>
-      <div><b>EN · IT</b><span>English and Italian</span></div>
-    </div>
-  </header>
-</div>
+<div id="prog"></div>
+<div id="cursor" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<section class="band" id="work">
+<nav class="top" aria-label="Main">
+  <div class="in">
+    <a class="logo" href="#top"><i></i>Fahad Asad</a>
+    <ul>
+      <li><a href="#demo">Live demo</a></li>
+      <li><a href="#redesign">Redesign</a></li>
+      <li><a href="#calc">Calculator</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#prices">Prices</a></li>
+    </ul>
+    <a class="btn glow sm mag" href="#contact">Free mock-up</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="aur" aria-hidden="true"></div>
+  <canvas id="mesh" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Recent work</p>
-      <h2>A website for a bistro in Italy</h2>
-    </div>
-    <div class="work">
-      <a class="browser" href="https://drive.google.com/file/d/1bKZO3XcnaiDJxayZ0mEvNPa90syqlJb4/view" target="_blank" rel="noopener">
-        <div class="bar"><i></i><i></i><i></i><span>Gnaoo Gatti Bistrot · Ancona</span></div>
-        <div class="shot">
-          <div class="nav"><span>MENU</span><span>BOOK A TABLE</span></div>
-          <div class="play" aria-hidden="true"></div>
-          <div class="t">Gnaoo Gatti Bistrot</div>
-          <div class="s">Watch the site preview video ↗</div>
-        </div>
-      </a>
-      <div>
-        <p>A full website for Gnaoo Gatti Bistrot in Ancona: menu, photos, opening hours, location and a clear way to get in touch, designed to look good and load fast on a phone, where most diners find a restaurant.</p>
-        <ul>
-          <li>Mobile-first design that matches the venue's look</li>
-          <li>Menu and opening hours easy to find in one tap</li>
-          <li>Map, phone and contact links on every page</li>
-          <li>Set up so Google can read and show the business</li>
-        </ul>
-        <p class="note">Tap the preview to watch the walkthrough video. I build sites like this for shops, restaurants, clinics, salons and trades.</p>
+    <div>
+      <span class="pill"><b>OPEN</b><span id="avail">Taking new projects worldwide · replies within 24 hours</span></span>
+      <h1 id="h1">
+        <span class="w">A</span> <span class="w">website</span> <span class="w">and</span> <span class="w">an</span> <span class="w grad">AI&nbsp;assistant</span> <span class="w">for</span> <span class="w">your</span>
+        <span class="w rot" id="rot"><span class="grad on">restaurant.</span><span class="grad">clinic.</span><span class="grad">salon.</span><span class="grad">shop.</span><span class="grad">hotel.</span><span class="grad">gym.</span><span class="grad">law firm.</span></span>
+      </h1>
+      <p class="lede rv">I'm Muhammad Fahad Asad. I build fast, beautiful websites for small businesses, connect an AI assistant that answers calls, chats and WhatsApp in your customers' language, and help you get found online. Based in Italy, working with clients all over the world.</p>
+      <div class="cta rv d1">
+        <a class="btn primary mag" href="#demo">Try the live assistant <span aria-hidden="true">→</span></a>
+        <a class="btn ghost mag" href="#prices">See prices</a>
+      </div>
+      <div class="stats rv d2">
+        <div><b><span class="cnt" data-to="7">0</span> days</b><span>from go-ahead to a live site</span></div>
+        <div><b>24/7</b><span>your assistant never sleeps</span></div>
+        <div><b><span class="cnt" data-to="30">0</span>+</b><span>languages it can answer in</span></div>
+        <div><b>$0</b><span>for your mock-up, before you decide</span></div>
       </div>
     </div>
+    <div class="rv d2" style="position:relative">
+      <div class="phone" id="phone">
+        <div class="scr">
+          <div class="wa"><div class="av">G</div><div><b>Gnaoo Gatti Bistrot</b><small id="wastate">online</small></div></div>
+          <div class="msgs" id="wamsgs" aria-label="Animated sample WhatsApp chat"></div>
+        </div>
+      </div>
+      <div class="float-tag t1"><b>02:14 AM</b>Booking taken while you sleep</div>
+      <div class="float-tag t2"><b>4.9 ★</b>Customers love quick replies</div>
+    </div>
   </div>
-</section>
+</header>
+
+<div class="world" aria-label="Clients worldwide">
+  <div class="you" id="you">Working with small businesses <b>&nbsp;in every time zone</b></div>
+  <div class="row" id="cities"></div>
+</div>
 
 <section id="demo">
   <div class="wrap demo">
-    <div>
-      <p class="eyebrow">AI assistant</p>
-      <h2 style="margin-top:14px">Try a sample assistant</h2>
-      <p class="lede" style="margin-top:16px">This is a working sample for an example clinic, so you can see how an assistant on your own site would talk to customers. Yours is trained on your business: your services, prices, hours and booking rules.</p>
-      <div class="can">
-        <div><b>→</b><span>Answers phone calls, website chat and WhatsApp, in many languages</span></div>
-        <div><b>→</b><span>Takes bookings and enquiries when you're busy or closed</span></div>
-        <div><b>→</b><span>Hands over to you when a customer wants a person</span></div>
-        <div><b>→</b><span>Sends you a summary of every conversation</span></div>
+    <div class="rv">
+      <p class="eyebrow">Live demo · try it</p>
+      <h2 style="margin-top:14px">Talk to a sample assistant</h2>
+      <p class="lede" style="margin-top:18px">Ask anything a customer would: opening hours, prices, a booking. Write in English, Italiano, Español, Français or Deutsch and it answers in your language. Then switch to <b>Voice</b> to hear it take a phone call.</p>
+      <div class="tabs" role="tablist" aria-label="Sample business">
+        <button class="tab" role="tab" aria-selected="true" data-biz="clinic">🦷 Dental clinic</button>
+        <button class="tab" role="tab" aria-selected="false" data-biz="resto">🍝 Restaurant</button>
+        <button class="tab" role="tab" aria-selected="false" data-biz="salon">✂️ Hair salon</button>
       </div>
-      <p class="note">Sample only: "Harbour Smile Clinic" is a made-up business. Ask me for a live test call to hear the voice version.</p>
+      <div class="feat">
+        <div><svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 10.5l3 3L15 6.5" fill="none" stroke="#4FE3C1" stroke-width="2.2" stroke-linecap="round"/></svg><span>Answers phone calls, website chat and WhatsApp</span></div>
+        <div><svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 10.5l3 3L15 6.5" fill="none" stroke="#4FE3C1" stroke-width="2.2" stroke-linecap="round"/></svg><span>Takes bookings when you're busy or closed</span></div>
+        <div><svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 10.5l3 3L15 6.5" fill="none" stroke="#4FE3C1" stroke-width="2.2" stroke-linecap="round"/></svg><span>Hands over to you when a customer wants a person</span></div>
+        <div><svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 10.5l3 3L15 6.5" fill="none" stroke="#4FE3C1" stroke-width="2.2" stroke-linecap="round"/></svg><span>Sends you a summary of every conversation</span></div>
+      </div>
+      <p class="note">These sample businesses are made up. Your assistant is trained on your real services, prices, hours and booking rules.</p>
     </div>
-    <div class="chat" aria-label="Sample AI assistant chat">
+    <div class="chatbox rv d1" id="chatbox">
       <header>
-        <span class="av">H</span>
-        <div><b>Harbour Smile Clinic</b><small>Assistant · usually replies instantly</small></div>
-        <span class="tag">Sample</span>
+        <div class="av" id="bizav">🦷</div>
+        <div><b id="bizname">Harbour Smile Clinic</b><small>Online · replies instantly</small></div>
+        <div class="mode" role="group" aria-label="Mode"><button type="button" aria-pressed="true" data-mode="chat">Chat</button><button type="button" aria-pressed="false" data-mode="voice">Voice</button></div>
       </header>
       <div class="log" id="log" aria-live="polite"></div>
-      <div class="quick" id="quick"></div>
+      <div class="chips" id="chips"></div>
+      <form class="send" id="send" autocomplete="off">
+        <input id="q" type="text" placeholder="Type a message, any of 5 languages…" aria-label="Message the sample assistant" maxlength="200">
+        <button type="submit" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="#06110D"/></svg></button>
+      </form>
+      <div class="voice" id="voice">
+        <div class="orb" id="orb"></div>
+        <div class="wave" id="wave"></div>
+        <div class="vline" id="vline"><b>SAMPLE PHONE CALL</b>Press play to hear the assistant answer a real-sounding call.</div>
+        <button class="btn glow" id="vplay" type="button">▶ Play sample call</button>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="prices">
+<section id="redesign" style="background:var(--bg2)">
   <div class="wrap">
-    <div class="head" style="flex-direction:row;justify-content:space-between;align-items:end;flex-wrap:wrap">
-      <div style="display:flex;flex-direction:column;gap:14px;max-width:620px">
-        <p class="eyebrow">Packages and prices</p>
-        <h2>Pick a package, or build your own</h2>
-        <p class="lede">Clear prices, no long contracts. The first month of any AI assistant is free when you get a website with me.</p>
+    <div class="head rv">
+      <p class="eyebrow">Before / after</p>
+      <h2>Drag to see what a redesign does</h2>
+      <p class="lede">Most small business sites look like the left side: slow, hard to read on a phone, and no clear way to book. Here's the same bistro after a redesign.</p>
+    </div>
+    <div class="ba rv d1" id="ba" role="slider" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+      <div class="pane">
+        <div class="old">
+          <div class="ob">~~ Welcome to Our Restaurant Home Page ~~</div>
+          <div class="mq"><span id="mqt">*** NEW!!! *** Call us for reservations *** Best food in town *** Open every day except when closed ***</span></div>
+          <div class="cols">
+            <div class="side">Home<br>About Us<br>Menu (PDF 14MB)<br>Photos<br>Guestbook<br>Links<br>Contact</div>
+            <div>
+              <p><b>Welcome!!</b> Thank you for visiting our website. We are a family restaurant serving traditional food since many years. Please see our menu in the PDF.</p>
+              <div class="ph">[ image loading… ]</div>
+              <p>For reservations please call us during opening hours or send a fax. Opening hours are written at the restaurant.</p>
+              <div class="ct">You are visitor number 000347 · Best viewed in 800x600</div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="cur" role="group" aria-label="Currency">
-        <button type="button" data-c="usd" aria-pressed="true">$ USD</button>
-        <button type="button" data-c="gbp" aria-pressed="false">£ GBP</button>
-        <button type="button" data-c="eur" aria-pressed="false">€ EUR</button>
+      <div class="pane after">
+        <div class="new">
+          <div class="nb"><b>Gnaoo Gatti</b><span>Book a table</span></div>
+          <div class="rate"><b>4.9 ★</b>312 Google reviews</div>
+          <div class="big">Slow food,<br><em>fast</em> booking.</div>
+          <div class="sm">Seasonal dishes in the heart of Ancona. See tonight's menu, find us in one tap, or book in ten seconds.</div>
+          <div class="row"><span>Reserve tonight</span><span>View menu</span></div>
+        </div>
+      </div>
+      <span class="lab l">BEFORE</span><span class="lab r">AFTER</span>
+      <div class="hd"><span>⇆</span></div>
+    </div>
+    <div class="bapts">
+      <div class="rv"><b>Under 2s</b>to load on a phone, so visitors don't leave</div>
+      <div class="rv d1"><b>1 tap</b>to call, find you on the map or book</div>
+      <div class="rv d2"><b>Google-ready</b>set up so search can read and show you</div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Calculator</p>
+      <h2>What are missed calls costing you?</h2>
+      <p class="lede">Move the sliders to match your business. Every unanswered call or message is a customer who may book somewhere else.</p>
+    </div>
+    <div class="calc">
+      <div class="panel rv">
+        <div class="rg"><label for="r1">Calls and messages you miss per week <output id="o1">15</output></label><input type="range" id="r1" min="1" max="80" value="15"></div>
+        <div class="rg"><label for="r2">Average value of a customer <output id="o2">$60</output></label><input type="range" id="r2" min="10" max="500" step="5" value="60"></div>
+        <div class="rg" style="margin-bottom:0"><label for="r3">How many of them would have booked <output id="o3">40%</output></label><input type="range" id="r3" min="5" max="90" step="5" value="40"></div>
+      </div>
+      <div class="panel res rv d1">
+        <span class="k">You could be losing about</span>
+        <span class="huge" id="lost">$0</span>
+        <span class="k">every month</span>
+        <div class="vs">
+          <div><span>Voice Starter assistant</span><b id="cost">$99/mo</b></div>
+          <div><span>It would pay for itself</span><b id="times">0×</b></div>
+          <div class="bar2"><i id="barf"></i></div>
+        </div>
       </div>
     </div>
+  </div>
+</section>
 
+<section id="work" style="background:var(--bg2)">
+  <div class="wrap work">
+    <a class="tilt rv" id="tilt" href="https://drive.google.com/file/d/1bKZO3XcnaiDJxayZ0mEvNPa90syqlJb4/view" target="_blank" rel="noopener">
+      <div class="bar"><i></i><i></i><i></i><span>gnaoogatti.it · Ancona, Italy</span></div>
+      <div class="shot">
+        <div class="nv"><span>MENU</span><span>BOOK A TABLE</span></div>
+        <div class="play" aria-hidden="true"></div>
+        <div class="t">Gnaoo Gatti Bistrot</div>
+        <div class="s">Watch the site walkthrough ↗</div>
+      </div>
+    </a>
+    <div class="rv d1">
+      <p class="eyebrow">Recent work</p>
+      <h2 style="margin-top:14px">A website for a bistro in Italy</h2>
+      <p class="lede" style="margin-top:18px">Menu, photos, hours, location and a clear way to book, designed to look good and load fast on a phone, where most diners find a restaurant.</p>
+      <ul class="ticks">
+        <li>Mobile-first design that matches the venue's look</li>
+        <li>Menu and opening hours one tap away</li>
+        <li>Map, phone and booking links on every page</li>
+        <li>Set up so Google can read and show the business</li>
+      </ul>
+      <p class="note">I build sites like this for restaurants, clinics, salons, shops and trades, wherever they are.</p>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="ptop">
+      <div class="head rv" style="margin:0">
+        <p class="eyebrow">Packages and prices</p>
+        <h2>Clear prices, no long contracts</h2>
+        <p class="lede">The first month of any AI assistant is free when you get a website with me.</p>
+      </div>
+      <div class="ctrls rv d1">
+        <div class="seg" role="group" aria-label="Currency"><button type="button" data-c="usd" aria-pressed="true">$ USD</button><button type="button" data-c="gbp" aria-pressed="false">£ GBP</button><button type="button" data-c="eur" aria-pressed="false">€ EUR</button></div>
+        <div class="seg" role="group" aria-label="Billing"><button type="button" data-b="m" aria-pressed="true">Monthly</button><button type="button" data-b="y" aria-pressed="false">Yearly · 2 months free</button></div>
+      </div>
+    </div>
     <div class="plans">
-      <article class="plan">
-        <div><h3>Complete Growth</h3><p class="who">Website, voice assistant and monthly marketing, all handled for you.</p></div>
-        <div class="price"><span class="big" data-p="growthUp"></span><span class="then" data-p="growthMo"></span></div>
-        <ul>
-          <li>Everything in Website + Assistant</li>
-          <li>Voice assistant answers your phone, 150 minutes a month</li>
-          <li>Google Business profile set up and kept fresh</li>
-          <li>Monthly posts, small site updates and a short report</li>
-          <li>Local SEO: get found for "near me" searches</li>
-        </ul>
-        <a class="btn ghost" href="#contact">Ask about Complete Growth</a>
-      </article>
-      <article class="plan rec">
-        <div><h3>Website + Assistant</h3><p class="who">A new site with a chat assistant that answers questions and takes bookings.</p></div>
-        <div class="price"><span class="big" data-p="siteAiUp"></span><span class="then" data-p="siteAiMo"></span></div>
-        <ul>
-          <li>Everything in Website</li>
-          <li>AI chat assistant on your site and WhatsApp</li>
-          <li>Trained on your services, prices and hours</li>
-          <li>Bookings and enquiries sent straight to you</li>
-          <li>First month of the assistant free</li>
-        </ul>
-        <a class="btn primary" href="#contact">Start with this package</a>
-      </article>
-      <article class="plan">
+      <article class="plan rv">
         <div><h3>Website</h3><p class="who">A fast, modern website that turns visitors into customers.</p></div>
-        <div class="price"><span class="big" data-p="siteUp"></span><span class="then">one-off · can be split into 3 payments</span></div>
-        <ul>
-          <li>Up to 5 pages, designed for phones first</li>
-          <li>Contact, map, booking or order buttons</li>
-          <li>Basic SEO and Google setup</li>
-          <li>Live in about a week</li>
-          <li>Free mock-up before you commit</li>
-        </ul>
+        <div><span class="big flip" data-p="siteUp"></span><span class="then">one-off · can be split into 3 payments</span></div>
+        <ul><li>Up to 5 pages, designed for phones first</li><li>Contact, map, booking or order buttons</li><li>Basic SEO and Google setup</li><li>Live in about a week</li><li>Free mock-up before you commit</li></ul>
         <a class="btn ghost" href="#contact">Get a free mock-up</a>
       </article>
+      <article class="plan rec rv d1">
+        <span class="badge">MOST PICKED</span>
+        <div><h3>Website + Assistant</h3><p class="who">A new site with a chat assistant that answers questions and takes bookings.</p></div>
+        <div><span class="big flip" data-p="siteAiUp"></span><span class="then flip" data-p="siteAiMo"></span></div>
+        <ul><li>Everything in Website</li><li>AI chat assistant on your site and WhatsApp</li><li>Trained on your services, prices and hours</li><li>Bookings and enquiries sent straight to you</li><li>First month of the assistant free</li></ul>
+        <a class="btn glow" href="#contact">Start with this package</a>
+      </article>
+      <article class="plan rv d2">
+        <div><h3>Complete Growth</h3><p class="who">Website, voice assistant and monthly marketing, all handled for you.</p></div>
+        <div><span class="big flip" data-p="growthUp"></span><span class="then flip" data-p="growthMo"></span></div>
+        <ul><li>Everything in Website + Assistant</li><li>Voice assistant answers your phone, 150 minutes a month</li><li>Google Business profile set up and kept fresh</li><li>Monthly posts, small site updates and a short report</li><li>Local SEO: get found for "near me" searches</li></ul>
+        <a class="btn ghost" href="#contact">Ask about Complete Growth</a>
+      </article>
     </div>
 
-    <div class="sub">
-      <div class="head" style="margin-bottom:20px">
-        <p class="eyebrow">AI assistant plans</p>
-        <h3 style="font-size:1.6rem">Already have a website? Add an assistant on its own.</h3>
-      </div>
-      <div class="tbl">
-        <table>
-          <thead><tr><th>Plan</th><th>Best for</th><th>Setup</th><th>Monthly</th><th>Included</th></tr></thead>
-          <tbody>
-            <tr><td><b>Chat Assistant</b></td><td>Website chat and WhatsApp<span class="d">Answers FAQs, takes bookings and enquiries</span></td><td data-p="chatSetup"></td><td data-p="chatMo"></td><td>Unlimited chats on 1 website and 1 WhatsApp number</td></tr>
-            <tr><td><b>Voice Starter</b></td><td>Answering your phone<span class="d">Picks up every call, books, takes messages</span></td><td data-p="vsSetup"></td><td data-p="vsMo"></td><td>150 call minutes, 1 assistant, 1 number<span class="d" data-p="vsExtra"></span></td></tr>
-            <tr><td><b>Voice Pro</b></td><td>Busy businesses<span class="d">Inbound calls plus follow-up and reminder calls</span></td><td data-p="vpSetup"></td><td data-p="vpMo"></td><td>700 call minutes, up to 3 assistants, outbound campaigns<span class="d" data-p="vpExtra"></span></td></tr>
-            <tr><td><b>Custom</b></td><td>Multiple locations or high call volume</td><td>Quote</td><td>Quote</td><td>Minutes, languages and integrations to fit</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="extras">
-        <div><b data-p="hourly"></b><span>Hourly rate for changes, extra pages or one-off jobs</span></div>
-        <div><b data-p="mkt"></b><span>Monthly marketing on its own: Google profile, posts, local SEO</span></div>
-        <div><b>2 months free</b><span>when you pay any monthly plan yearly</span></div>
-      </div>
-      <p class="fine">Prices are starting prices for a typical small business and exclude any local taxes. Domain and hosting are quoted at cost. Monthly plans can be cancelled with 30 days' notice.</p>
+    <h3 class="rv" style="font-size:1.6rem;margin-top:64px">Already have a website? Add an assistant on its own.</h3>
+    <div class="ai-plans">
+      <div class="ap rv"><h4>Chat Assistant</h4><span class="for">Website chat and WhatsApp</span><span class="pr flip" data-p="chatMo"></span><span class="for flip" data-p="chatSetup"></span><span class="inc">Unlimited chats on 1 website and 1 WhatsApp number</span></div>
+      <div class="ap rv d1"><h4>Voice Starter</h4><span class="for">Answers your phone, books, takes messages</span><span class="pr flip" data-p="vsMo"></span><span class="for flip" data-p="vsSetup"></span><span class="inc">150 call minutes, 1 assistant, 1 number<span data-p="vsExtra"></span></span></div>
+      <div class="ap rv d2"><h4>Voice Pro</h4><span class="for">Inbound calls plus follow-up and reminder calls</span><span class="pr flip" data-p="vpMo"></span><span class="for flip" data-p="vpSetup"></span><span class="inc">700 call minutes, up to 3 assistants, outbound campaigns<span data-p="vpExtra"></span></span></div>
+      <div class="ap rv d3"><h4>Custom</h4><span class="for">Multiple locations or high call volume</span><span class="pr">Quote</span><span class="for">tailored to you</span><span class="inc">Minutes, languages and integrations to fit</span></div>
+    </div>
+    <div class="extras">
+      <div class="rv"><b data-p="hourly"></b><span>Hourly rate for changes, extra pages or one-off jobs</span></div>
+      <div class="rv d1"><b data-p="mkt"></b><span>Monthly marketing on its own: Google profile, posts, local SEO</span></div>
+      <div class="rv d2"><b>2 months free</b><span>when you pay any monthly plan yearly</span></div>
+    </div>
+    <p class="fine">Prices are starting prices for a typical small business and exclude any local taxes. Domain and hosting are quoted at cost. Monthly plans can be cancelled with 30 days' notice. Outside the US, UK and eurozone, pay in whichever of these three currencies suits you.</p>
+  </div>
+</section>
+
+<section id="process" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head rv"><p class="eyebrow">How it works</p><h2>From first call to live in about a week</h2></div>
+    <div class="tl" id="tl">
+      <div class="fill" id="tlfill"></div>
+      <div class="st"><span class="n">01</span><span class="when">DAY 1</span><h3>Free 15-minute call</h3><p>You tell me what you want more of: calls, bookings or orders. Any time zone.</p></div>
+      <div class="st"><span class="n">02</span><span class="when">DAY 2–3</span><h3>Free mock-up</h3><p>I send a design of your new homepage. You pay nothing until you like it.</p></div>
+      <div class="st"><span class="n">03</span><span class="when">DAY 3–6</span><h3>Build and train</h3><p>I build the site and teach the assistant your services, prices and hours.</p></div>
+      <div class="st"><span class="n">04</span><span class="when">DAY 7</span><h3>Go live</h3><p>Your site and assistant go live. I stay on hand for changes and support.</p></div>
     </div>
   </div>
 </section>
 
-<section id="process">
+<section id="faq">
   <div class="wrap">
-    <div class="head"><p class="eyebrow">How it works</p><h2>From first call to live in about a week</h2></div>
-    <div class="steps">
-      <div><h3>Free 15-minute call</h3><p>You tell me what you want more of: calls, bookings or orders.</p></div>
-      <div><h3>Free mock-up</h3><p>I send a design of your new homepage. You pay nothing until you like it.</p></div>
-      <div><h3>Build and train</h3><p>I build the site and teach the assistant your services, prices and hours.</p></div>
-      <div><h3>Go live</h3><p>Your site and assistant go live. I stay on hand for changes and support.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="faq">
-  <div class="wrap">
-    <div class="head"><p class="eyebrow">Questions</p><h2>Good to know</h2></div>
+    <div class="head rv"><p class="eyebrow">Questions</p><h2>Good to know</h2></div>
     <div class="faq">
-      <details><summary>Do we need to meet in person?</summary><p>No. Everything happens over email, WhatsApp and video calls, so I can work with you wherever you are.</p></details>
-      <details><summary>Will the AI assistant say wrong things to my customers?</summary><p>It only answers from the information you approve. When it isn't sure, or a customer asks for a person, it passes the conversation to you.</p></details>
-      <details><summary>What if I go over my call minutes?</summary><p>Extra minutes are billed at the rate shown in your plan. I'll tell you if you're regularly going over, so we can move you to a plan that costs less per minute.</p></details>
-      <details><summary>Can I pay in parts?</summary><p>Yes. The website can be split into 3 payments.</p></details>
-      <details><summary>Who owns the website?</summary><p>You do. Your domain, content and site are yours.</p></details>
+      <details class="rv"><summary>Do you work with businesses in my country?</summary><div class="a">Yes. I work remotely with small businesses anywhere in the world, over email, WhatsApp and video calls, and I fit calls around your time zone.</div></details>
+      <details class="rv"><summary>Can the assistant speak my customers' language?</summary><div class="a">Yes. It can chat and talk in many languages and switches to the language your customer writes or speaks in.</div></details>
+      <details class="rv"><summary>Will the AI assistant say wrong things to my customers?</summary><div class="a">It only answers from the information you approve. When it isn't sure, or a customer asks for a person, it passes the conversation to you.</div></details>
+      <details class="rv"><summary>What if I go over my call minutes?</summary><div class="a">Extra minutes are billed at the rate shown in your plan. I'll tell you if you're regularly going over, so we can move you to a plan that costs less per minute.</div></details>
+      <details class="rv"><summary>Can I pay in parts?</summary><div class="a">Yes. The website can be split into 3 payments.</div></details>
+      <details class="rv"><summary>Who owns the website?</summary><div class="a">You do. Your domain, content and site are yours.</div></details>
     </div>
   </div>
 </section>
 
 <section class="contact" id="contact">
-  <div class="wrap">
-    <p class="eyebrow" style="color:inherit;opacity:.7">Contact</p>
-    <h2 style="margin-top:14px">Let's talk about your business</h2>
-    <p class="lede" style="margin-top:16px">Send a message with your business name and website (if you have one). I'll reply within 24 hours with a few ideas and a time for a free call.</p>
-    <div class="cards">
-      <div class="cbox"><span class="eyebrow">Email</span><span class="v" id="email">m.fahadasadshaikh@gmail.com</span><button type="button" data-copy="email">Copy email</button></div>
-      <div class="cbox"><span class="eyebrow">WhatsApp</span><span class="v" id="wa">+39 350 932 9662</span><button type="button" data-copy="wa">Copy number</button></div>
-      <div class="cbox"><span class="eyebrow">Based in</span><span class="v">Ancona, Italy</span><span style="opacity:.75;font-size:.9rem">Working remotely with clients worldwide</span></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <p class="eyebrow rv">Contact</p>
+    <h2 class="rv" style="margin-top:16px">Let's make your business <span class="grad">impossible to miss.</span></h2>
+    <p class="lede rv d1" style="margin-top:22px">Send your business name and website (if you have one). I'll reply within 24 hours with a few ideas and a time for a free call that suits your time zone.</p>
+    <div class="cgrid">
+      <a class="cb rv" href="mailto:m.fahadasadshaikh@gmail.com?subject=New%20website%20and%20AI%20assistant"><span class="eyebrow">Email</span><span class="v" id="email">m.fahadasadshaikh@gmail.com</span><button type="button" class="cp" data-copy="email">Copy email</button></a>
+      <a class="cb rv d1" href="https://wa.me/393509329662?text=Hi%20Fahad%2C%20I%27d%20like%20a%20free%20mock-up%20for%20my%20business." target="_blank" rel="noopener"><span class="eyebrow">WhatsApp</span><span class="v" id="wa">+39 350 932 9662</span><small>Tap to start a chat</small></a>
+      <div class="cb rv d2"><span class="eyebrow">Based in</span><span class="v">Ancona, Italy</span><small>Working with clients worldwide · English and Italian</small></div>
     </div>
+    <footer><span>© 2026 Muhammad Fahad Asad · Websites, AI assistants and marketing for small businesses</span><a href="../">More of my work →</a></footer>
   </div>
 </section>
 
-<div class="wrap"><footer>© 2026 Muhammad Fahad Asad · Websites, AI assistants and marketing for small businesses · <a href="../">More of my work</a></footer></div>
-
 <script>
 (function(){
-  var P={
-    usd:{s:"$",site:299,chatSetup:149,chatMo:39,vsSetup:199,vsMo:99,vsX:"0.30",vpSetup:299,vpMo:249,vpX:"0.25",mkt:199,hr:35},
-    gbp:{s:"£",site:249,chatSetup:129,chatMo:35,vsSetup:169,vsMo:85,vsX:"0.26",vpSetup:259,vpMo:215,vpX:"0.22",mkt:169,hr:30},
-    eur:{s:"€",site:290,chatSetup:149,chatMo:39,vsSetup:199,vsMo:99,vsX:"0.30",vpSetup:299,vpMo:249,vpX:"0.25",mkt:199,hr:32}
-  };
-  function set(k,html){document.querySelectorAll('[data-p="'+k+'"]').forEach(function(e){e.innerHTML=html})}
-  function render(c){
-    var p=P[c],s=p.s;
+"use strict";
+var RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("on")},2600)}
+
+/* progress, nav highlight, cursor glow */
+var prog=$("#prog"),links=$$("nav.top ul a");
+function onScroll(){
+  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;prog.style.width=(max>0?h.scrollTop/max*100:0)+"%";
+  var y=h.scrollTop+window.innerHeight*.35;
+  links.forEach(function(a){var s=$(a.getAttribute("href"));if(s)a.classList.toggle("on",s.offsetTop<=y&&s.offsetTop+s.offsetHeight>y)});
+  tlUpdate();
+}
+window.addEventListener("scroll",onScroll,{passive:true});
+var cur=$("#cursor");
+window.addEventListener("pointermove",function(e){if(cur)cur.style.transform="translate("+(e.clientX-210)+"px,"+(e.clientY-210)+"px)"},{passive:true});
+if(cur)cur.style.transform="translate(-999px,-999px)";
+
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+$$(".rv").forEach(function(el){io.observe(el)});
+setTimeout(function(){$("#h1").classList.add("in")},80);
+$$("#h1 .w").forEach(function(w,i){w.style.transitionDelay=(i*.07)+"s"});
+
+/* counters */
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);var to=+e.target.dataset.to,t0=null;
+  function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1400);e.target.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
+  RM?e.target.textContent=to:requestAnimationFrame(step)})},{threshold:.5});
+$$(".cnt").forEach(function(c){cio.observe(c)});
+
+/* rotating word */
+var rs=$$("#rot>span"),ri=0;
+if(!RM)setInterval(function(){var a=rs[ri];a.classList.remove("on");a.classList.add("out");ri=(ri+1)%rs.length;var b=rs[ri];b.classList.remove("out");b.classList.add("on");setTimeout(function(){a.classList.remove("out")},650)},2200);
+
+/* magnetic buttons */
+if(!RM&&window.matchMedia("(hover:hover)").matches)$$(".mag").forEach(function(b){
+  b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect();b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.25)+"px,"+((e.clientY-r.top-r.height/2)*.35)+"px)"});
+  b.addEventListener("pointerleave",function(){b.style.transform=""});
+});
+
+/* mesh canvas */
+(function(){
+  var c=$("#mesh"),x=c.getContext("2d"),W,H,pts=[],mx=-999,my=-999,dpr=Math.min(2,window.devicePixelRatio||1);
+  function size(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);var n=Math.round(Math.min(90,W*H/16000));pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35})}
+  size();window.addEventListener("resize",size);
+  c.parentNode.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+  c.parentNode.addEventListener("pointerleave",function(){mx=my=-999});
+  var vis=true;new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(c);
+  function draw(){
+    if(vis){x.clearRect(0,0,W,H);
+      for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+        var dx=p.x-mx,dy=p.y-my,d=Math.sqrt(dx*dx+dy*dy);if(d<140){p.x+=dx/d*1.2;p.y+=dy/d*1.2}
+        x.fillStyle="rgba(180,190,255,.55)";x.beginPath();x.arc(p.x,p.y,1.4,0,6.3);x.fill();
+        for(var j=i+1;j<pts.length;j++){var q=pts[j],ex=p.x-q.x,ey=p.y-q.y,e2=ex*ex+ey*ey;if(e2<16000){x.strokeStyle="rgba(124,140,255,"+(0.16*(1-e2/16000))+")";x.lineWidth=1;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
+        if(d<180){x.strokeStyle="rgba(79,227,193,"+(0.35*(1-d/180))+")";x.beginPath();x.moveTo(p.x,p.y);x.lineTo(mx,my);x.stroke()}
+      }}
+    if(!RM)requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* phone tilt + whatsapp loop */
+var phone=$("#phone");
+if(!RM&&window.matchMedia("(hover:hover)").matches){document.addEventListener("pointermove",function(e){var rx=(e.clientY/window.innerHeight-.5)*-8,ry=(e.clientX/window.innerWidth-.5)*10;phone.style.transform="perspective(1000px) rotateX("+rx+"deg) rotateY("+ry+"deg)"},{passive:true})}
+(function(){
+  var box=$("#wamsgs"),st=$("#wastate");
+  var script=[["u","Ciao! Do you have a table for 4 tonight?","02:12"],["b","Good evening! Yes, I have 20:00 or 21:15 free tonight. Which one works for you?","02:12"],["u","21:15 please, name is Sarah","02:13"],["b","Done ✅ Table for 4 at 21:15, under Sarah. You'll get a reminder this afternoon. Anything else?","02:13"],["u","Is there a vegan option?","02:14"],["b","Yes! Our pumpkin risotto and grilled vegetables are vegan. Buon appetito 🍝","02:14"]];
+  var i=0;
+  function next(){
+    if(i>=script.length){setTimeout(function(){box.innerHTML="";i=0;next()},4200);return}
+    var s=script[i];
+    if(s[0]==="b"){st.textContent="typing…";var t=document.createElement("div");t.className="bub b typing";t.innerHTML="<i></i><i></i><i></i>";box.appendChild(t);
+      setTimeout(function(){t.remove();st.textContent="online";add(s);i++;setTimeout(next,1500)},RM?0:1300)}
+    else{add(s);i++;setTimeout(next,1100)}
+  }
+  function add(s){var d=document.createElement("div");d.className="bub "+s[0];d.textContent=s[1];var m=document.createElement("small");m.textContent=s[2]+(s[0]==="u"?" ✓✓":"");d.appendChild(m);box.appendChild(d);while(box.children.length>6)box.removeChild(box.firstChild)}
+  setTimeout(next,900);
+})();
+
+/* world clocks */
+(function(){
+  var cities=[["New York","America/New_York"],["Toronto","America/Toronto"],["São Paulo","America/Sao_Paulo"],["London","Europe/London"],["Milan","Europe/Rome"],["Lagos","Africa/Lagos"],["Dubai","Asia/Dubai"],["Karachi","Asia/Karachi"],["Mumbai","Asia/Kolkata"],["Singapore","Asia/Singapore"],["Tokyo","Asia/Tokyo"],["Sydney","Australia/Sydney"],["Auckland","Pacific/Auckland"],["Los Angeles","America/Los_Angeles"],["Mexico City","America/Mexico_City"],["Johannesburg","Africa/Johannesburg"]];
+  var row=$("#cities"),html="";
+  function fmt(tz){try{return new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:tz}).format(new Date())}catch(e){return "--:--"}}
+  function hr(tz){try{return +new Intl.DateTimeFormat("en-GB",{hour:"numeric",hour12:false,timeZone:tz}).format(new Date())}catch(e){return 12}}
+  function render(){html="";for(var k=0;k<2;k++)cities.forEach(function(c){var h=hr(c[1]),day=h>=7&&h<20;html+='<span class="city"><i class="d" style="background:'+(day?"#FFC46B":"#7C8CFF")+'"></i>'+c[0]+' <b>'+fmt(c[1])+'</b>'+(day?"":' <span style="opacity:.7">· assistant on night shift</span>')+'</span>'});row.innerHTML=html}
+  render();setInterval(render,30000);
+  try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone;if(tz){var city=tz.split("/").pop().replace(/_/g," ");$("#you").innerHTML='It\'s <b>&nbsp;'+fmt(tz)+'&nbsp;</b> in '+city.replace(/[<>&]/g,"")+'. I work with businesses in <b>&nbsp;every time zone</b>, and reply within 24 hours.'}}catch(e){}
+})();
+
+/* ---------- assistant demo ---------- */
+var BIZ={
+  clinic:{name:"Harbour Smile Clinic",av:"🦷",item:"check-up with a clean",price:"$95",dur:"about 40 minutes",
+    hours:{en:"Monday to Friday 8:30–18:30 and Saturday 9:00–13:00. Closed on Sundays.",it:"dal lunedì al venerdì 8:30–18:30 e il sabato 9:00–13:00. La domenica siamo chiusi.",es:"de lunes a viernes de 8:30 a 18:30 y el sábado de 9:00 a 13:00. Los domingos cerramos.",fr:"du lundi au vendredi de 8h30 à 18h30 et le samedi de 9h à 13h. Fermé le dimanche.",de:"Montag bis Freitag 8:30–18:30 Uhr und Samstag 9:00–13:00 Uhr. Sonntags geschlossen."},
+    slots:["Thu 10:00","Thu 16:30","Fri 11:15"],extra:{q:/(pain|hurt|emergenc|urgent|toothache|dolore|urgen|dolor|douleur|schmerz)/,a:"I'm sorry you're in pain. We keep emergency slots every morning. I can book you for tomorrow at 8:30, or ask the dentist to call you back within the hour. Which do you prefer?"},
+    chips:["Opening hours","How much is a check-up?","Book an appointment","I have toothache","Parlate italiano?"]},
+  resto:{name:"Gnaoo Gatti Bistrot",av:"🍝",item:"tasting menu",price:"$48 per person",dur:"five courses",
+    hours:{en:"Tuesday to Sunday, lunch 12:00–14:30 and dinner 19:00–23:00. Closed on Mondays.",it:"dal martedì alla domenica, pranzo 12:00–14:30 e cena 19:00–23:00. Il lunedì siamo chiusi.",es:"de martes a domingo, comida 12:00–14:30 y cena 19:00–23:00. Los lunes cerramos.",fr:"du mardi au dimanche, déjeuner 12h–14h30 et dîner 19h–23h. Fermé le lundi.",de:"Dienstag bis Sonntag, Mittag 12:00–14:30 und Abend 19:00–23:00 Uhr. Montags geschlossen."},
+    slots:["Tonight 20:00","Tonight 21:15","Tomorrow 19:30"],extra:{q:/(vegan|vegetarian|gluten|allerg|celiac|vegano|vegetarian|sin gluten|sans gluten|glutenfrei)/,a:"Yes! The pumpkin risotto and grilled vegetables are vegan, and most pasta can be made gluten-free. Tell me about any allergy and I'll note it on your booking."},
+    chips:["Are you open tonight?","How much is the tasting menu?","Book a table for 4","Vegan options?","¿Tienen mesa hoy?"]},
+  salon:{name:"Studio Lumen Hair",av:"✂️",item:"cut and blow-dry",price:"$55",dur:"about an hour",
+    hours:{en:"Tuesday to Saturday 9:00–19:00, late opening until 21:00 on Thursdays.",it:"dal martedì al sabato 9:00–19:00, il giovedì fino alle 21:00.",es:"de martes a sábado de 9:00 a 19:00, los jueves hasta las 21:00.",fr:"du mardi au samedi de 9h à 19h, nocturne jusqu'à 21h le jeudi.",de:"Dienstag bis Samstag 9:00–19:00 Uhr, donnerstags bis 21:00 Uhr."},
+    slots:["Wed 11:00","Thu 19:30","Sat 10:15"],extra:{q:/(colou?r|balayage|highlight|dye|tinta|colore|tinte|couleur|farbe)/,a:"Colour starts at $90 and balayage at $160, depending on hair length. I'd book you a free 10-minute consultation first so the stylist can give you an exact price. Shall I?"},
+    chips:["When are you open?","Price for a haircut?","Book me in","How much is balayage?","Vous parlez français ?"]}
+};
+var T={
+  greet:{en:"Hi! I'm the assistant for {name}. I can help with opening hours, prices or a booking. What do you need?",it:"Ciao! Sono l'assistente di {name}. Posso aiutarti con orari, prezzi o una prenotazione. Di cosa hai bisogno?",es:"¡Hola! Soy el asistente de {name}. Puedo ayudarte con horarios, precios o una reserva. ¿Qué necesitas?",fr:"Bonjour ! Je suis l'assistant de {name}. Je peux vous aider pour les horaires, les prix ou une réservation. Que puis-je faire pour vous ?",de:"Hallo! Ich bin der Assistent von {name}. Ich helfe bei Öffnungszeiten, Preisen oder einer Buchung. Was brauchen Sie?"},
+  hours:{en:"We're open {hours} Would you like to book?",it:"Siamo aperti {hours} Vuoi prenotare?",es:"Abrimos {hours} ¿Quieres reservar?",fr:"Nous sommes ouverts {hours} Voulez-vous réserver ?",de:"Wir haben geöffnet: {hours} Möchten Sie buchen?"},
+  price:{en:"A {item} is {price} ({dur}). Want me to find you a time?",it:"Il {item} costa {price} ({dur}). Vuoi che ti trovi un orario?",es:"El {item} cuesta {price} ({dur}). ¿Te busco una hora?",fr:"Le {item} coûte {price} ({dur}). Je vous trouve un créneau ?",de:"{item}: {price} ({dur}). Soll ich einen Termin suchen?"},
+  book:{en:"Great. The next free times are below. Tap one and I'll confirm it.",it:"Perfetto. Ecco i prossimi orari liberi. Toccane uno e confermo.",es:"Genial. Estos son los próximos huecos libres. Toca uno y lo confirmo.",fr:"Parfait. Voici les prochains créneaux libres. Touchez-en un et je confirme.",de:"Super. Hier sind die nächsten freien Zeiten. Tippen Sie auf eine, und ich bestätige."},
+  human:{en:"Of course. I've passed your message to the team, and someone will call you back within the hour.",it:"Certo. Ho passato il tuo messaggio al team, ti richiameranno entro un'ora.",es:"Claro. He pasado tu mensaje al equipo y te llamarán en menos de una hora.",fr:"Bien sûr. J'ai transmis votre message à l'équipe, quelqu'un vous rappelle dans l'heure.",de:"Natürlich. Ich habe Ihre Nachricht ans Team weitergegeben, man ruft Sie innerhalb einer Stunde zurück."},
+  thanks:{en:"You're welcome! Anything else I can help with?",it:"Prego! Posso aiutarti con altro?",es:"¡De nada! ¿Algo más?",fr:"Avec plaisir ! Autre chose ?",de:"Gern geschehen! Kann ich sonst noch helfen?"},
+  lang:{en:"Yes! I speak English, Italiano, Español, Français and Deutsch here, and a real assistant can handle many more.",it:"Certo! Parlo italiano. Come posso aiutarti?",es:"¡Sí, hablo español! ¿En qué te ayudo?",fr:"Oui, je parle français ! Comment puis-je vous aider ?",de:"Ja, ich spreche Deutsch! Wie kann ich helfen?"},
+  where:{en:"You'll find us in the town centre. I can send you a map link by text or WhatsApp. Would that help?",it:"Ci trovi in centro. Posso mandarti il link della mappa via SMS o WhatsApp. Ti va?",es:"Estamos en el centro. Puedo enviarte el enlace del mapa por SMS o WhatsApp. ¿Te sirve?",fr:"Nous sommes au centre-ville. Je peux vous envoyer le lien du plan par SMS ou WhatsApp. Ça vous aide ?",de:"Sie finden uns im Zentrum. Ich kann Ihnen den Kartenlink per SMS oder WhatsApp schicken. Hilft das?"},
+  conf:{en:"You're booked for {slot} ✅ A confirmation is on its way, with a reminder the day before.",it:"Prenotato per {slot} ✅ Ti arriva una conferma e un promemoria il giorno prima.",es:"Reservado para {slot} ✅ Te llega una confirmación y un recordatorio el día antes.",fr:"C'est réservé pour {slot} ✅ Une confirmation arrive, avec un rappel la veille.",de:"Gebucht für {slot} ✅ Eine Bestätigung ist unterwegs, mit Erinnerung am Vortag."},
+  fallback:{en:"Good question! In a real setup I'd answer from your business info. For this demo, try asking about hours, prices or a booking.",it:"Bella domanda! Nella versione reale risponderei con le informazioni della tua attività. Per questa demo chiedimi orari, prezzi o una prenotazione.",es:"¡Buena pregunta! En la versión real respondería con la información de tu negocio. En esta demo, pregúntame horarios, precios o una reserva.",fr:"Bonne question ! En vrai, je répondrais avec les infos de votre entreprise. Pour cette démo, demandez les horaires, les prix ou une réservation.",de:"Gute Frage! In echt würde ich mit Ihren Geschäftsinfos antworten. In dieser Demo fragen Sie nach Zeiten, Preisen oder einer Buchung."}
+};
+var LN={en:"ENGLISH",it:"ITALIANO",es:"ESPAÑOL",fr:"FRANÇAIS",de:"DEUTSCH"};
+function detect(s){
+  var t=" "+s.toLowerCase()+" ",sc={it:0,es:0,fr:0,de:0};
+  [["it",/\b(ciao|buongiorno|buonasera|orari|prenot|quanto|costa|aperti|grazie|vorrei|parlate|italiano|stasera|un tavolo|sono|per favore)\b/g],
+   ["es",/\b(hola|cuánto|cuanto|cuesta|horario|reserv|abiertos|gracias|quiero|mesa|hoy|tienen|español|por favor|buenas)\b/g],
+   ["fr",/\b(bonjour|bonsoir|combien|coûte|horaires|réserv|ouvert|merci|je voudrais|parlez|français|ce soir|s'il vous plaît|vous)\b/g],
+   ["de",/\b(hallo|guten|wie viel|kostet|öffnungszeiten|buchen|termin|geöffnet|danke|ich möchte|sprechen|deutsch|heute|bitte)\b/g]]
+   .forEach(function(p){var m=t.match(p[1]);sc[p[0]]=m?m.length:0});
+  var best="en",bv=0;for(var k in sc)if(sc[k]>bv){bv=sc[k];best=k}return best;
+}
+function intent(s,b){
+  var t=s.toLowerCase();
+  if(b.extra.q.test(t))return "extra";
+  if(/(speak|parlate|parla|hablas|hablan|parlez|sprechen|language|lingua|idioma|langue|sprache|italiano\?|español\?|français|deutsch\?)/.test(t))return "lang";
+  if(/(person|human|someone|staff|operator|call me|persona|umano|humano|quelqu'un|mensch|mitarbeiter|richiam|llám|rappel|rückruf)/.test(t))return "human";
+  if(/(book|reserv|appointment|table|slot|prenot|tavolo|appuntamento|cita|mesa|rendez|termin|buchen|tisch|book me)/.test(t))return "book";
+  if(/(price|cost|how much|€|\$|£|quanto|costa|prezzo|cuánto|cuanto|precio|cuesta|combien|prix|coûte|kostet|preis|wie viel|balayage|haircut|check-up|menu)/.test(t))return "price";
+  if(/(open|hour|close|when|tonight|today|orari|aperti|apert|chius|stasera|oggi|horario|abiert|hoy|horaires|ouvert|ce soir|öffnungs|geöffnet|wann|heute)/.test(t))return "hours";
+  if(/(where|address|location|map|dove|indirizzo|dónde|donde|dirección|où|adresse|wo |adresse)/.test(t))return "where";
+  if(/(thank|thx|grazie|gracias|merci|danke)/.test(t))return "thanks";
+  if(/^(hi|hello|hey|ciao|hola|bonjour|hallo|salut|buongiorno|buenas|guten)\b/.test(t.trim()))return "greet";
+  return "fallback";
+}
+var bizKey="clinic",lang="en",log=$("#log"),busy=false;
+function fill(s,b,extra){return s.replace(/\{(\w+)\}/g,function(_,k){return k==="hours"?b.hours[lang]:(extra&&extra[k])||b[k]||""})}
+function msg(cls,text,tag){var d=document.createElement("div");d.className="m "+cls;if(tag){var l=document.createElement("span");l.className="lang";l.textContent=tag;d.appendChild(l)}d.appendChild(document.createTextNode(text));log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+var queue=[];
+function botSay(text,after,tagLang){
+  if(busy){queue.push([text,after,tagLang]);return}
+  busy=true;var t=document.createElement("div");t.className="m b typing";t.innerHTML="<i></i><i></i><i></i>";log.appendChild(t);log.scrollTop=log.scrollHeight;
+  setTimeout(function(){t.remove();msg("b",text,tagLang&&tagLang!=="en"?LN[tagLang]:null);if(after)after();busy=false;if(queue.length){var nx=queue.shift();botSay(nx[0],nx[1],nx[2])}},RM?0:Math.min(1400,500+text.length*8));
+}
+function showSlots(b){var w=document.createElement("div");w.className="slots";b.slots.forEach(function(s){var bt=document.createElement("button");bt.type="button";bt.textContent=s;bt.addEventListener("click",function(){w.remove();msg("u",s);botSay(fill(T.conf[lang],b,{slot:s}),function(){var tk=document.createElement("div");tk.className="ticket";tk.innerHTML='<span class="k">BOOKING CONFIRMED</span><b></b><p>Sent to the owner\'s WhatsApp and calendar. Reminder scheduled.</p>';tk.querySelector("b").textContent=s+" · "+b.name;log.appendChild(tk);log.scrollTop=log.scrollHeight;toast("📲 New booking sent to the owner's phone")},lang)});w.appendChild(bt)});log.appendChild(w);log.scrollTop=log.scrollHeight}
+function handle(text){
+  if(!text.trim())return;var b=BIZ[bizKey];msg("u",text);
+  var dl=detect(text);if(dl!=="en"||/\b(hi|hello|hey|the|what|when|how|can|do|is|are|i|my)\b/i.test(text))lang=dl;
+  var it=intent(text,b);
+  if(it==="extra")return botSay(b.extra.a,null,"en");
+  botSay(fill(T[it][lang],b),it==="book"?function(){showSlots(b)}:null,lang);
+}
+function setBiz(k){
+  bizKey=k;lang="en";var b=BIZ[k];$("#bizname").textContent=b.name;$("#bizav").textContent=b.av;log.innerHTML="";
+  var ch=$("#chips");ch.innerHTML="";b.chips.forEach(function(c){var bt=document.createElement("button");bt.type="button";bt.textContent=c;bt.addEventListener("click",function(){handle(c)});ch.appendChild(bt)});
+  busy=false;queue=[];msg("b",fill(T.greet.en,b));
+  $$(".tab").forEach(function(t){t.setAttribute("aria-selected",t.dataset.biz===k?"true":"false")});
+  stopVoice();
+}
+$$(".tab").forEach(function(t){t.addEventListener("click",function(){setBiz(t.dataset.biz)})});
+$("#send").addEventListener("submit",function(e){e.preventDefault();var q=$("#q");handle(q.value);q.value=""});
+var started=false;new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;setBiz("clinic")}},{threshold:.3}).observe($("#chatbox"));
+
+/* voice mode */
+var cb=$("#chatbox"),wave=$("#wave"),bars=[];for(var i=0;i<28;i++){var bi=document.createElement("i");wave.appendChild(bi);bars.push(bi)}
+$$(".mode button").forEach(function(m){m.addEventListener("click",function(){$$(".mode button").forEach(function(x){x.setAttribute("aria-pressed",x===m?"true":"false")});cb.classList.toggle("v",m.dataset.mode==="voice");if(m.dataset.mode!=="voice")stopVoice()})});
+var CALLS={
+  clinic:[["Assistant","Good morning, Harbour Smile Clinic, this is the virtual assistant. How can I help?"],["Caller","Hi, I'd like to book a check-up, ideally this week."],["Assistant","Of course. I have Thursday at 10 or 4:30, or Friday at 11:15. Which suits you?"],["Caller","Thursday at 4:30 please."],["Assistant","Lovely, you're booked for Thursday at 4:30. I'll text you a confirmation now. Have a great day!"]],
+  resto:[["Assistant","Buonasera, Gnaoo Gatti Bistrot, the virtual assistant speaking. How can I help?"],["Caller","Hi, do you have a table for four tonight?"],["Assistant","Yes, I have 8 o'clock or 9:15. Which would you like?"],["Caller","9:15, under Sarah."],["Assistant","Perfect, a table for four at 9:15 under Sarah. See you tonight!"]],
+  salon:[["Assistant","Hi, Studio Lumen Hair, I'm the virtual assistant. What can I do for you?"],["Caller","Can I get a cut and blow-dry on Saturday?"],["Assistant","Sure. Saturday at 10:15 is free. It's 55 dollars and takes about an hour. Shall I book it?"],["Caller","Yes please."],["Assistant","Done! You're booked for Saturday at 10:15. I'll send a reminder the day before."]]
+};
+var vRun=0,animId=0,level=0;
+function animWave(){bars.forEach(function(b,i){var h=6+level*(18+Math.sin(Date.now()/90+i*.7)*14+Math.random()*10);b.style.height=Math.max(6,h)+"px"});$("#orb").style.transform="scale("+(1+level*.08)+")";level*=.93;animId=requestAnimationFrame(animWave)}
+function stopVoice(){vRun++;try{speechSynthesis.cancel()}catch(e){}cancelAnimationFrame(animId);level=0;bars.forEach(function(b){b.style.height="8px"});$("#vplay").textContent="▶ Play sample call";$("#vline").innerHTML="<b>SAMPLE PHONE CALL</b>Press play to hear the assistant answer a call."}
+$("#vplay").addEventListener("click",function(){
+  if($("#vplay").dataset.on==="1"){$("#vplay").dataset.on="0";return stopVoice()}
+  var run=++vRun,lines=CALLS[bizKey],k=0,canSpeak="speechSynthesis" in window,voices=canSpeak?speechSynthesis.getVoices():[];if(canSpeak)try{speechSynthesis.cancel()}catch(e){}
+  $("#vplay").dataset.on="1";$("#vplay").textContent="■ Stop";cancelAnimationFrame(animId);animWave();
+  function pick(who){var en=voices.filter(function(v){return /^en/i.test(v.lang)});if(!en.length)return null;return who==="Assistant"?(en.find(function(v){return /female|samantha|serena|libby|aria|google uk english female/i.test(v.name)})||en[0]):(en.find(function(v){return /male|daniel|alex|guy|google us english/i.test(v.name)})||en[en.length-1])}
+  function say(){
+    if(run!==vRun)return;if(k>=lines.length){$("#vplay").dataset.on="0";$("#vplay").textContent="↺ Play again";cancelAnimationFrame(animId);return}
+    var L=lines[k++],box=$("#vline");box.innerHTML="";var b=document.createElement("b");b.textContent=L[0].toUpperCase();box.appendChild(b);box.appendChild(document.createTextNode(L[1]));
+    var pulse=setInterval(function(){level=Math.min(1,level+.5+Math.random()*.3)},140);
+    var fired=false;function done(){if(fired)return;fired=true;clearInterval(pulse);clearTimeout(guard);setTimeout(say,350)}
+    var guard=setTimeout(done,2500+L[1].length*90);
+    if(canSpeak&&voices.length){try{var u=new SpeechSynthesisUtterance(L[1]);var v=pick(L[0]);if(v)u.voice=v;u.rate=1.02;u.pitch=L[0]==="Assistant"?1.08:.92;u.onend=done;u.onerror=done;speechSynthesis.speak(u);return}catch(e){}}
+    clearTimeout(guard);
+    setTimeout(done,1200+L[1].length*45);
+  }
+  say();
+});
+if("speechSynthesis" in window)try{speechSynthesis.onvoiceschanged=function(){}}catch(e){}
+
+/* before/after */
+(function(){
+  var ba=$("#ba"),drag=false;
+  function set(p){p=Math.max(0,Math.min(100,p));ba.style.setProperty("--x",p+"%");ba.setAttribute("aria-valuenow",Math.round(p))}
+  function at(e){var r=ba.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)}
+  ba.addEventListener("pointerdown",function(e){drag=true;ba.setPointerCapture(e.pointerId);at(e)});
+  ba.addEventListener("pointermove",function(e){if(drag)at(e)});
+  ba.addEventListener("pointerup",function(){drag=false});ba.addEventListener("pointercancel",function(){drag=false});
+  ba.addEventListener("keydown",function(e){var v=+ba.getAttribute("aria-valuenow");if(e.key==="ArrowLeft"){set(v-5);e.preventDefault()}if(e.key==="ArrowRight"){set(v+5);e.preventDefault()}});
+  var done=false;new IntersectionObserver(function(es){if(es[0].isIntersecting&&!done&&!RM){done=true;var t0=null;(function sweep(t){if(!t0)t0=t;var p=(t-t0)/2200;if(drag)return;set(50+Math.sin(p*Math.PI*2)*32*(1-p));if(p<1)requestAnimationFrame(sweep);else set(50)})(performance.now())}},{threshold:.5}).observe(ba);
+  var mq=$("#mqt"),off=0;if(!RM)setInterval(function(){off=(off+1)%400;mq.style.marginLeft=(-off)+"px"},40);
+})();
+
+/* prices */
+var P={
+  usd:{s:"$",site:299,chatSetup:149,chatMo:39,vsSetup:199,vsMo:99,vsX:"0.30",vpSetup:299,vpMo:249,vpX:"0.25",mkt:199,hr:35},
+  gbp:{s:"£",site:249,chatSetup:129,chatMo:35,vsSetup:169,vsMo:85,vsX:"0.26",vpSetup:259,vpMo:215,vpX:"0.22",mkt:169,hr:30},
+  eur:{s:"€",site:290,chatSetup:149,chatMo:39,vsSetup:199,vsMo:99,vsX:"0.30",vpSetup:299,vpMo:249,vpX:"0.25",mkt:199,hr:32}
+};
+var curC="usd",bill="m";
+function per(m){return bill==="y"?(m*10)+"/year":m+"/month"}
+function set(k,html){$$('[data-p="'+k+'"]').forEach(function(e){e.innerHTML=html})}
+function render(anim){
+  var p=P[curC],s=p.s;
+  var go=function(){
     set("siteUp",s+p.site+" <small>from</small>");
     set("siteAiUp",s+(p.site+p.chatSetup)+" <small>from, one-off</small>");
-    set("siteAiMo","then "+s+p.chatMo+"/month for the assistant, first month free");
+    set("siteAiMo","then "+s+per(p.chatMo)+" for the assistant, first month free");
     set("growthUp",s+(p.site+p.vsSetup)+" <small>from, one-off</small>");
-    set("growthMo","then "+s+(p.vsMo+p.mkt)+"/month for voice assistant and marketing, first assistant month free");
-    set("chatSetup",s+p.chatSetup); set("chatMo",s+p.chatMo);
-    set("vsSetup",s+p.vsSetup); set("vsMo",s+p.vsMo); set("vsExtra","Extra minutes "+s+p.vsX+" each");
-    set("vpSetup",s+p.vpSetup); set("vpMo",s+p.vpMo); set("vpExtra","Extra minutes "+s+p.vpX+" each");
-    set("hourly",s+p.hr+"/hour"); set("mkt",s+p.mkt+"/month");
-    document.querySelectorAll(".cur button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.c===c?"true":"false")});
-    try{localStorage.setItem("cur",c)}catch(e){}
-  }
-  var start="usd";
-  try{var saved=localStorage.getItem("cur");if(P[saved])start=saved;else{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";if(tz==="Europe/London")start="gbp";else if(tz.indexOf("Europe/")===0)start="eur";}}catch(e){}
-  render(start);
-  document.querySelectorAll(".cur button").forEach(function(b){b.addEventListener("click",function(){render(b.dataset.c)})});
-
-  document.querySelectorAll("[data-copy]").forEach(function(b){
-    b.addEventListener("click",function(){
-      var el=document.getElementById(b.dataset.copy),t=el.textContent,label=b.textContent;
-      function done(){b.textContent="Copied";setTimeout(function(){b.textContent=label},1600)}
-      function fallback(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected, press copy"}
-      try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
-    });
-  });
-
-  var log=document.getElementById("log"),quick=document.getElementById("quick");
-  var flow={
-    start:{bot:"Hi! I'm the Harbour Smile Clinic assistant. I can help with opening hours, prices or booking a check-up. What do you need?",opts:["hours","price","book","human"]},
-    hours:{me:"When are you open?",bot:"We're open Monday to Friday 8:30–18:30 and Saturday 9:00–13:00. We're closed on Sundays. Would you like to book a visit?",opts:["book","price"]},
-    price:{me:"How much is a check-up?",bot:"A check-up with a clean is $95 and takes about 40 minutes. New patients get a free X-ray on their first visit.",opts:["book","hours"]},
-    book:{me:"I'd like to book a check-up",bot:"Great. The next free slots are Thursday at 10:00 or 16:30, or Friday at 11:15. Which works for you?",opts:["slot","human"]},
-    slot:{me:"Thursday at 16:30 please",bot:"You're booked for Thursday at 16:30. I've sent a confirmation by text, and you'll get a reminder the day before. Anything else?",opts:["restart"]},
-    human:{me:"Can I talk to a person?",bot:"Of course. I've sent your request to the front desk, and someone will call you back within the hour. You can also call us directly during opening hours.",opts:["restart"]},
-    restart:{me:"Start over",reset:true}
+    set("growthMo","then "+s+per(p.vsMo+p.mkt)+" for voice assistant and marketing, first assistant month free");
+    set("chatSetup","+ "+s+p.chatSetup+" setup");set("chatMo",s+(bill==="y"?p.chatMo*10:p.chatMo)+" <small>/"+(bill==="y"?"year":"month")+"</small>");
+    set("vsSetup","+ "+s+p.vsSetup+" setup");set("vsMo",s+(bill==="y"?p.vsMo*10:p.vsMo)+" <small>/"+(bill==="y"?"year":"month")+"</small>");set("vsExtra","Extra minutes "+s+p.vsX+" each");
+    set("vpSetup","+ "+s+p.vpSetup+" setup");set("vpMo",s+(bill==="y"?p.vpMo*10:p.vpMo)+" <small>/"+(bill==="y"?"year":"month")+"</small>");set("vpExtra","Extra minutes "+s+p.vpX+" each");
+    set("hourly",s+p.hr+"/hour");set("mkt",s+p.mkt+"/month");
+    $$(".flip").forEach(function(f){f.classList.remove("go")});
+    calc();
   };
-  var labels={hours:"Opening hours",price:"Check-up price",book:"Book a check-up",slot:"Thursday 16:30",human:"Talk to a person",restart:"Start over"};
-  function bubble(cls,t){var d=document.createElement("div");d.className="msg "+cls;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
-  function show(k){
-    var n=flow[k];
-    if(n.reset){log.innerHTML="";show("start");return}
-    if(n.me)bubble("me",n.me);
-    quick.innerHTML="";
-    setTimeout(function(){bubble("bot",n.bot);
-      (n.opts||[]).forEach(function(o){var b=document.createElement("button");b.type="button";b.textContent=labels[o];b.addEventListener("click",function(){show(o)});quick.appendChild(b)});
-    },n.me?450:0);
-  }
-  show("start");
+  if(anim&&!RM){$$(".flip").forEach(function(f){f.classList.add("go")});setTimeout(go,220)}else go();
+  $$("[data-c]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.c===curC?"true":"false")});
+  $$("[data-b]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.b===bill?"true":"false")});
+  try{localStorage.setItem("cur",curC)}catch(e){}
+}
+try{var sv=localStorage.getItem("cur");if(P[sv])curC=sv;else{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";if(tz==="Europe/London")curC="gbp";else if(tz.indexOf("Europe/")===0)curC="eur"}}catch(e){}
+$$("[data-c]").forEach(function(b){b.addEventListener("click",function(){curC=b.dataset.c;render(true)})});
+$$("[data-b]").forEach(function(b){b.addEventListener("click",function(){bill=b.dataset.b;render(true)})});
+$$(".plan").forEach(function(pl){pl.addEventListener("pointermove",function(e){var r=pl.getBoundingClientRect();pl.style.setProperty("--mx",(e.clientX-r.left)+"px");pl.style.setProperty("--my",(e.clientY-r.top)+"px")})});
+
+/* calculator */
+var shown=0,anim=0;
+function calc(){
+  var s=P[curC].s,a=+$("#r1").value,v=+$("#r2").value,c=+$("#r3").value;
+  $("#o1").textContent=a;$("#o2").textContent=s+v;$("#o3").textContent=c+"%";
+  ["#r1","#r2","#r3"].forEach(function(id){var r=$(id);r.style.setProperty("--p",((r.value-r.min)/(r.max-r.min)*100)+"%")});
+  var lost=Math.round(a*v*(c/100)*52/12),cost=P[curC].vsMo,times=lost/cost;
+  $("#cost").textContent=s+cost+"/mo";$("#times").textContent=(times>=1?times.toFixed(1):times.toFixed(2))+"×";
+  $("#barf").style.width=Math.min(100,times/20*100)+"%";
+  var from=shown,to=lost,t0=null;cancelAnimationFrame(anim);
+  function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/500),val=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));shown=val;$("#lost").textContent=s+val.toLocaleString("en-US");if(p<1)anim=requestAnimationFrame(step)}
+  RM?($("#lost").textContent=s+to.toLocaleString("en-US"),shown=to):anim=requestAnimationFrame(step);
+}
+["#r1","#r2","#r3"].forEach(function(id){$(id).addEventListener("input",calc)});
+render(false);
+
+/* tilt card */
+var tilt=$("#tilt");
+if(!RM&&window.matchMedia("(hover:hover)").matches){tilt.addEventListener("pointermove",function(e){var r=tilt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform="perspective(900px) rotateY("+(x*10)+"deg) rotateX("+(-y*10)+"deg)"});tilt.addEventListener("pointerleave",function(){tilt.style.transform=""})}
+
+/* timeline */
+var tl=$("#tl"),tlFill=$("#tlfill"),steps=$$("#tl .st");
+function tlUpdate(){var r=tl.getBoundingClientRect(),vh=window.innerHeight,p=Math.max(0,Math.min(1,(vh*.75-r.top)/(r.height+vh*.2)));var vert=window.innerWidth<=860;if(vert){tlFill.style.height=(p*100)+"%";tlFill.style.width=""}else{tlFill.style.width=(p*100)+"%";tlFill.style.height=""}steps.forEach(function(s,i){s.classList.toggle("on",p>=i/steps.length+.02)})}
+tlUpdate();onScroll();
+
+/* faq: one open at a time */
+$$(".faq details").forEach(function(d){d.addEventListener("toggle",function(){if(d.open)$$(".faq details").forEach(function(o){if(o!==d)o.open=false})})});
+
+/* copy email */
+$$("[data-copy]").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var t=$("#"+b.dataset.copy).textContent;try{navigator.clipboard.writeText(t).then(function(){toast("Email copied")},function(){toast(t)})}catch(err){toast(t)}})});
 })();
 </script>
-
 </body>
 </html>

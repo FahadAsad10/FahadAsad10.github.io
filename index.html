@@ -222,6 +222,10 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); letter-spacing: -.025em; line-height
 .repo b { font: 700 1.05rem var(--body); overflow-wrap: anywhere; }
 .repo p { margin: 0; color: var(--muted); font-size: .9rem; }
 .repo .lang { font: .74rem var(--mono); color: var(--cyan); }
+.cats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.cats a { font: 500 .82rem var(--mono); color: var(--text); text-decoration: none; padding: 8px 14px; border: 1px solid var(--line); border-radius: 99px; background: rgba(255,255,255,.02); transition: border-color .2s, box-shadow .2s; }
+.cats a:hover { border-color: var(--cyan); box-shadow: 0 0 18px rgba(120,200,255,.18); }
+.subhead[id] { scroll-margin-top: 90px; }
 .subhead { font: 500 .78rem var(--mono); color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-top: 48px; }
 
 /* about */
@@ -387,7 +391,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--cyan); }
         <div class="fact"><b>76%</b><span>of churners flagged in advance by Churn Radar</span></div>
         <div class="fact"><b>13k/s</b><span>requests served by one Snaplink container</span></div>
         <div class="fact"><b>43%</b><span>less forecast error than the rule of thumb (Sales Forecaster)</span></div>
-        <div class="fact"><b>12</b><span>products shipped, all with source code</span></div>
+        <div class="fact"><b>15</b><span>products shipped, all with source code</span></div>
       </div>
     </div>
   </div>
@@ -451,26 +455,47 @@ footer a { text-decoration: none; } footer a:hover { color: var(--cyan); }
           </div>
           <a class="viewall" href="https://github.com/FahadAsad10?tab=repositories" target="_blank" rel="noopener">All repos ↗</a>
         </div>
+        <nav class="cats" aria-label="Project categories"><a href="#video">🎬 AI video creation</a><a href="#agents">🤖 AI agents</a><a href="#web-design">🌐 Web design</a><a href="#analytics">📈 Business analytics</a><a href="#automation">⚡ AI automation</a></nav>
 
-        <div class="subhead">AI agents &amp; video</div>
+        <div class="subhead" id="video">AI video creation</div>
         <div class="bento">
           <article class="card w6">
-            <a class="go" href="https://github.com/FahadAsad10/helpdesk-agent" target="_blank" rel="noopener" aria-label="Helpdesk Agent on GitHub">↗</a>
+            <a class="go" href="https://github.com/FahadAsad10/cutroom" target="_blank" rel="noopener" aria-label="Cutroom on GitHub">↗</a>
             <div class="split">
               <div>
-                <span class="tag">AI agent</span>
-                <h3>Helpdesk Agent</h3>
+                <span class="tag">AI agent · Video editing</span>
+                <h3>Cutroom</h3>
                 <div class="impact">
-                  <div><small>Problem</small><span>Support teams spend their day on the follow-through: tracking parcels, checking return windows, refunding double charges. Handing that to an AI is only useful if it can't be talked into giving money away.</span></div>
-                  <div><small>Built</small><span>An AI agent that looks up the order, checks the policy and takes the action itself through tools: refunds, vouchers, replacements, address changes, escalations. The shop's rules live in code, so no ticket can bend them, and refunds over €100 wait for a person.</span></div>
-                  <div class="res"><small>Result</small><span>Every step on screen, from reasoning to tool call to reply. A 12-scenario eval suite runs on every push, including a prompt-injection ticket that tries to refund someone else's order.</span></div>
+                  <div><small>Problem</small><span>Most editing time on short videos goes on the dull part: finding the false start, cutting the retake, removing dead air, reframing for Reels and adding captions.</span></div>
+                  <div><small>Built</small><span>An AI agent you talk to like an editor. It reads the transcript and calls real editing tools on a non-destructive timeline: cut, trim, tighten pauses, keep the best lines, reframe to 9:16, add captions, a title and music. Its limits live in code, so it can’t wreck the video.</span></div>
+                  <div class="res"><small>Result</small><span>One sentence turns a 50-second raw recording with a retake into a 22-second vertical edit with karaoke captions and ducked music. Every tool call is on screen, and every edit can be undone.</span></div>
                 </div>
-                <div class="kpi"><span>10 tools, guardrails in code</span><span>Human approval queue</span><span>12/12 scenario evals</span></div>
-                <p class="note">The live demo drives the same loop and tools with a rule-based planner, so it runs without an API key.</p>
-                <a class="live" href="helpdesk-agent/">▶ Try the live demo</a>
-                <div class="chips"><span>Python</span><span>Claude API</span><span>Tool use</span><span>Agent evals</span><span>Streamlit</span></div>
+                <div class="kpi"><span>14 editing tools</span><span>10/10 scenario evals</span><span>Renders with ffmpeg</span></div>
+                <p class="note">The live demo runs the same tools with a rule-based planner in your browser, so no API key is needed. The Python app uses Claude.</p>
+                <a class="live" href="cutroom/">▶ Try the live demo</a>
+                <div class="chips"><span>Python</span><span>Claude API</span><span>Tool use</span><span>ffmpeg</span><span>Canvas</span></div>
               </div>
-              <div class="shot"><img src="assets/helpdesk-agent.jpg" alt="Helpdesk Agent trace: a prompt-injection ticket is blocked by a guardrail and escalated to Trust and Safety" loading="lazy"></div>
+              <div class="shot"><img src="assets/cutroom.jpg" alt="Cutroom: the agent’s tool calls next to the edited 9:16 preview with captions" loading="lazy"></div>
+            </div>
+          </article>
+
+          <article class="card w6">
+            <a class="go" href="https://github.com/FahadAsad10/caption-forge" target="_blank" rel="noopener" aria-label="Caption Forge on GitHub">↗</a>
+            <div class="split">
+              <div>
+                <span class="tag">AI video · Captions &amp; subtitles</span>
+                <h3>Caption Forge</h3>
+                <div class="impact">
+                  <div><small>Problem</small><span>Auto-captions are a wall of text that changes mid-sentence and flashes past. Most people watch social video with the sound off, and translation makes captions longer and faster still.</span></div>
+                  <div><small>Built</small><span>A caption studio that re-cuts word-timed transcripts into captions people can read, checks every caption against broadcast reading-speed rules, translates within a character budget per sentence, and burns in clean, boxed or karaoke styles.</span></div>
+                  <div class="res"><small>Result</small><span>On the sample clip, raw auto-captions go from 0% readable to 89% clean in one click, in English, Italian, Spanish, French and German, exported as SRT, VTT or a finished MP4.</span></div>
+                </div>
+                <div class="kpi"><span>Reading-speed checker</span><span>4 languages, timing kept</span><span>Burned-in styles</span></div>
+                <p class="note">The browser studio is free and private: nothing is uploaded. The sample translations were written by hand; with an API key, Claude writes them under the same budgets.</p>
+                <a class="live" href="caption-forge/">▶ Open the free studio</a>
+                <div class="chips"><span>Python</span><span>Claude API</span><span>ffmpeg</span><span>libass</span><span>Canvas</span></div>
+              </div>
+              <div class="shot"><img src="assets/caption-forge.jpg" alt="Caption Forge: Spanish captions on a vertical café video next to the translation budget panel" loading="lazy"></div>
             </div>
           </article>
 
@@ -495,7 +520,73 @@ footer a { text-decoration: none; } footer a:hover { color: var(--cyan); }
           </article>
         </div>
 
-        <div class="subhead">Business analytics</div>
+        <div class="subhead" id="agents">AI agents</div>
+        <div class="bento">
+          <article class="card w6">
+            <a class="go" href="https://github.com/FahadAsad10/research-desk" target="_blank" rel="noopener" aria-label="Research Desk on GitHub">↗</a>
+            <div class="split">
+              <div>
+                <span class="tag">Multi-agent · Verified citations</span>
+                <h3>Research Desk</h3>
+                <div class="impact">
+                  <div><small>Problem</small><span>Research is the job people most want to hand to AI, and the one where one invented number or a trusted advert does the most damage.</span></div>
+                  <div><small>Built</small><span>A team of agents: a lead splits the question, researchers search and read in parallel, plain code checks every quote against its source, and a writer builds a brief where every sentence cites a verified claim. Sponsored pages and prompt-injection text are kept out twice.</span></div>
+                  <div class="res"><small>Result</small><span>Briefs with numbered citations you can click to see the exact quote. In the evals every cited claim is verified, and the sponsored page with a hidden instruction is never cited.</span></div>
+                </div>
+                <div class="kpi"><span>Parallel researchers</span><span>Verifier in code</span><span>22/22 graded checks</span></div>
+                <p class="note">The live demo replays the offline team on a fictional 14-page library and runs the verifier live: try to sneak a changed number past it.</p>
+                <a class="live" href="research-desk/">▶ Try the live demo</a>
+                <div class="chips"><span>Python</span><span>Claude API</span><span>Multi-agent</span><span>Structured outputs</span><span>Evals</span></div>
+              </div>
+              <div class="shot"><img src="assets/research-desk.jpg" alt="Research Desk: four researchers at work next to a cited brief" loading="lazy"></div>
+            </div>
+          </article>
+
+          <article class="card w6">
+            <a class="go" href="https://github.com/FahadAsad10/helpdesk-agent" target="_blank" rel="noopener" aria-label="Helpdesk Agent on GitHub">↗</a>
+            <div class="split">
+              <div>
+                <span class="tag">AI agent</span>
+                <h3>Helpdesk Agent</h3>
+                <div class="impact">
+                  <div><small>Problem</small><span>Support teams spend their day on the follow-through: tracking parcels, checking return windows, refunding double charges. Handing that to an AI is only useful if it can't be talked into giving money away.</span></div>
+                  <div><small>Built</small><span>An AI agent that looks up the order, checks the policy and takes the action itself through tools: refunds, vouchers, replacements, address changes, escalations. The shop's rules live in code, so no ticket can bend them, and refunds over €100 wait for a person.</span></div>
+                  <div class="res"><small>Result</small><span>Every step on screen, from reasoning to tool call to reply. A 12-scenario eval suite runs on every push, including a prompt-injection ticket that tries to refund someone else's order.</span></div>
+                </div>
+                <div class="kpi"><span>10 tools, guardrails in code</span><span>Human approval queue</span><span>12/12 scenario evals</span></div>
+                <p class="note">The live demo drives the same loop and tools with a rule-based planner, so it runs without an API key.</p>
+                <a class="live" href="helpdesk-agent/">▶ Try the live demo</a>
+                <div class="chips"><span>Python</span><span>Claude API</span><span>Tool use</span><span>Agent evals</span><span>Streamlit</span></div>
+              </div>
+              <div class="shot"><img src="assets/helpdesk-agent.jpg" alt="Helpdesk Agent trace: a prompt-injection ticket is blocked by a guardrail and escalated to Trust and Safety" loading="lazy"></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="subhead" id="web-design">Web design</div>
+        <div class="bento">
+          <article class="card w6">
+            <a class="go" href="portfolio/" aria-label="Websites that win customers">↗</a>
+            <div class="split">
+              <div>
+                <span class="tag">Web design · AI assistants</span>
+                <h3>Websites that win customers</h3>
+                <div class="impact">
+                  <div><small>Problem</small><span>Small businesses lose customers to slow, dated websites and to calls nobody answers after hours.</span></div>
+                  <div><small>Built</small><span>Fast, modern websites with an AI assistant that answers questions and takes bookings day and night, shown with a sample bistro site, a before-and-after redesign slider and a missed-calls calculator.</span></div>
+                  <div class="res"><small>Result</small><span>A live assistant you can talk to, clear prices, and about a week from first call to a site that’s live.</span></div>
+                </div>
+                <div class="kpi"><span>Live assistant demo</span><span>Redesign slider</span><span>Live in about a week</span></div>
+                <p class="note">Pairs well with the video tools above: captions and short edits for the videos on your site and socials.</p>
+                <a class="live" href="portfolio/">▶ See the web design portfolio</a>
+                <div class="chips"><span>HTML/CSS</span><span>JavaScript</span><span>AI assistant</span><span>SEO</span><span>Responsive</span></div>
+              </div>
+              <div class="shot"><img src="assets/web-design.jpg" alt="Web design portfolio page with a live AI assistant demo" loading="lazy"></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="subhead" id="analytics">Business analytics</div>
         <div class="bento">
           <article class="card w6">
             <a class="go" href="https://github.com/FahadAsad10/sales-forecaster" target="_blank" rel="noopener" aria-label="Sales Forecaster on GitHub">↗</a>
@@ -587,7 +678,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--cyan); }
           </article>
         </div>
 
-        <div class="subhead">AI automation</div>
+        <div class="subhead" id="automation">AI automation</div>
         <div class="bento">
           <article class="card w6">
             <a class="go" href="https://github.com/FahadAsad10/lead-qualifier" target="_blank" rel="noopener" aria-label="Lead Qualifier on GitHub">↗</a>
@@ -887,7 +978,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--cyan); }
   fetch('https://api.github.com/users/FahadAsad10/repos?sort=updated&per_page=7')
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (repos) {
-      repos = repos.filter(function (r) { return !r.fork && !/\.github\.io$/i.test(r.name) && r.name.toLowerCase() !== 'fahadasad10' && ['resumefit-ai', 'askmydocs', 'github-pulse-mcp', 'churn-radar', 'taskhub-api', 'snaplink-go', 'sales-forecaster', 'customer-segments', 'invoice-extractor', 'lead-qualifier', 'helpdesk-agent', 'shorts-studio'].indexOf(r.name.toLowerCase()) < 0; }).slice(0, 6);
+      repos = repos.filter(function (r) { return !r.fork && !/\.github\.io$/i.test(r.name) && r.name.toLowerCase() !== 'fahadasad10' && ['resumefit-ai', 'askmydocs', 'github-pulse-mcp', 'churn-radar', 'taskhub-api', 'snaplink-go', 'sales-forecaster', 'customer-segments', 'invoice-extractor', 'lead-qualifier', 'helpdesk-agent', 'shorts-studio', 'caption-forge', 'cutroom', 'research-desk'].indexOf(r.name.toLowerCase()) < 0; }).slice(0, 6);
       if (!repos.length) return;
       grid.innerHTML = repos.map(function (r) {
         return '<a class="repo" href="' + esc(r.html_url) + '" target="_blank" rel="noopener"><span class="path">FahadAsad10 / ' + esc(r.name) + '</span><b>' + esc(r.name.replace(/[-_]+/g, ' ')) + '</b><p>' + esc(r.description || 'No description yet.') + '</p>' + (r.language ? '<span class="lang">● ' + esc(r.language) + '</span>' : '') + '</a>';

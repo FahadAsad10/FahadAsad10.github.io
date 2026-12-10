@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caption Forge · live studio</title>
+<meta name="description" content="Fix auto-captions, translate subtitles that stay readable, and burn in caption styles, in your browser. Free, no sign-up. By Fahad Asad.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fahadasad10.github.io/caption-forge/">
+<meta property="og:title" content="Caption Forge: captions people can actually read">
+<meta property="og:description" content="Turn messy auto-captions into broadcast-quality subtitles, translate them within reading-speed budgets, and export SRT, VTT or a captioned video.">
+<meta property="og:image" content="https://fahadasad10.github.io/assets/caption-forge.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07070c; --panel: #11111a; --panel2: #171722; --line: #252534; --text: #eeeef4; --muted: #9b9bb0;
+  --amber: #ffb35c; --violet: #8b7cff; --ok: #5ee6a8; --warn: #ffcf5c; --err: #ff7a85;
+  --grad: linear-gradient(110deg, #ffb35c, #ff7ab6 55%, #8b7cff);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+body::before { content: ""; position: fixed; inset: -20% -10% auto; height: 70vh; background: radial-gradient(closest-side, rgba(255,179,92,.10), transparent), radial-gradient(closest-side at 70% 40%, rgba(139,124,255,.12), transparent); pointer-events: none; z-index: -1; }
+a { color: var(--amber); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font: inherit; color: inherit; }
+.bar { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 10px 18px; border-bottom: 1px solid var(--line); font-size: 13.5px; background: rgba(7,7,12,.7); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 5; }
+.bar span { color: var(--muted); }
+.wrap { max-width: 1360px; margin: 0 auto; padding: 22px 18px 40px; }
+.head { display: flex; justify-content: space-between; gap: 18px; align-items: end; flex-wrap: wrap; margin-bottom: 18px; }
+.eyebrow { font: 600 11.5px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+h1 { margin: 8px 0 4px; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.03em; font-weight: 900; line-height: 1.05; }
+h1 .g { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { color: var(--muted); max-width: 720px; margin: 0; font-size: 15px; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+select, input[type=text], textarea { background: var(--panel2); border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 8px 10px; font: inherit; }
+.btn { border: 1px solid var(--line); background: var(--panel2); border-radius: 11px; padding: 9px 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.btn:hover { border-color: #3a3a50; }
+.btn.hot { border: 0; background: var(--grad); color: #120b10; box-shadow: 0 8px 30px rgba(255,122,182,.25); }
+.btn.hot.pulse { animation: pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(255,179,92,.18), 0 8px 30px rgba(255,122,182,.35); } }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; }
+.stage { position: relative; border-radius: 16px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+.stage video, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage video { object-fit: contain; }
+.bigplay { position: absolute; inset: 0; margin: auto; width: 74px; height: 74px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); backdrop-filter: blur(6px); font-size: 26px; cursor: pointer; z-index: 2; }
+.bigplay.hide { display: none; }
+.banner { position: absolute; left: 12px; top: 12px; z-index: 2; font: 600 11.5px "JetBrains Mono", monospace; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.15); padding: 5px 9px; border-radius: 8px; }
+.banner.raw { color: var(--err); } .banner.fixed { color: var(--ok); }
+.transport { display: flex; align-items: center; gap: 10px; padding: 12px 14px 4px; }
+.round { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--text); color: #000; cursor: pointer; font-size: 14px; flex: none; }
+.time { font: 500 12px "JetBrains Mono", monospace; color: var(--muted); }
+.spacer { flex: 1; }
+.tl { padding: 6px 14px 14px; }
+.tl canvas { width: 100%; height: 86px; display: block; border-radius: 10px; background: var(--panel2); cursor: pointer; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); padding: 0 14px 14px; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+.kpi { padding: 14px; }
+.kpi small { display: block; color: var(--muted); font-size: 12px; }
+.kpi b { font-size: 24px; letter-spacing: -0.02em; }
+.kpi .delta { font-size: 12px; color: var(--ok); margin-left: 6px; }
+.panel { padding: 14px; position: sticky; top: 62px; }
+.tabs { display: flex; gap: 4px; background: var(--panel2); padding: 4px; border-radius: 12px; margin-bottom: 12px; overflow-x: auto; }
+.tabs button { flex: 1; border: 0; background: transparent; color: var(--muted); padding: 8px 10px; border-radius: 9px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.tabs button.on { background: var(--line); color: var(--text); }
+.tabs button .n { font-size: 11px; background: var(--err); color: #000; border-radius: 99px; padding: 0 6px; margin-left: 4px; }
+.pane { display: none; max-height: calc(100vh - 190px); overflow: auto; padding-right: 2px; }
+.pane.on { display: block; }
+.cue { display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 9px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 7px; background: var(--panel2); }
+.cue.now { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber) inset; }
+.cue .no { font: 600 11px "JetBrains Mono", monospace; color: var(--muted); padding-top: 3px; cursor: pointer; }
+.cue .t { font: 500 11px "JetBrains Mono", monospace; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.cue textarea { width: 100%; margin-top: 5px; resize: none; padding: 6px 8px; font-size: 13.5px; line-height: 1.4; overflow: hidden; }
+.tag { font: 600 10.5px "JetBrains Mono", monospace; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line); }
+.tag.ok { color: var(--ok); } .tag.warn { color: var(--warn); border-color: rgba(255,207,92,.35); } .tag.error { color: var(--err); border-color: rgba(255,122,133,.4); }
+.ring { display: flex; gap: 16px; align-items: center; padding: 6px 4px 14px; }
+.ring svg { flex: none; }
+.ring b { font-size: 20px; }
+.issue { display: flex; gap: 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 6px; cursor: pointer; background: var(--panel2); }
+.issue:hover { border-color: #3a3a50; }
+.issue .k { font: 600 11px "JetBrains Mono", monospace; min-width: 34px; color: var(--muted); }
+.hint { color: var(--muted); font-size: 12.5px; }
+.hint code, pre { font: 500 12px "JetBrains Mono", monospace; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 1px 5px; color: var(--text); }
+pre { padding: 10px; white-space: pre-wrap; margin: 8px 0; }
+.langs { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 12px; }
+.chip { border: 1px solid var(--line); background: var(--panel2); padding: 7px 12px; border-radius: 99px; cursor: pointer; font-weight: 600; }
+.chip.on { border-color: transparent; background: var(--grad); color: #120b10; }
+.chip:disabled { opacity: .45; cursor: not-allowed; }
+.sent { padding: 9px 10px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 7px; background: var(--panel2); font-size: 13px; }
+.sent .src { color: var(--muted); font-size: 12px; }
+.meter { height: 6px; background: #22222f; border-radius: 9px; margin-top: 7px; overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 9px; background: var(--ok); }
+.meter i.over { background: var(--err); }
+.styles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sty { border: 1px solid var(--line); background: #000; border-radius: 12px; padding: 0; cursor: pointer; overflow: hidden; }
+.sty canvas { width: 100%; display: block; aspect-ratio: 16/9; }
+.sty span { display: block; padding: 6px; font-weight: 600; font-size: 12.5px; background: var(--panel2); }
+.sty.on { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber) inset; }
+.field { margin-top: 14px; }
+.field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.field input[type=range] { width: 100%; accent-color: var(--amber); }
+.seg { display: flex; gap: 4px; background: var(--panel2); border-radius: 10px; padding: 3px; }
+.seg button { flex: 1; border: 0; background: transparent; padding: 6px; border-radius: 8px; color: var(--muted); cursor: pointer; font-weight: 600; }
+.seg button.on { background: var(--line); color: var(--text); }
+.exp { display: grid; gap: 8px; }
+.exp .btn { justify-content: space-between; }
+.exp .btn small { color: var(--muted); font-weight: 500; }
+.prog { height: 8px; background: #22222f; border-radius: 9px; overflow: hidden; margin-top: 10px; display: none; }
+.prog i { display: block; height: 100%; width: 0; background: var(--grad); }
+.how { margin-top: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.how .card { padding: 14px; }
+.how b { display: block; margin-bottom: 4px; }
+.how p { margin: 0; color: var(--muted); font-size: 13px; }
+@media (max-width: 760px) { .how, .kpis { grid-template-columns: 1fr 1fr; } }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--panel2); border: 1px solid var(--line); padding: 10px 14px; border-radius: 12px; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 9; }
+.toast.on { opacity: 1; }
+input[type=file] { display: none; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="../">← Fahad Asad</a>
+  <span>Free and private: everything runs in your browser, nothing is uploaded.</span>
+  <a href="https://github.com/FahadAsad10/caption-forge" target="_blank" rel="noopener">Source on GitHub ↗</a>
+</div>
+
+<div class="wrap">
+  <div class="head">
+    <div>
+      <div class="eyebrow">AI video · captions & subtitles</div>
+      <h1>Caption <span class="g">Forge</span></h1>
+      <p class="sub">Auto-captions are usually a wall of text that flashes past. Caption Forge re-cuts them into captions people can read, translates them without breaking the timing, and burns in the style you pick.</p>
+    </div>
+    <div class="tools">
+      <select id="rules" aria-label="Caption rules">
+        <option value="broadcast">Broadcast · 42 chars × 2 lines · 17 cps</option>
+        <option value="social">Social · 32 chars × 1 line · 20 cps</option>
+      </select>
+      <button class="btn hot pulse" id="fix">✦ Auto-fix captions</button>
+      <button class="btn" id="load">Load your own</button>
+      <input type="file" id="fileVideo" accept="video/*,audio/*">
+      <input type="file" id="fileSubs" accept=".srt,.vtt,.json,text/vtt,application/json">
+    </div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div style="padding:14px 14px 0">
+          <div class="stage" id="stage">
+            <video id="v" playsinline preload="auto" crossorigin="anonymous"></video>
+            <canvas id="ov"></canvas>
+            <div class="banner raw" id="banner">RAW AUTO-CAPTIONS</div>
+            <button class="bigplay" id="bigplay" aria-label="Play">▶</button>
+          </div>
+        </div>
+        <div class="transport">
+          <button class="round" id="play" aria-label="Play or pause">▶</button>
+          <span class="time" id="time">0:00.0 / 0:00.0</span>
+          <span class="spacer"></span>
+          <span class="time" id="trackName">English · original</span>
+        </div>
+        <div class="tl"><canvas id="tl" height="86"></canvas></div>
+        <div class="legend"><span><i style="background:var(--ok)"></i>reads fine</span><span><i style="background:var(--warn)"></i>style warning</span><span><i style="background:var(--err)"></i>breaks a rule</span><span>Click the timeline to jump.</span></div>
+      </div>
+      <div class="kpis">
+        <div class="card kpi"><small>Captions without errors</small><b id="kClean">–</b><span class="delta" id="kDelta"></span></div>
+        <div class="card kpi"><small>Captions</small><b id="kCount">–</b></div>
+        <div class="card kpi"><small>Fastest caption</small><b id="kCps">–</b></div>
+        <div class="card kpi"><small>Longest line</small><b id="kLine">–</b></div>
+      </div>
+      <div class="how">
+        <div class="card"><b>1 · Transcribe</b><p>Whisper runs locally and returns every word with a timestamp. Here, the sample's transcript is already loaded.</p></div>
+        <div class="card"><b>2 · Re-cut</b><p>Dynamic programming picks where captions break: at sentence ends and pauses, under the line and reading-speed limits.</p></div>
+        <div class="card"><b>3 · Translate</b><p>Claude translates whole sentences within a character budget, so translated captions stay as readable as the original.</p></div>
+        <div class="card"><b>4 · Ship</b><p>Export SRT, VTT or ASS, or burn the style into the video for Reels, Shorts and TikTok.</p></div>
+      </div>
+    </div>
+
+    <aside class="card panel">
+      <div class="tabs" role="tablist">
+        <button data-tab="captions" class="on">Captions</button>
+        <button data-tab="quality">Quality <span class="n" id="nIssues"></span></button>
+        <button data-tab="translate">Translate</button>
+        <button data-tab="style">Style</button>
+        <button data-tab="export">Export</button>
+      </div>
+      <div class="pane on" id="pane-captions"><div id="cueList"></div></div>
+      <div class="pane" id="pane-quality">
+        <div class="ring" id="ring"></div>
+        <div id="issueList"></div>
+      </div>
+      <div class="pane" id="pane-translate">
+        <div class="langs" id="langs"></div>
+        <p class="hint" id="trHint"></p>
+        <div id="sentList"></div>
+      </div>
+      <div class="pane" id="pane-style">
+        <div class="styles" id="styles"></div>
+        <div class="field"><label>Size <span id="sizeVal"></span></label><input type="range" id="size" min="70" max="150" value="100"></div>
+        <div class="field"><label>Position</label><div class="seg" id="pos"><button data-v="bottom" class="on">Bottom</button><button data-v="middle">Middle</button><button data-v="top">Top</button></div></div>
+        <p class="hint" style="margin-top:14px">The same looks ship as ASS styles in the Python app, so <code>--burn</code> renders them with ffmpeg at full quality.</p>
+      </div>
+      <div class="pane" id="pane-export">
+        <div class="exp">
+          <button class="btn" data-exp="srt">Download SRT <small>YouTube, Premiere, Resolve</small></button>
+          <button class="btn" data-exp="vtt">Download WebVTT <small>web players, Vimeo</small></button>
+          <button class="btn" data-exp="ass">Download ASS <small>styled, for ffmpeg</small></button>
+          <button class="btn hot" id="render">Render captioned video <small style="color:#120b10">plays once, records</small></button>
+        </div>
+        <div class="prog" id="prog"><i></i></div>
+        <p class="hint" id="renderHint">Records the video with captions burned in, in real time, inside your browser (WebM or MP4 depending on the browser).</p>
+        <p class="hint">Full pipeline on your own files, with Whisper and Claude:</p>
+        <pre>pip install -r requirements.txt faster-whisper
+python -m caption_forge caption talk.mp4 \
+  --langs it,es --style karaoke --burn</pre>
+      </div>
+    </aside>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// Caption Forge engine for the browser: a line-for-line port of caption_forge/segment.py, check.py,
+// translate.py (sentences/budgets/spread) and the SRT/VTT/ASS writers. tests/test_web.py runs it under
+// Node and checks it produces the same captions as the Python package.
+const CF = (() => {
+  const PRESETS = {
+    broadcast: { name: "Broadcast", max_chars: 42, max_lines: 2, max_cps: 17, min_duration: 0.833, max_duration: 7, min_gap: 0.083 },
+    social: { name: "Social (one line)", max_chars: 32, max_lines: 1, max_cps: 20, min_duration: 0.6, max_duration: 7, min_gap: 0.083 },
+  };
+  const GLUE = new Set(("a an the and or but to of in on at for with by from my your our their his her its this that these " +
+    "those is are was were be not no so if as than very il la le lo un una di e el los las de y en der die das und et du").split(" "));
+  const SOFT_START = new Set("and but or because so which who when while if then that".split(" "));
+  const clean = (w) => w.toLowerCase().replace(/^[.,;:!?"'()]+|[.,;:!?"'()]+$/g, "");
+  const endsSentence = (w) => /[.?!]$/.test(w);
+  const r3 = (x) => Math.round(x * 1000) / 1000;
+
+  function breakCost(prev, nxt) {
+    if (/[.?!]$/.test(prev)) return 0;
+    if (/[,;:—-]$/.test(prev)) return 1;
+    let cost = 4;
+    if (nxt && SOFT_START.has(clean(nxt))) cost = 2.5;
+    if (GLUE.has(clean(prev))) cost += 6;
+    return cost;
+  }
+
+  function splitLines(words, maxChars, maxLines = 2) {
+    const text = words.join(" ");
+    if (text.length <= maxChars || maxLines === 1 || words.length < 2) return [text];
+    let best = null, bestScore = Infinity;
+    for (let i = 1; i < words.length; i++) {
+      const top = words.slice(0, i).join(" "), bottom = words.slice(i).join(" ");
+      if (top.length > maxChars || bottom.length > maxChars) continue;
+      let score = Math.abs(top.length - bottom.length) * 0.3 + breakCost(words[i - 1], words[i]) * 3;
+      if (Math.min(top.length, bottom.length) < 0.4 * Math.max(top.length, bottom.length)) score += 12;
+      if (top.length > bottom.length) score += 2;
+      if (score < bestScore) { best = [top, bottom]; bestScore = score; }
+    }
+    if (best) return best;
+    let mid = 1, bestDiff = Infinity;
+    for (let i = 1; i < words.length; i++) {
+      const d = Math.abs(words.slice(0, i).join(" ").length - words.slice(i).join(" ").length);
+      if (d < bestDiff) { bestDiff = d; mid = i; }
+    }
+    return [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
+  }
+
+  function segmentWords(words, rules = PRESETS.broadcast) {
+    words = words.filter((w) => w.text);
+    const n = words.length;
+    if (!n) return [];
+    const maxCue = rules.max_chars * rules.max_lines;
+    const best = new Array(n + 1).fill(Infinity), back = new Array(n + 1).fill(0);
+    best[0] = 0;
+    for (let j = 1; j <= n; j++) {
+      for (let i = j - 1; i >= 0; i--) {
+        const run = words.slice(i, j);
+        const toks = run.map((w) => w.text);
+        const text = toks.join(" ");
+        if (text.length > maxCue && j - i > 1) break;
+        const dur = run[run.length - 1].end - run[0].start;
+        if (dur > rules.max_duration && j - i > 1) break;
+        let longPause = false;
+        for (let k = 0; k < run.length - 1; k++) if (run[k + 1].start - run[k].end > 1.0) longPause = true;
+        if (longPause) break;
+        const lines = splitLines(toks, rules.max_chars, rules.max_lines);
+        if (lines.some((ln) => ln.length > rules.max_chars) && j - i > 1) continue;
+        const ends = run.slice(0, -1).filter((w) => endsSentence(w.text)).length;
+        const costShape = ends && !lines.slice(0, -1).every((ln) => endsSentence(ln)) ? 8 : 0;
+        const nxt = j < n ? words[j].text : null;
+        let cost = (j < n ? breakCost(run[run.length - 1].text, nxt) : 0) + costShape;
+        if (j < n && words[j].start - run[run.length - 1].end > 0.3) cost -= 1.5;
+        const until = j < n ? words[j].start - rules.min_gap : run[run.length - 1].end + 1.0;
+        const shown = Math.max(Math.min(until, run[0].start + rules.max_duration) - run[0].start, dur, 0.01);
+        const cps = text.length / shown;
+        if (cps > rules.max_cps) cost += (cps - rules.max_cps) * 4;
+        for (let k = 0; k < run.length - 1; k++) {
+          if (endsSentence(run[k].text)) {
+            const head = run.slice(0, k + 1).map((w) => w.text).join(" ").length;
+            const tail = run.slice(k + 1).map((w) => w.text).join(" ").length;
+            if (Math.min(head, tail) < rules.max_chars * 0.6) cost += 6;
+          }
+        }
+        cost += 3;
+        if (text.length < rules.max_chars * 0.35 && j < n) cost += 6;
+        if (best[i] + cost < best[j]) { best[j] = best[i] + cost; back[j] = i; }
+      }
+    }
+    const bounds = [];
+    for (let j = n; j > 0; j = back[j]) bounds.push([back[j], j]);
+    bounds.reverse();
+    const cues = bounds.map(([i, j]) => {
+      const run = words.slice(i, j);
+      return { start: run[0].start, end: run[run.length - 1].end, lines: splitLines(run.map((w) => w.text), rules.max_chars, rules.max_lines), words: run };
+    });
+    return retime(cues, rules);
+  }
+
+  function retime(cues, rules) {
+    cues.forEach((cue, k) => {
+      const nxt = k + 1 < cues.length ? cues[k + 1].start : cue.end + 10;
+      const text = cue.lines.join(" ");
+      const need = Math.max(rules.min_duration, text.length / rules.max_cps);
+      const want = cue.start + Math.max(need, cue.end - cue.start + 0.25);
+      cue.end = r3(Math.min(Math.max(cue.end, want), nxt - rules.min_gap, cue.start + rules.max_duration));
+      if (cue.end <= cue.start) cue.end = r3(cue.start + 0.1);
+    });
+    return cues;
+  }
+
+  function wordsFromCues(cues) {
+    const out = [];
+    for (const c of cues) {
+      if (c.words && c.words.length) { out.push(...c.words); continue; }
+      const toks = c.lines.join(" ").split(/\s+/).filter(Boolean);
+      const weights = toks.map((t) => t.length + 2);
+      const total = weights.reduce((a, b) => a + b, 0) || 1;
+      const span = (c.end - c.start) * 0.95;
+      let t = c.start;
+      toks.forEach((tok, i) => { const d = (span * weights[i]) / total; out.push({ text: tok, start: r3(t), end: r3(t + d) }); t += d; });
+    }
+    return out;
+  }
+
+  const cueText = (c) => c.lines.join(" ");
+  const cps = (c) => cueText(c).length / Math.max(c.end - c.start, 1e-6);
+
+  function check(cues, rules) {
+    const issues = [];
+    cues.forEach((c, k) => {
+      const n = k + 1, dur = c.end - c.start;
+      if (c.end <= c.start) { issues.push({ cue: n, kind: "timing", severity: "error", message: "ends before it starts" }); return; }
+      if (c.lines.length > rules.max_lines) issues.push({ cue: n, kind: "lines", severity: "error", message: `${c.lines.length} lines (max ${rules.max_lines})` });
+      for (const ln of c.lines) if (ln.length > rules.max_chars) issues.push({ cue: n, kind: "length", severity: "error", message: `line has ${ln.length} characters (max ${rules.max_chars})` });
+      if (cps(c) > rules.max_cps + 0.05) issues.push({ cue: n, kind: "speed", severity: "error", message: `${cps(c).toFixed(1)} characters/second (max ${rules.max_cps})` });
+      if (dur < rules.min_duration - 0.001) issues.push({ cue: n, kind: "flash", severity: "warn", message: `on screen ${dur.toFixed(2)}s (min ${rules.min_duration}s)` });
+      if (dur > rules.max_duration + 0.001) issues.push({ cue: n, kind: "long", severity: "warn", message: `on screen ${dur.toFixed(1)}s (max ${rules.max_duration}s)` });
+      if (k + 1 < cues.length) {
+        const gap = cues[k + 1].start - c.end;
+        if (gap < -0.001) issues.push({ cue: n, kind: "overlap", severity: "error", message: `overlaps the next caption by ${(-gap).toFixed(2)}s` });
+        else if (gap < rules.min_gap - 0.001) issues.push({ cue: n, kind: "gap", severity: "warn", message: `only ${Math.round(gap * 1000)} ms before the next caption` });
+      }
+      for (const ln of c.lines.slice(0, -1)) {
+        const parts = ln.split(/\s+/); const last = parts[parts.length - 1] || "";
+        if (GLUE.has(clean(last))) issues.push({ cue: n, kind: "break", severity: "warn", message: `line ends on "${last}"` });
+      }
+      if (c.lines.length === 2 && c.lines[0].length > c.lines[1].length + 12) issues.push({ cue: n, kind: "balance", severity: "warn", message: "top line much longer than the bottom line" });
+    });
+    return issues;
+  }
+
+  function score(cues, issues) {
+    const bad = new Set(issues.filter((i) => i.severity === "error").map((i) => i.cue));
+    const total = cues.length || 1;
+    return {
+      captions: cues.length,
+      clean_pct: Math.round((1000 * (total - bad.size)) / total) / 10,
+      errors: issues.filter((i) => i.severity === "error").length,
+      warnings: issues.filter((i) => i.severity === "warn").length,
+    };
+  }
+
+  // ---- translation helpers (sentence-level, as in translate.py)
+  function sentences(words) {
+    const out = []; let cur = [];
+    words.forEach((w, k) => {
+      cur.push(w);
+      const longPause = k + 1 < words.length && words[k + 1].start - w.end > 1.2;
+      if (endsSentence(w.text) || longPause || k === words.length - 1) {
+        out.push({ start: cur[0].start, end: cur[cur.length - 1].end, words: cur, text: cur.map((x) => x.text).join(" ") });
+        cur = [];
+      }
+    });
+    return out;
+  }
+  function budgets(sents, rules) {
+    return sents.map((s, k) => {
+      const nxt = sents[k + 1];
+      const until = nxt ? nxt.start - rules.min_gap : s.end + 1.0;
+      return Math.max(12, Math.floor((Math.min(until, s.end + 1.0) - s.start) * rules.max_cps));
+    });
+  }
+  function spread(sents, texts) {
+    const out = [];
+    sents.forEach((s, k) => {
+      const toks = texts[k].split(/\s+/).filter(Boolean);
+      const weights = toks.map((t) => t.length + 1.5);
+      const total = weights.reduce((a, b) => a + b, 0) || 1;
+      let t = s.start;
+      toks.forEach((tok, i) => { const d = ((s.end - s.start) * weights[i]) / total; out.push({ text: tok, start: r3(t), end: r3(t + d * 0.95) }); t += d; });
+    });
+    return out;
+  }
+  function translateCaptions(words, texts, rules) {
+    const cues = segmentWords(spread(sentences(words), texts), rules);
+    cues.forEach((c) => { c.words = []; });
+    return cues;
+  }
+
+  // ---- formats
+  function fmtTime(s, sep = ",") {
+    let ms = Math.max(0, Math.round(s * 1000));
+    const h = Math.floor(ms / 3600000); ms -= h * 3600000;
+    const m = Math.floor(ms / 60000); ms -= m * 60000;
+    const sec = Math.floor(ms / 1000); ms -= sec * 1000;
+    const p = (x, n = 2) => String(x).padStart(n, "0");
+    return `${p(h)}:${p(m)}:${p(sec)}${sep}${p(ms, 3)}`;
+  }
+  function parseTime(v) {
+    const parts = v.trim().replace(",", ".").split(":");
+    if (parts.length === 2) parts.unshift("0");
+    return +parts[0] * 3600 + +parts[1] * 60 + parseFloat(parts[2]);
+  }
+  function parseSrt(text) {
+    const cues = [];
+    const blocks = text.replace(/\r\n/g, "\n").replace(/^﻿/, "").trim().split(/\n\s*\n/);
+    for (const block of blocks) {
+      const lines = block.trim().split("\n");
+      for (let i = 0; i < lines.length; i++) {
+        const m = lines[i].match(/(\d[\d:.,]*)\s*-->\s*(\d[\d:.,]*)/);
+        if (m) {
+          const body = lines.slice(i + 1).map((l) => l.replace(/<[^>]+>|\{\\[^}]*\}/g, "").trim()).filter(Boolean);
+          if (body.length) cues.push({ start: parseTime(m[1]), end: parseTime(m[2]), lines: body, words: [] });
+          break;
+        }
+      }
+    }
+    return cues.sort((a, b) => a.start - b.start);
+  }
+  const toSrt = (cues) => cues.map((c, i) => `${i + 1}\n${fmtTime(c.start)} --> ${fmtTime(c.end)}\n${c.lines.join("\n")}\n`).join("\n");
+  const toVtt = (cues) => "WEBVTT\n\n" + cues.map((c) => `${fmtTime(c.start, ".")} --> ${fmtTime(c.end, ".")}\n${c.lines.join("\n")}\n`).join("\n");
+
+  return { PRESETS, segmentWords, splitLines, retime, wordsFromCues, check, score, cps, cueText, sentences, budgets, spread, translateCaptions, parseSrt, toSrt, toVtt, fmtTime };
+})();
+if (typeof module !== "undefined") module.exports = CF;
+
+</script>
+<script>
+const SAMPLE = {"video":"cafe-tips.mp4","duration":38.361,"words":[{"word":"Most","start":0.62,"end":0.835},{"word":"small","start":0.854,"end":1.068},{"word":"cafés","start":1.087,"end":1.302},{"word":"lose","start":1.321,"end":1.536},{"word":"customers","start":1.554,"end":2.088},{"word":"before","start":2.134,"end":2.508},{"word":"they","start":2.54,"end":2.755},{"word":"ever","start":2.774,"end":3.148},{"word":"walk","start":3.181,"end":3.395},{"word":"in.","start":3.414,"end":3.629},{"word":"Here","start":4.128,"end":4.345},{"word":"are","start":4.364,"end":4.58},{"word":"three","start":4.599,"end":4.816},{"word":"fixes","start":4.835,"end":5.213},{"word":"that","start":5.245,"end":5.462},{"word":"take","start":5.481,"end":5.698},{"word":"one","start":5.717,"end":5.934},{"word":"afternoon.","start":5.953,"end":6.491},{"word":"First,","start":7.018,"end":7.331},{"word":"put","start":7.539,"end":7.742},{"word":"your","start":7.759,"end":7.962},{"word":"opening","start":7.98,"end":8.484},{"word":"hours","start":8.528,"end":8.731},{"word":"and","start":8.748,"end":8.951},{"word":"menu","start":8.969,"end":9.322},{"word":"on","start":9.353,"end":9.556},{"word":"your","start":9.574,"end":9.777},{"word":"maps","start":9.794,"end":9.997},{"word":"listing,","start":10.015,"end":10.368},{"word":"and","start":10.579,"end":10.823},{"word":"keep","start":10.844,"end":11.088},{"word":"them","start":11.11,"end":11.354},{"word":"current.","start":11.375,"end":11.8},{"word":"People","start":12.317,"end":12.617},{"word":"check","start":12.643,"end":12.815},{"word":"on","start":12.83,"end":13.003},{"word":"their","start":13.018,"end":13.19},{"word":"phones,","start":13.205,"end":13.506},{"word":"and","start":13.712,"end":13.914},{"word":"a","start":13.932,"end":14.134},{"word":"wrong","start":14.152,"end":14.354},{"word":"closing","start":14.372,"end":14.724},{"word":"time","start":14.755,"end":14.957},{"word":"costs","start":14.975,"end":15.178},{"word":"you","start":15.195,"end":15.398},{"word":"the","start":15.415,"end":15.618},{"word":"visit.","start":15.635,"end":15.988},{"word":"Second,","start":16.498,"end":16.935},{"word":"post","start":17.153,"end":17.352},{"word":"one","start":17.369,"end":17.568},{"word":"short","start":17.586,"end":17.785},{"word":"video","start":17.802,"end":18.149},{"word":"a","start":18.179,"end":18.378},{"word":"week.","start":18.395,"end":18.594},{"word":"Show","start":19.091,"end":19.279},{"word":"the","start":19.295,"end":19.482},{"word":"coffee","start":19.499,"end":19.824},{"word":"being","start":19.853,"end":20.04},{"word":"made,","start":20.056,"end":20.244},{"word":"not","start":20.44,"end":20.582},{"word":"a","start":20.594,"end":20.736},{"word":"logo.","start":20.748,"end":20.995},{"word":"Add","start":21.496,"end":21.771},{"word":"captions,","start":21.795,"end":22.274},{"word":"because","start":22.496,"end":22.865},{"word":"most","start":22.897,"end":23.109},{"word":"people","start":23.127,"end":23.496},{"word":"watch","start":23.529,"end":23.741},{"word":"with","start":23.759,"end":23.971},{"word":"the","start":23.989,"end":24.201},{"word":"sound","start":24.22,"end":24.432},{"word":"off.","start":24.45,"end":24.662},{"word":"Third,","start":25.161,"end":25.415},{"word":"answer","start":25.617,"end":25.903},{"word":"every","start":25.928,"end":26.335},{"word":"review,","start":26.37,"end":26.656},{"word":"the","start":26.861,"end":27.028},{"word":"good","start":27.043,"end":27.21},{"word":"ones","start":27.224,"end":27.515},{"word":"and","start":27.541,"end":27.708},{"word":"the","start":27.722,"end":27.889},{"word":"bad","start":27.904,"end":28.071},{"word":"ones,","start":28.086,"end":28.376},{"word":"within","start":28.582,"end":28.905},{"word":"two","start":28.934,"end":29.119},{"word":"days.","start":29.136,"end":29.322},{"word":"A","start":29.818,"end":30.019},{"word":"calm,","start":30.036,"end":30.237},{"word":"friendly","start":30.435,"end":30.8},{"word":"reply","start":30.832,"end":31.198},{"word":"to","start":31.23,"end":31.44},{"word":"a","start":31.458,"end":31.668},{"word":"bad","start":31.686,"end":31.896},{"word":"review","start":31.915,"end":32.28},{"word":"wins","start":32.312,"end":32.522},{"word":"more","start":32.54,"end":32.75},{"word":"trust","start":32.769,"end":32.979},{"word":"than","start":32.997,"end":33.207},{"word":"ten","start":33.225,"end":33.435},{"word":"five","start":33.454,"end":33.664},{"word":"star","start":33.682,"end":33.892},{"word":"ratings.","start":33.91,"end":34.276},{"word":"Try","start":34.788,"end":34.999},{"word":"one","start":35.017,"end":35.229},{"word":"this","start":35.247,"end":35.459},{"word":"week,","start":35.477,"end":35.688},{"word":"and","start":35.887,"end":36.122},{"word":"watch","start":36.143,"end":36.379},{"word":"what","start":36.399,"end":36.635},{"word":"happens.","start":36.655,"end":37.066}],"translations":{"it":["Molti piccoli bar perdono clienti prima che entrino.","Ecco tre soluzioni da un solo pomeriggio.","Primo, metti orari e menù sulla tua scheda nelle mappe, e tienili aggiornati.","Si controlla dal telefono: un orario sbagliato ti costa la visita.","Secondo, un video breve a settimana.","Mostra il caffè che nasce, non un logo.","Aggiungi i sottotitoli: quasi tutti guardano senza audio.","Terzo, rispondi a ogni recensione, belle e brutte, entro due giorni.","Una risposta calma a una critica vale più di dieci recensioni a cinque stelle.","Provane una questa settimana, e guarda cosa succede."],"es":["Muchas cafeterías pierden clientes antes de que entren.","Aquí tienes tres soluciones de una sola tarde.","Primero, pon tu horario y tu menú en tu ficha de mapas, y mantenlos al día.","La gente mira el móvil: un horario equivocado te cuesta la visita.","Segundo, un vídeo corto por semana.","Enseña el café haciéndose, no un logo.","Añade subtítulos: casi todos lo ven sin sonido.","Tercero, responde a todas las reseñas, buenas y malas, en dos días.","Una respuesta amable a una mala reseña convence más que diez de cinco estrellas.","Prueba una esta semana, y mira lo que pasa."],"fr":["Les petits cafés perdent des clients avant même l'entrée.","Voici trois solutions en un seul après-midi.","D'abord, mettez horaires et carte sur votre fiche en ligne, et tenez-les à jour.","On vérifie sur son téléphone : une heure fausse coûte la visite.","Ensuite, une courte vidéo par semaine.","Montrez le café, pas un logo.","Ajoutez des sous-titres : on regarde surtout sans le son.","Enfin, répondez à chaque avis, bon ou mauvais, sous deux jours.","Une réponse calme à un mauvais avis inspire plus confiance que dix notes parfaites.","Essayez-en une cette semaine, et voyez ce qui se passe."],"de":["Viele kleine Cafés verlieren Kunden, bevor sie eintreten.","Hier sind drei Lösungen für einen Nachmittag.","Erstens: Öffnungszeiten und Karte in den Karteneintrag stellen und aktuell halten.","Man schaut aufs Handy: Eine falsche Schließzeit kostet den Besuch.","Zweitens: jede Woche ein kurzes Video.","Zeigen Sie den Kaffee, nicht ein Logo.","Fügen Sie Untertitel hinzu: Die meisten schauen ohne Ton.","Drittens: Jede Bewertung binnen zwei Tagen beantworten, gute wie schlechte.","Eine ruhige Antwort auf Kritik schafft mehr Vertrauen als zehn Top-Bewertungen.","Probieren Sie eine aus und sehen Sie, was passiert."]}};
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const video = $("#v"), ov = $("#ov"), tl = $("#tl");
+const LANG_NAMES = { en: "English", it: "Italiano", es: "Español", fr: "Français", de: "Deutsch" };
+const STYLES = {
+  clean: { label: "Clean", font: 600, upper: false, box: false, karaoke: false, size: 0.052, stroke: 0.12 },
+  boxed: { label: "Boxed", font: 600, upper: false, box: true, karaoke: false, size: 0.05, stroke: 0 },
+  karaoke: { label: "Karaoke", font: 900, upper: true, box: false, karaoke: true, size: 0.06, stroke: 0.16 },
+};
+
+const S = {
+  words: SAMPLE.words.map((w) => ({ text: w.word, start: w.start, end: w.end })),
+  translations: SAMPLE.translations,
+  userCues: null,           // captions loaded from the user's file (no word timing)
+  isSample: true,
+  mode: "raw",              // raw → what auto-captioning tools give you; fixed → after Auto-fix
+  lang: "en",
+  rules: CF.PRESETS.broadcast,
+  cues: [],
+  issues: [],
+  rawScore: null,
+  style: "karaoke",
+  size: 1,
+  pos: "bottom",
+  peaks: null,
+  selected: -1,
+};
+
+// What a typical auto-caption export looks like: fixed chunks of words, one long line, gone when the speech stops.
+function rawCaptions(words) {
+  const cues = []; let cur = [];
+  const flush = () => { if (cur.length) cues.push({ start: cur[0].start, end: cur[cur.length - 1].end, lines: [cur.map((w) => w.text).join(" ")], words: cur }); cur = []; };
+  for (const w of words) { cur.push(w); if (cur.length >= 11 || w.end - cur[0].start > 4.2) flush(); }
+  flush();
+  return cues;
+}
+
+function sourceWords() {
+  return S.userCues && !S.isSample ? CF.wordsFromCues(S.userCues) : S.words;
+}
+
+function rebuild() {
+  if (S.mode === "raw") {
+    S.cues = S.isSample ? rawCaptions(S.words) : S.userCues.map((c) => ({ ...c, lines: [...c.lines] }));
+  } else if (S.lang !== "en" && S.isSample) {
+    S.cues = CF.translateCaptions(S.words, S.translations[S.lang], S.rules);
+  } else {
+    S.cues = CF.segmentWords(sourceWords(), S.rules);
+  }
+  recheck();
+  renderCues();
+  renderTranslate();
+}
+
+function recheck() {
+  S.issues = CF.check(S.cues, S.rules);
+  const sc = CF.score(S.cues, S.issues);
+  if (S.mode === "raw") S.rawScore = sc;
+  $("#kClean").textContent = sc.clean_pct + "%";
+  $("#kDelta").textContent = S.mode === "fixed" && S.rawScore && S.lang === "en" ? `from ${S.rawScore.clean_pct}%` : "";
+  $("#kCount").textContent = sc.captions;
+  $("#kCps").textContent = Math.max(0, ...S.cues.map(CF.cps)).toFixed(1) + " cps";
+  $("#kLine").textContent = Math.max(0, ...S.cues.flatMap((c) => c.lines.map((l) => l.length))) + " ch";
+  const n = S.issues.filter((i) => i.severity === "error").length;
+  $("#nIssues").textContent = n || "";
+  $("#nIssues").style.display = n ? "" : "none";
+  const banner = $("#banner");
+  banner.className = "banner " + (S.mode === "raw" ? "raw" : "fixed");
+  banner.textContent = S.mode === "raw" ? (S.isSample ? "RAW AUTO-CAPTIONS · " : "YOUR FILE · ") + sc.clean_pct + "% READABLE" : `FIXED · ${S.rules.name.toUpperCase()} · ${sc.clean_pct}% CLEAN`;
+  $("#trackName").textContent = `${LANG_NAMES[S.lang] || S.lang} · ${S.lang === "en" ? "original" : "translated"}`;
+  renderQuality(sc);
+  drawTimeline();
+  // keep cue tags in sync without rebuilding textareas
+  S.cues.forEach((c, k) => {
+    const el = document.getElementById("cue-tags-" + k);
+    if (el) el.innerHTML = cueTags(c, k);
+  });
+}
+
+function severityOf(k) {
+  const own = S.issues.filter((i) => i.cue === k + 1);
+  return own.some((i) => i.severity === "error") ? "error" : own.length ? "warn" : "ok";
+}
+function cueTags(c, k) {
+  const own = S.issues.filter((i) => i.cue === k + 1);
+  const sev = severityOf(k);
+  const tags = [`<span class="tag ${CF.cps(c) > S.rules.max_cps + 0.05 ? "error" : "ok"}">${CF.cps(c).toFixed(1)} cps</span>`];
+  for (const i of own) if (i.kind !== "speed") tags.push(`<span class="tag ${i.severity}">${i.kind}</span>`);
+  if (sev === "ok") tags.push(`<span class="tag ok">✓</span>`);
+  return `${fmt(c.start)} → ${fmt(c.end)} ${tags.join("")}`;
+}
+const fmt = (t) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+function renderCues() {
+  const list = $("#cueList");
+  list.innerHTML = S.cues.map((c, k) => `
+    <div class="cue" id="cue-${k}">
+      <div class="no" data-seek="${k}">${String(k + 1).padStart(2, "0")}</div>
+      <div><div class="t" id="cue-tags-${k}">${cueTags(c, k)}</div>
+      <textarea rows="${c.lines.length}" data-edit="${k}" spellcheck="false">${esc(c.lines.join("\n"))}</textarea></div>
+    </div>`).join("");
+  list.querySelectorAll("[data-seek]").forEach((el) => el.onclick = () => seekCue(+el.dataset.seek));
+  const fit = (ta) => { ta.rows = ta.value.split("\n").reduce((n, l) => n + Math.max(1, Math.ceil(l.length / 46)), 0); };
+  list.querySelectorAll("textarea").forEach((ta) => {
+    fit(ta);
+    ta.onfocus = () => seekCue(+ta.dataset.edit, false);
+    ta.oninput = () => {
+      const k = +ta.dataset.edit, c = S.cues[k];
+      const lines = ta.value.split("\n").map((s) => s.trim()).filter(Boolean);
+      if (lines.join(" ") !== c.lines.join(" ")) c.words = []; // edited text: karaoke falls back to plain
+      c.lines = lines.length ? lines : [""];
+      fit(ta);
+      recheck();
+    };
+  });
+}
+
+function seekCue(k, play = false) {
+  S.selected = k;
+  video.currentTime = S.cues[k].start + 0.01;
+  if (play) video.play();
+  drawTimeline();
+}
+
+function renderQuality(sc) {
+  const pct = sc.clean_pct, r = 30, C = 2 * Math.PI * r;
+  const col = pct >= 95 ? "var(--ok)" : pct >= 75 ? "var(--warn)" : "var(--err)";
+  $("#ring").innerHTML = `<svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="${r}" stroke="#252534" stroke-width="8" fill="none"/>
+    <circle cx="40" cy="40" r="${r}" stroke="${col}" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="${(C * pct) / 100} ${C}" transform="rotate(-90 40 40)"/></svg>
+    <div><b>${pct}% of captions break no rule</b><div class="hint">${sc.errors} errors · ${sc.warnings} style warnings · rules: ${S.rules.name}, max ${S.rules.max_chars} characters per line, ${S.rules.max_lines} line${S.rules.max_lines > 1 ? "s" : ""}, ${S.rules.max_cps} characters per second</div></div>`;
+  $("#issueList").innerHTML = S.issues.length
+    ? S.issues.map((i) => `<div class="issue" data-k="${i.cue - 1}"><span class="k">#${i.cue}</span><span class="tag ${i.severity}">${i.kind}</span><span>${esc(i.message)}</span></div>`).join("")
+    : `<p class="hint">No problems. Every caption fits the line limits and can be read at ${S.rules.max_cps} characters per second.</p>`;
+  $$("#issueList .issue").forEach((el) => el.onclick = () => { seekCue(+el.dataset.k); showTab("captions"); document.getElementById("cue-" + el.dataset.k)?.scrollIntoView({ block: "center", behavior: "smooth" }); });
+}
+
+function renderTranslate() {
+  const langs = ["en", "it", "es", "fr", "de"];
+  $("#langs").innerHTML = langs.map((l) => `<button class="chip ${S.lang === l ? "on" : ""}" data-lang="${l}" ${!S.isSample && l !== "en" ? "disabled" : ""}>${LANG_NAMES[l]}</button>`).join("");
+  $$("#langs .chip").forEach((b) => b.onclick = () => {
+    S.lang = b.dataset.lang;
+    if (S.lang !== "en") S.mode = "fixed";
+    syncFixButton();
+    rebuild();
+  });
+  if (!S.isSample) {
+    $("#trHint").innerHTML = "Translating your own captions calls Claude, so it runs in the Python app with your API key:<pre>python -m caption_forge caption --srt yours.srt --langs it,es,fr</pre>";
+    $("#sentList").innerHTML = "";
+    return;
+  }
+  $("#trHint").innerHTML = "Each sentence gets a character budget: the time it's on screen × the reading speed. A literal translation that runs over gets condensed, so viewers can still keep up. The sample's translations were written by hand; with an API key Claude writes them under the same budgets.";
+  if (S.lang === "en") { $("#sentList").innerHTML = `<p class="hint">Pick a language to see each sentence against its budget.</p>`; return; }
+  const sents = CF.sentences(S.words), budgets = CF.budgets(sents, S.rules), tr = S.translations[S.lang];
+  $("#sentList").innerHTML = sents.map((s, k) => {
+    const over = tr[k].length > budgets[k];
+    return `<div class="sent"><div class="src">${esc(s.text)}</div><div>${esc(tr[k])}</div>
+      <div class="meter"><i class="${over ? "over" : ""}" style="width:${Math.min(100, (100 * tr[k].length) / budgets[k])}%"></i></div>
+      <div class="hint" style="margin-top:4px">${tr[k].length} / ${budgets[k]} characters ${over ? "· over budget" : "· fits"}</div></div>`;
+  }).join("");
+}
+
+// ---------------------------------------------------------------- drawing
+function activeCue(t) {
+  for (let k = 0; k < S.cues.length; k++) if (t >= S.cues[k].start && t < S.cues[k].end) return k;
+  return -1;
+}
+
+function drawCaption(ctx, W, H, cue, t, styleName = S.style, scale = S.size, pos = S.pos) {
+  if (!cue) return;
+  const st = STYLES[styleName];
+  const fs = Math.round(H * st.size * scale);
+  ctx.font = `${st.font} ${fs}px Inter, system-ui, sans-serif`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+  // wrap like a player would when a line is wider than the picture (raw auto-captions often are)
+  const lines = [];
+  for (const raw of cue.lines.map((l) => (st.upper ? l.toUpperCase() : l))) {
+    let cur = "";
+    for (const tok of raw.split(" ")) {
+      const next = cur ? cur + " " + tok : tok;
+      if (cur && ctx.measureText(next).width > W * 0.9) { lines.push(cur); cur = tok; } else cur = next;
+    }
+    lines.push(cur);
+  }
+  const lh = fs * 1.28;
+  const block = lh * lines.length;
+  const yTop = pos === "top" ? H * 0.08 : pos === "middle" ? H * 0.5 - block / 2 : H * 0.9 - block;
+  // which word is being spoken (karaoke)
+  const toks = lines.map((l) => l.split(" "));
+  const flat = toks.flat();
+  let active = -1;
+  if (st.karaoke && cue.words && cue.words.length === flat.length) {
+    for (let k = 0; k < cue.words.length; k++) if (t >= (k === 0 ? cue.start : cue.words[k].start)) active = k;
+  }
+  let idx = 0;
+  lines.forEach((line, li) => {
+    const y = yTop + lh * li + lh / 2;
+    const w = ctx.measureText(line).width;
+    if (st.box) {
+      ctx.fillStyle = "rgba(12,12,20,.78)";
+      const px = fs * 0.4, py = fs * 0.16;
+      roundRect(ctx, W / 2 - w / 2 - px, y - lh / 2 + py / 2, w + px * 2, lh - py / 2, fs * 0.22); ctx.fill();
+    }
+    let x = W / 2 - w / 2;
+    ctx.textAlign = "left";
+    toks[li].forEach((tok, ti) => {
+      const piece = tok + (ti < toks[li].length - 1 ? " " : "");
+      const pw = ctx.measureText(piece).width;
+      if (st.stroke) { ctx.lineWidth = fs * st.stroke; ctx.strokeStyle = "rgba(0,0,0,.92)"; ctx.strokeText(tok, x, y); }
+      ctx.fillStyle = idx === active ? "#FFC861" : "#ffffff";
+      if (idx === active) { ctx.save(); ctx.shadowColor = "rgba(255,200,97,.55)"; ctx.shadowBlur = fs * 0.4; ctx.fillText(tok, x, y); ctx.restore(); }
+      else ctx.fillText(tok, x, y);
+      x += pw; idx++;
+    });
+    ctx.textAlign = "center";
+  });
+}
+function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+
+function videoBox(W, H) {
+  const vw = video.videoWidth || 16, vh = video.videoHeight || 9;
+  const s = Math.min(W / vw, H / vh);
+  return { x: (W - vw * s) / 2, y: (H - vh * s) / 2, w: vw * s, h: vh * s };
+}
+
+function drawOverlay() {
+  const dpr = window.devicePixelRatio || 1;
+  const r = ov.getBoundingClientRect();
+  if (ov.width !== Math.round(r.width * dpr)) { ov.width = Math.round(r.width * dpr); ov.height = Math.round(r.height * dpr); }
+  const ctx = ov.getContext("2d");
+  ctx.clearRect(0, 0, ov.width, ov.height);
+  const b = videoBox(ov.width, ov.height);
+  const t = video.currentTime;
+  const k = activeCue(t);
+  ctx.save(); ctx.translate(b.x, b.y);
+  drawCaption(ctx, b.w, b.h, S.cues[k], t);
+  ctx.restore();
+}
+
+function drawTimeline() {
+  const dpr = window.devicePixelRatio || 1;
+  const W = Math.round(tl.getBoundingClientRect().width * dpr), H = Math.round(86 * dpr);
+  if (tl.width !== W) { tl.width = W; tl.height = H; }
+  const ctx = tl.getContext("2d");
+  ctx.clearRect(0, 0, W, H);
+  const dur = video.duration || SAMPLE.duration || 1;
+  const x = (t) => (t / dur) * W;
+  // waveform
+  if (S.peaks) {
+    ctx.fillStyle = "rgba(255,255,255,.13)";
+    const n = S.peaks.length;
+    for (let i = 0; i < n; i++) { const h = S.peaks[i] * H * 0.42; ctx.fillRect((i / n) * W, H * 0.36 - h, Math.max(1, W / n - 0.5), h * 2); }
+  }
+  // cues
+  const colors = { ok: "#5ee6a8", warn: "#ffcf5c", error: "#ff7a85" };
+  S.cues.forEach((c, k) => {
+    const sev = severityOf(k);
+    ctx.fillStyle = colors[sev] + (k === S.selected ? "" : "cc");
+    roundRect(ctx, x(c.start), H * 0.74, Math.max(2, x(c.end) - x(c.start) - 1 * dpr), H * 0.2, 4 * dpr); ctx.fill();
+  });
+  // playhead
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(x(video.currentTime) - dpr, 0, 2 * dpr, H);
+}
+
+function loop() {
+  drawOverlay();
+  drawTimeline();
+  $("#time").textContent = `${fmt(video.currentTime)} / ${fmt(video.duration || 0)}`;
+  const k = activeCue(video.currentTime);
+  if (k !== loop.last) {
+    document.querySelector(".cue.now")?.classList.remove("now");
+    const el = document.getElementById("cue-" + k);
+    if (el) { el.classList.add("now"); if (!video.paused && document.activeElement?.tagName !== "TEXTAREA") el.scrollIntoView({ block: "nearest" }); }
+    loop.last = k;
+  }
+  requestAnimationFrame(loop);
+}
+
+async function loadPeaks(url) {
+  try {
+    const buf = await (await fetch(url)).arrayBuffer();
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const audio = await ac.decodeAudioData(buf);
+    const data = audio.getChannelData(0), n = 600, step = Math.floor(data.length / n);
+    const peaks = new Array(n).fill(0);
+    for (let i = 0; i < n; i++) { let m = 0; for (let j = i * step; j < (i + 1) * step; j += 16) m = Math.max(m, Math.abs(data[j])); peaks[i] = m; }
+    const max = Math.max(...peaks) || 1;
+    S.peaks = peaks.map((p) => p / max);
+    ac.close();
+  } catch (e) { S.peaks = null; }
+}
+
+// ---------------------------------------------------------------- style previews
+function renderStyles() {
+  $("#styles").innerHTML = Object.entries(STYLES).map(([k, s]) => `<button class="sty ${S.style === k ? "on" : ""}" data-style="${k}"><canvas width="320" height="180"></canvas><span>${s.label}</span></button>`).join("");
+  $$("#styles .sty").forEach((b) => {
+    const c = b.querySelector("canvas"), ctx = c.getContext("2d");
+    const g = ctx.createLinearGradient(0, 0, 320, 180); g.addColorStop(0, "#2a1c12"); g.addColorStop(1, "#1a1640");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 320, 180);
+    const demo = { start: 0, end: 2, lines: ["Add captions, because most", "people watch with the sound off."], words: "Add captions, because most people watch with the sound off.".split(" ").map((w, i) => ({ text: w, start: i * 0.2, end: i * 0.2 + 0.18 })) };
+    drawCaption(ctx, 320, 180, demo, 0.65, b.dataset.style, 1, "bottom");
+    b.onclick = () => { S.style = b.dataset.style; renderStyles(); };
+  });
+  $("#sizeVal").textContent = Math.round(S.size * 100) + "%";
+}
+
+// ---------------------------------------------------------------- export
+function download(name, text, type = "text/plain") {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function toAss(cues) {
+  const st = STYLES[S.style], W = video.videoWidth || 1920, H = video.videoHeight || 1080;
+  const size = Math.round(H * st.size * S.size);
+  const align = S.pos === "top" ? 8 : S.pos === "middle" ? 5 : 2;
+  const t = (s) => { const cs = Math.round(s * 100); const h = Math.floor(cs / 360000), m = Math.floor(cs / 6000) % 60, sec = Math.floor(cs / 100) % 60; return `${h}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}.${String(cs % 100).padStart(2, "0")}`; };
+  let out = `[Script Info]\nScriptType: v4.00+\nPlayResX: ${W}\nPlayResY: ${H}\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n`;
+  out += `Style: Default,Inter,${size},&H00FFFFFF,&H0061C8FF,&H00000000,${st.box ? "&H40140C0C" : "&H80000000"},${st.font > 700 ? -1 : 0},0,0,0,100,100,0,0,${st.box ? 3 : 1},${st.box ? size * 0.2 : size * st.stroke * 0.5},0,${align},60,60,${Math.round(H * 0.07)},1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n`;
+  for (const c of cues) {
+    const lines = c.lines.map((l) => (st.upper ? l.toUpperCase() : l).replace(/[{}]/g, ""));
+    out += `Dialogue: 0,${t(c.start)},${t(c.end)},Default,,0,0,0,,${lines.join("\\N")}\n`;
+  }
+  return out;
+}
+$$("[data-exp]").forEach((b) => b.onclick = () => {
+  const base = (S.isSample ? "cafe-tips" : "captions") + "." + S.lang;
+  if (b.dataset.exp === "srt") download(base + ".srt", CF.toSrt(S.cues));
+  if (b.dataset.exp === "vtt") download(base + ".vtt", CF.toVtt(S.cues), "text/vtt");
+  if (b.dataset.exp === "ass") download(base + ".ass", toAss(S.cues));
+});
+
+let audioRoute = null;
+$("#render").onclick = async () => {
+  const btn = $("#render");
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { toast("This browser can't record video. Try Chrome, Edge or Firefox."); return; }
+  btn.disabled = true;
+  const W = video.videoWidth, H = video.videoHeight;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  const stream = cv.captureStream(30);
+  try {
+    if (!audioRoute) {
+      const ac = new AudioContext();
+      const src = ac.createMediaElementSource(video);
+      const dest = ac.createMediaStreamDestination();
+      src.connect(dest); src.connect(ac.destination);
+      audioRoute = { ac, dest };
+    }
+    await audioRoute.ac.resume();
+    audioRoute.dest.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr));
+  } catch (e) { /* video only */ }
+  const type = ["video/mp4;codecs=avc1", "video/webm;codecs=vp9,opus", "video/webm"].find((m) => MediaRecorder.isTypeSupported(m)) || "";
+  const rec = new MediaRecorder(stream, type ? { mimeType: type, videoBitsPerSecond: 4e6 } : {});
+  const chunks = [];
+  rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  const prog = $("#prog"); prog.style.display = "block";
+  let raf;
+  const draw = () => {
+    ctx.drawImage(video, 0, 0, W, H);
+    drawCaption(ctx, W, H, S.cues[activeCue(video.currentTime)], video.currentTime);
+    prog.firstElementChild.style.width = (100 * video.currentTime) / video.duration + "%";
+    raf = requestAnimationFrame(draw);
+  };
+  rec.onstop = () => {
+    cancelAnimationFrame(raf);
+    const ext = (rec.mimeType || type).includes("mp4") ? "mp4" : "webm";
+    const blob = new Blob(chunks, { type: rec.mimeType || "video/webm" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `captioned.${S.lang}.${ext}`; a.click();
+    btn.disabled = false; prog.style.display = "none";
+    $("#renderHint").textContent = `Done: ${(blob.size / 1e6).toFixed(1)} MB ${ext.toUpperCase()} downloaded.`;
+  };
+  video.pause(); video.currentTime = 0;
+  await new Promise((r) => video.addEventListener("seeked", r, { once: true }));
+  rec.start(500); draw();
+  await video.play();
+  video.addEventListener("ended", () => rec.stop(), { once: true });
+};
+
+// ---------------------------------------------------------------- loading your own files
+$("#load").onclick = () => $("#fileVideo").click();
+$("#fileVideo").onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  video.src = URL.createObjectURL(f);
+  loadPeaks(video.src);
+  toast("Now pick its captions: an .srt, .vtt or a words .json from Whisper.");
+  setTimeout(() => $("#fileSubs").click(), 350);
+};
+$("#fileSubs").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const text = await f.text();
+  try {
+    if (f.name.endsWith(".json")) {
+      const d = JSON.parse(text); const items = Array.isArray(d) ? d : d.words;
+      S.words = items.map((w) => ({ text: String(w.word ?? w.text).trim(), start: +w.start, end: +w.end }));
+      S.isSample = false; S.userCues = rawCaptions(S.words); S.userCues.forEach((c) => (c.words = c.words || []));
+    } else {
+      const cues = CF.parseSrt(text);
+      if (!cues.length) throw new Error("no captions found");
+      S.isSample = false; S.userCues = cues;
+    }
+    S.lang = "en"; S.mode = "raw"; syncFixButton(); rebuild();
+    toast(`Loaded ${S.userCues.length} captions. Press Auto-fix to re-cut them.`);
+  } catch (err) { toast("Couldn't read that file: " + err.message); }
+};
+
+// ---------------------------------------------------------------- wiring
+function syncFixButton() {
+  const b = $("#fix");
+  b.classList.toggle("pulse", S.mode === "raw");
+  b.textContent = S.mode === "raw" ? "✦ Auto-fix captions" : "↺ Show the raw captions";
+}
+$("#fix").onclick = () => {
+  if (S.mode === "raw") { S.mode = "fixed"; toast("Re-cut at sentence ends and pauses, within the line and reading-speed limits."); }
+  else { S.mode = "raw"; S.lang = "en"; }
+  syncFixButton(); rebuild();
+};
+$("#rules").onchange = (e) => { S.rules = CF.PRESETS[e.target.value]; rebuild(); };
+const toggle = () => (video.paused ? video.play() : video.pause());
+$("#play").onclick = toggle; $("#bigplay").onclick = toggle;
+video.onplay = () => { $("#play").textContent = "❚❚"; $("#bigplay").classList.add("hide"); };
+video.onpause = () => { $("#play").textContent = "▶"; };
+$("#ov").onclick = toggle;
+tl.onclick = (e) => { const r = tl.getBoundingClientRect(); video.currentTime = ((e.clientX - r.left) / r.width) * (video.duration || 0); S.selected = activeCue(video.currentTime); };
+$("#size").oninput = (e) => { S.size = e.target.value / 100; $("#sizeVal").textContent = e.target.value + "%"; };
+$$("#pos button").forEach((b) => b.onclick = () => { S.pos = b.dataset.v; $$("#pos button").forEach((x) => x.classList.toggle("on", x === b)); });
+function showTab(name) {
+  $$(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === name));
+  $$(".pane").forEach((p) => p.classList.toggle("on", p.id === "pane-" + name));
+}
+$$(".tabs button").forEach((b) => b.onclick = () => showTab(b.dataset.tab));
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 3200); }
+document.addEventListener("keydown", (e) => { if (e.code === "Space" && !["TEXTAREA", "INPUT", "SELECT", "BUTTON"].includes(document.activeElement.tagName)) { e.preventDefault(); toggle(); } });
+
+video.src = SAMPLE.video;
+loadPeaks(SAMPLE.video);
+rebuild();
+renderStyles();
+document.fonts?.ready.then(() => renderStyles());
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

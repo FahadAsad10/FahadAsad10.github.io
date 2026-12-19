@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidy Link privacy policy</title>
+<link rel="icon" href="icon.png">
+<style>
+  body { margin: 0; font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1c2523; background: #f6f8f7; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 22px 70px; }
+  nav { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  nav img { width: 30px; height: 30px; }
+  nav a { color: inherit; text-decoration: none; }
+  h1 { font-size: 34px; margin: 34px 0 6px; }
+  h2 { font-size: 21px; margin-top: 34px; }
+  code { font: 14px ui-monospace, Menlo, Consolas, monospace; background: #e6ecea; padding: 1px 5px; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid #dde4e1; }
+  a { color: #0b7a5c; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="./"><img src="icon.png" alt=""></a><a href="./">Tidy Link</a></nav>
+<h1>Tidy Link privacy policy</h1>
+<p><em>Last updated: 19 December 2026</em></p>
+<p>Tidy Link is a Chrome extension that removes tracking parameters from links and copies them in the format you choose. It is built to work without collecting anything about you.</p>
+<h2>What the extension reads</h2>
+<ul>
+<li><strong>The current tab's address and title</strong>, only at the moment you click the Tidy Link button, press its keyboard shortcut or choose it from the right-click menu. Chrome's <code>activeTab</code> permission limits this to the one tab you acted on.</li>
+<li><strong>The text of a link you right-click</strong>, so the copied link can carry a readable title. This is read from the page once, at the moment you choose the menu item.</li>
+</ul>
+<p>These are used on your computer to build the text that goes to your clipboard. They are not stored, logged or sent anywhere.</p>
+<h2>What the extension stores</h2>
+<ul>
+<li><strong>Your settings</strong> (default format, custom template, extra parameters to remove, on/off switches), saved with <code>chrome.storage.sync</code>. If you are signed in to Chrome with sync on, Google syncs these settings between your own browsers, as it does for all extensions.</li>
+<li><strong>Two counters</strong> (links copied and trackers removed), saved with <code>chrome.storage.local</code> on your computer only, to show the "trackers removed so far" line.</li>
+</ul>
+<p>No browsing history, page content, links or titles are stored.</p>
+<h2>What the extension sends</h2>
+<p>Nothing. Tidy Link makes no network requests. It has no analytics, no ads, no remote code and no server. It does not sell, share or transfer any data to anyone.</p>
+<h2>Permissions and why they are needed</h2>
+<table>
+<tr><th>Permission</th><th>Why</th></tr>
+<tr><td><code>activeTab</code></td><td>Read the address and title of the tab you are on, only when you use the extension.</td></tr>
+<tr><td><code>contextMenus</code></td><td>Add "Tidy Link: copy this page / this link" to the right-click menu.</td></tr>
+<tr><td><code>scripting</code></td><td>After you right-click a link, read that link's visible text in the tab you clicked, so the copy has a title. Runs only in that tab, only then.</td></tr>
+<tr><td><code>storage</code></td><td>Save your settings and the two local counters.</td></tr>
+<tr><td><code>offscreen</code></td><td>Write to the clipboard after a keyboard shortcut or menu click, when no popup is open.</td></tr>
+<tr><td><code>clipboardWrite</code></td><td>Put the cleaned link on your clipboard.</td></tr>
+</table>
+<h2>Removing your data</h2>
+<p>Uninstalling the extension deletes its settings and counters. You can also reset them by removing and re-adding the extension.</p>
+<h2>Changes and contact</h2>
+<p>If this policy changes, the new version will be published at this address with a new date. Questions: open an issue at <a href="https://github.com/FahadAsad10/tidy-link/issues">https://github.com/FahadAsad10/tidy-link/issues</a></p>
+</div>
+</body>
+</html>

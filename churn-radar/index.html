@@ -14,14 +14,16 @@
 <link rel="icon" href="../favicon.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.0/build/stlite.css">
 <style>
-  html, body { margin: 0; background: #0b0b10; color: #ececf1; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-  .bar { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid #24242f; font-size: 14px; }
-  .bar a { color: #8b7cff; text-decoration: none; }
+  html, body { margin: 0; background: #15120f; color: #f2eadd; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .bar { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid #3a3229; font-size: 14px; }
+  .bar a { color: #ec6a3c; text-decoration: none; }
   .bar a:hover { text-decoration: underline; }
-  .bar span { color: #9a9aab; }
-  #boot { padding: 48px 16px; text-align: center; color: #9a9aab; }
-  #boot b { color: #ececf1; }
+  .bar span { color: #b3a692; }
+  #boot { padding: 48px 16px; text-align: center; color: #b3a692; }
+  #boot b { color: #f2eadd; }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/house.css">
 </head>
 <body>
 <div class="bar">
@@ -29,7 +31,7 @@
   <span>Runs fully in your browser (Python via WebAssembly). First load takes ~30 s.</span>
   <a href="https://github.com/FahadAsad10/churn-radar" target="_blank" rel="noopener">Source on GitHub ↗</a>
 </div>
-<div id="root"><div id="boot"><b>📡 Churn Radar</b><br>Loading Python, scikit-learn and the model in your browser…</div></div>
+<div id="root"><div id="boot"><b>Churn Radar</b><br>Loading Python, scikit-learn and the model in your browser…</div></div>
 <script type="module">
 import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.0/build/stlite.js";
 const SRC = "https://raw.githubusercontent.com/FahadAsad10/churn-radar/main/";
@@ -47,10 +49,11 @@ mount(
     },
     streamlitConfig: {
       "theme.base": "dark",
-      "theme.primaryColor": "#8b7cff",
-      "theme.backgroundColor": "#0b0b10",
-      "theme.secondaryBackgroundColor": "#15151d",
-      "theme.textColor": "#ececf1",
+      "theme.primaryColor": "#ec6a3c",
+      "theme.backgroundColor": "#15120f",
+      "theme.secondaryBackgroundColor": "#241f1a",
+      "theme.textColor": "#f2eadd",
+      "theme.font": "sans serif",
       "client.toolbarMode": "viewer",
     },
   },

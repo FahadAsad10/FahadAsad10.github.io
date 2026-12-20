@@ -13,12 +13,12 @@ from .schema import BusinessProfile, Lead, LeadRead
 
 TIERS = ["Hot", "Warm", "Nurture", "Route", "Duplicate", "Disqualified"]
 TIER_ICON = {
-    "Hot": "🔥",
-    "Warm": "🟠",
-    "Nurture": "🌱",
-    "Route": "↪️",
-    "Duplicate": "🔁",
-    "Disqualified": "⛔",
+    "Hot": "●",
+    "Warm": "◐",
+    "Nurture": "○",
+    "Route": "→",
+    "Duplicate": "=",
+    "Disqualified": "×",
 }
 DISQUALIFY = {"vendor_pitch", "job_seeker", "student_or_research", "spam"}
 ROUTE = {"existing_customer", "partner", "other"}

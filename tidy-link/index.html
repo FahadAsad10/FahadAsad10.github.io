@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidy Link: clean & copy links (Chrome extension)</title>
+<meta name="description" content="A free Chrome extension that strips tracking junk from links and copies them as Markdown, rich links, HTML or your own format. No network requests, no analytics.">
+<link rel="icon" href="icon.png">
+<style>
+  * { box-sizing: border-box; }
+  html { background: #0a1311; }
+  body { margin: 0; min-height: 100vh; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #e9f1ee;
+    background: radial-gradient(1200px 700px at 85% 0%, #1d5c4b 0%, #0e1f1b 55%, #0a1311 100%) no-repeat; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 22px 80px; }
+  nav { display: flex; align-items: center; gap: 12px; font-weight: 700; color: #9fe3cd; }
+  nav img { width: 34px; height: 34px; }
+  nav .sp { flex: 1; }
+  nav a { color: #b8c9c3; font-weight: 500; text-decoration: none; font-size: 15px; }
+  nav a:hover { color: #fff; }
+  h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; letter-spacing: -1px; margin: 56px 0 18px; }
+  h1 em { font-style: normal; color: #4fe0b0; }
+  .lead { font-size: 20px; color: #b8c9c3; max-width: 640px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 40px; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+  .btn.primary { background: #4fe0b0; color: #0a1311; }
+  .btn.ghost { border: 1px solid rgba(255,255,255,.2); color: #e9f1ee; }
+  .shot { width: 100%; border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.5); display: block; }
+  h2 { font-size: 28px; margin: 64px 0 14px; }
+  .try { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 22px; }
+  .try input { width: 100%; padding: 13px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.18); background: #0b1513; color: #fff; font: 15px ui-monospace, Menlo, Consolas, monospace; }
+  .try pre { white-space: pre-wrap; word-break: break-all; font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; background: rgba(79,224,176,.1); border: 1px solid rgba(79,224,176,.35); color: #c9f5e6; padding: 13px 14px; border-radius: 10px; margin: 12px 0 6px; min-height: 1.5em; }
+  .try small { color: #8aa39a; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .examples button { background: none; border: 1px solid rgba(255,255,255,.18); color: #b8c9c3; padding: 5px 11px; border-radius: 99px; cursor: pointer; font: inherit; font-size: 13px; }
+  .examples button:hover { border-color: #4fe0b0; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .grid div { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 20px; }
+  .grid b { display: block; color: #4fe0b0; margin-bottom: 6px; }
+  .grid p { margin: 0; color: #b8c9c3; font-size: 15.5px; }
+  code, kbd { font: 14px ui-monospace, Menlo, Consolas, monospace; background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 5px; }
+  footer { margin-top: 70px; color: #8aa39a; font-size: 14px; }
+  footer a { color: #9fe3cd; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/house.css">
+<style>
+  html, body { background: var(--hs-bg) !important; }
+  nav { color: var(--hs-ink) !important; font-family: var(--hs-display); font-style: italic; font-size: 1.3rem; }
+  nav a { color: var(--hs-muted) !important; font-style: normal; font-family: var(--hs-body); text-decoration: underline; text-decoration-color: var(--hs-line2); text-underline-offset: 4px; }
+  h1 em { color: var(--hs-accent) !important; font-style: italic !important; font-weight: 500; }
+  .lead, .grid p { color: var(--hs-muted) !important; }
+  .btn { border-radius: 3px !important; }
+  .btn.primary { background: var(--hs-accent) !important; color: var(--hs-accent-ink) !important; }
+  .btn.ghost { border-color: var(--hs-line2) !important; color: var(--hs-ink) !important; }
+  .shot { border-radius: 4px !important; box-shadow: none !important; border: 1px solid var(--hs-line); }
+  .try, .grid div { background: var(--hs-bg2) !important; border: 1px solid var(--hs-line) !important; border-radius: 4px !important; }
+  .try input { background: var(--hs-bg) !important; border-color: var(--hs-line2) !important; border-radius: 3px !important; font-family: var(--hs-mono) !important; }
+  .try pre { background: var(--hs-raised) !important; border: 0 !important; border-left: 3px solid var(--hs-mustard) !important; color: var(--hs-ink) !important; border-radius: 0 !important; font-family: var(--hs-mono) !important; }
+  .try small, small[style] { color: var(--hs-faint) !important; }
+  .examples button { border-color: var(--hs-line2) !important; color: var(--hs-muted) !important; border-radius: 3px !important; }
+  .examples button:hover { border-color: var(--hs-accent) !important; color: var(--hs-ink) !important; }
+  .grid b { color: var(--hs-mustard) !important; font-family: var(--hs-display); font-size: 1.15rem; }
+  code, kbd { background: var(--hs-raised) !important; border-radius: 2px !important; }
+  a[style] { color: var(--hs-accent) !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><img src="icon.png" alt=""> Tidy Link <span class="sp"></span>
+    <a href="privacy.html">Privacy</a><a href="https://github.com/FahadAsad10/tidy-link">GitHub</a><a href="../">Fahad Asad</a></nav>
+
+  <h1>Share links <em>without</em> the tracking junk</h1>
+  <p class="lead">A free Chrome extension that strips <code>utm_</code>, <code>fbclid</code>, <code>gclid</code> and 70+ other trackers from links, then copies them the way you'll paste them: Markdown, a rich titled link, HTML or your own template.</p>
+  <div class="cta">
+    <a class="btn primary" id="store" href="https://github.com/FahadAsad10/tidy-link/releases/latest">Download for Chrome</a>
+    <a class="btn ghost" href="https://github.com/FahadAsad10/tidy-link">View the source</a>
+  </div>
+  <img class="shot" src="screenshot.jpg" alt="Tidy Link popup showing a link with four tracking parameters removed, copied as Markdown">
+
+  <h2>Try the cleaner here</h2>
+  <div class="try">
+    <input id="in" spellcheck="false" aria-label="Paste a link">
+    <pre id="out"></pre>
+    <small id="note"></small>
+    <div class="examples" id="examples"></div>
+  </div>
+  <p><small style="color:#8aa39a">This box runs the extension's own cleaning code in your browser. Nothing is sent anywhere.</small></p>
+
+  <h2>What it does</h2>
+  <div class="grid">
+    <div><b>Cleans</b><p>Removes tracking parameters, unwraps Google, Facebook and LinkedIn redirects, shortens Amazon links, keeps what matters like page numbers and YouTube timestamps.</p></div>
+    <div><b>Copies your way</b><p>Clean URL, Markdown, rich link for docs and email, HTML, title + URL, or a template with <code>{title}</code> <code>{url}</code> <code>{domain}</code> <code>{date}</code>.</p></div>
+    <div><b>Fast</b><p>Click the button and press <kbd>1</kbd>–<kbd>6</kbd>, press <kbd>Alt+Shift+C</kbd> anywhere, or right-click any link.</p></div>
+    <div><b>Private</b><p>No network requests, no analytics, no account. Reads the current tab only when you use it. <a href="privacy.html" style="color:#9fe3cd">Privacy policy</a>.</p></div>
+  </div>
+
+  <footer>Made by <a href="../">Fahad Asad</a> · Open source under the MIT license · <a href="https://github.com/FahadAsad10/tidy-link/issues">Report a problem</a></footer>
+</div>
+<script type="module">
+  import { cleanUrl } from './clean.js';
+  const examples = {
+    'Newsletter link': 'https://news.example.com/2026/12/remote-teams?utm_source=newsletter&utm_medium=email&utm_campaign=weekly&fbclid=IwAR2xYzQ8kLm3',
+    'Google redirect': 'https://www.google.com/url?sa=t&url=https%3A%2F%2Fexample.org%2Fguide%3Fref_src%3Dtwsrc%26utm_source%3Dgoogle&ved=2ahUKE',
+    'YouTube share': 'https://youtu.be/dQw4w9WgXcQ?si=Q9xk2Lm81Ab&t=42',
+    'Amazon product': 'https://www.amazon.it/Wireless-Mouse-Silent-Click/dp/B0ABCDEF12/ref=sr_1_3?crid=2X9&keywords=mouse&qid=1734600000&sr=8-3',
+  };
+  const input = document.getElementById('in');
+  const out = document.getElementById('out');
+  const note = document.getElementById('note');
+  function run() {
+    const v = input.value.trim();
+    if (!v) { out.textContent = ''; note.textContent = 'Paste any link above.'; return; }
+    const r = cleanUrl(v);
+    out.textContent = r.url;
+    const bits = [];
+    if (r.unwrapped) bits.push('redirect unwrapped');
+    if (r.removed.length) bits.push(`removed ${r.removed.join(', ')}`);
+    note.textContent = bits.length ? bits.join(' · ') : 'Already clean.';
+  }
+  const box = document.getElementById('examples');
+  for (const [label, url] of Object.entries(examples)) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.addEventListener('click', () => { input.value = url; run(); });
+    box.append(b);
+  }
+  input.addEventListener('input', run);
+  input.value = examples['Newsletter link'];
+  run();
+</script>
+</body>
+</html>

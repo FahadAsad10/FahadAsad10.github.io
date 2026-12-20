@@ -8,7 +8,7 @@
 <meta property="og:title" content="Fahad Asad | Websites, AI Assistants and Marketing">
 <meta property="og:description" content="Try a live AI assistant, drag through a before-and-after redesign, and see what missed calls cost you. Small businesses worldwide.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#07090D">
+<meta name="theme-color" content="#15120f">
 <link rel="icon" href="../favicon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,8 +17,8 @@
 :root{
   --bg:#07090D; --bg2:#0C1017; --card:#111620; --card2:#161C28; --line:#222A38; --line2:#2E3748;
   --fg:#EEF1F6; --muted:#97A1B3; --dim:#677186;
-  --a1:#7C8CFF; --a2:#4FE3C1; --a3:#FF8A65; --ok:#4FE3C1;
-  --grad:linear-gradient(100deg,#7C8CFF 0%,#4FE3C1 55%,#B8F36B 100%);
+  --a1:#ec6a3c; --a2:#9fb58c; --a3:#FF8A65; --ok:#9fb58c;
+  --grad:linear-gradient(100deg,#ec6a3c 0%,#9fb58c 55%,#e3b34c 100%);
   --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
   --body:"Figtree","Segoe UI",system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
@@ -48,8 +48,8 @@ nav.top{position:fixed;top:12px;left:0;right:0;z-index:50;pointer-events:none}
 nav.top .in{pointer-events:auto;display:flex;align-items:center;gap:18px;justify-content:space-between;background:rgba(12,16,23,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.07);border-radius:999px;padding:9px 9px 9px 20px;max-width:1132px;margin:0 auto}
 @media (max-width:1180px){nav.top .in{margin:0 16px}}
 .logo{font-family:var(--display);font-weight:800;font-size:1.08rem;text-decoration:none;display:flex;align-items:center;gap:9px;white-space:nowrap}
-.logo i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(79,227,193,.6);animation:ping 2.2s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(79,227,193,.55)}80%,100%{box-shadow:0 0 0 10px rgba(79,227,193,0)}}
+.logo i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(159,181,140,.6);animation:ping 2.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(159,181,140,.55)}80%,100%{box-shadow:0 0 0 10px rgba(159,181,140,0)}}
 nav.top ul{display:flex;gap:4px;list-style:none}
 nav.top ul a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:.94rem;transition:color .2s,background .2s}
 nav.top ul a:hover,nav.top ul a.on{color:var(--fg);background:rgba(255,255,255,.06)}
@@ -57,9 +57,9 @@ nav.top ul a:hover,nav.top ul a.on{color:var(--fg);background:rgba(255,255,255,.
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s;will-change:transform;white-space:nowrap}
 .btn.primary{background:var(--fg);color:#090B10}
-.btn.primary:hover{box-shadow:0 10px 40px -8px rgba(124,140,255,.7)}
+.btn.primary:hover{box-shadow:0 10px 40px -8px rgba(236,106,60,.7)}
 .btn.glow{background:var(--grad);color:#06110D}
-.btn.glow:hover{box-shadow:0 12px 44px -6px rgba(79,227,193,.6)}
+.btn.glow:hover{box-shadow:0 12px 44px -6px rgba(159,181,140,.6)}
 .btn.ghost{border:1px solid var(--line2);color:var(--fg)}
 .btn.ghost:hover{background:rgba(255,255,255,.05)}
 .btn.sm{padding:10px 18px;font-size:.92rem}
@@ -68,8 +68,8 @@ nav.top ul a:hover,nav.top ul a.on{color:var(--fg);background:rgba(255,255,255,.
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:140px 0 80px;overflow:hidden}
 #mesh{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .hero .aur{position:absolute;inset:-20%;z-index:0;background:
-  radial-gradient(40% 40% at 20% 30%,rgba(124,140,255,.22),transparent 70%),
-  radial-gradient(35% 35% at 80% 20%,rgba(79,227,193,.16),transparent 70%),
+  radial-gradient(40% 40% at 20% 30%,rgba(236,106,60,.22),transparent 70%),
+  radial-gradient(35% 35% at 80% 20%,rgba(159,181,140,.16),transparent 70%),
   radial-gradient(40% 40% at 60% 90%,rgba(255,138,101,.10),transparent 70%);filter:blur(20px);animation:drift 18s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(4%,-3%,0) rotate(6deg)}}
 .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
@@ -94,7 +94,7 @@ nav.top ul a:hover,nav.top ul a.on{color:var(--fg);background:rgba(255,255,255,.
 @media (max-width:600px){.stats{grid-template-columns:1fr 1fr}}
 
 /* phone */
-.phone{position:relative;width:min(340px,100%);margin:0 auto;aspect-ratio:9/18.5;border-radius:46px;padding:12px;background:linear-gradient(160deg,#2a3242,#0d1118);box-shadow:0 50px 120px -30px rgba(124,140,255,.45),inset 0 0 0 1px rgba(255,255,255,.08);transform-style:preserve-3d;transition:transform .2s}
+.phone{position:relative;width:min(340px,100%);margin:0 auto;aspect-ratio:9/18.5;border-radius:46px;padding:12px;background:linear-gradient(160deg,#2a3242,#0d1118);box-shadow:0 50px 120px -30px rgba(236,106,60,.45),inset 0 0 0 1px rgba(255,255,255,.08);transform-style:preserve-3d;transition:transform .2s}
 .phone .scr{height:100%;border-radius:36px;overflow:hidden;background:#0B141A;display:flex;flex-direction:column}
 .phone .wa{display:flex;align-items:center;gap:10px;padding:34px 14px 12px;background:#1F2C34}
 .phone .wa .av{width:36px;height:36px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:800;color:#06110D}
@@ -136,9 +136,9 @@ nav.top ul a:hover,nav.top ul a.on{color:var(--fg);background:rgba(255,255,255,.
 .feat{display:grid;gap:12px;margin-top:26px}
 .feat div{display:flex;gap:12px;align-items:flex-start;color:var(--muted)}
 .feat svg{flex:none;margin-top:4px}
-.chatbox{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 40px 100px -40px rgba(124,140,255,.35);display:flex;flex-direction:column;height:600px;max-height:82svh}
+.chatbox{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 40px 100px -40px rgba(236,106,60,.35);display:flex;flex-direction:column;height:600px;max-height:82svh}
 .chatbox header{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);background:var(--card2)}
-.chatbox .av{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;background:rgba(124,140,255,.15)}
+.chatbox .av{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;background:rgba(236,106,60,.15)}
 .chatbox header>div:nth-child(2){min-width:0;flex:1}
 .chatbox header b{display:block;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chatbox header small{color:var(--ok);font-size:.8rem;white-space:nowrap;display:flex;align-items:center;gap:6px}
@@ -154,7 +154,7 @@ nav.top ul a:hover,nav.top ul a.on{color:var(--fg);background:rgba(255,255,255,.
 .slots{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;animation:pop .35s}
 .slots button{padding:9px 14px;border-radius:12px;border:1px solid var(--a2);color:var(--a2);font-weight:600;font-size:.9rem;transition:all .2s}
 .slots button:hover{background:var(--a2);color:#06110D}
-.ticket{align-self:flex-start;width:min(300px,90%);border-radius:18px;padding:16px;background:linear-gradient(135deg,rgba(79,227,193,.16),rgba(124,140,255,.16));border:1px solid rgba(79,227,193,.4);animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}
+.ticket{align-self:flex-start;width:min(300px,90%);border-radius:18px;padding:16px;background:linear-gradient(135deg,rgba(159,181,140,.16),rgba(236,106,60,.16));border:1px solid rgba(159,181,140,.4);animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}
 .ticket .k{font-family:var(--mono);font-size:.72rem;color:var(--a2);letter-spacing:.08em}
 .ticket b{display:block;font-family:var(--display);font-size:1.25rem;margin:4px 0}
 .ticket p{font-size:.86rem;color:var(--muted)}
@@ -170,8 +170,8 @@ form.send button:hover{transform:scale(1.06)}
 .voice{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
 .chatbox.v .log,.chatbox.v .chips,.chatbox.v form.send{display:none}
 .chatbox.v .voice{display:flex}
-.orb{width:150px;height:150px;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 30%,#B9C2FF,#7C8CFF 40%,#2B3480 75%);box-shadow:0 0 80px rgba(124,140,255,.5);transition:transform .1s}
-.orb::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(79,227,193,.35);animation:ring 2.4s infinite}
+.orb{width:150px;height:150px;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 30%,#B9C2FF,#ec6a3c 40%,#2B3480 75%);box-shadow:0 0 80px rgba(236,106,60,.5);transition:transform .1s}
+.orb::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(159,181,140,.35);animation:ring 2.4s infinite}
 @keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
 .wave{display:flex;gap:4px;align-items:center;height:44px}
 .wave i{width:4px;border-radius:4px;background:var(--a2);height:8px;transition:height .12s}
@@ -222,8 +222,8 @@ form.send button:hover{transform:scale(1.06)}
 .rg label{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:12px}
 .rg label output{font-family:var(--mono);color:var(--a2);font-weight:500}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--a1) var(--p,50%),var(--line2) var(--p,50%));outline:none}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(124,140,255,.25);cursor:grab}
-input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(124,140,255,.25);cursor:grab}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(236,106,60,.25);cursor:grab}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(236,106,60,.25);cursor:grab}
 .res{display:flex;flex-direction:column;justify-content:center;background:radial-gradient(120% 90% at 100% 0%,rgba(255,138,101,.18),transparent 60%),var(--card)}
 .res .k{color:var(--muted)}
 .res .huge{font-family:var(--display);font-weight:800;font-size:clamp(3rem,8vw,5.4rem);line-height:1;margin:10px 0;background:linear-gradient(100deg,#FF8A65,#FFC46B);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -250,7 +250,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 .tilt .play::after{content:"";border-left:22px solid #1A100A;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
 .ticks{list-style:none;display:grid;gap:12px;margin:22px 0}
 .ticks li{display:flex;gap:12px;color:var(--muted)}
-.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:rgba(79,227,193,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%234FE3C1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:rgba(159,181,140,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%234FE3C1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
 
 /* prices */
 .ptop{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
@@ -261,7 +261,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media (max-width:980px){.plans{grid-template-columns:1fr}}
 .plan{position:relative;display:flex;flex-direction:column;gap:20px;padding:30px;border-radius:28px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .3s,border-color .3s}
-.plan::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(124,140,255,.16),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.plan::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(236,106,60,.16),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
 .plan:hover{transform:translateY(-6px);border-color:var(--line2)}
 .plan:hover::before{opacity:1}
 .plan.rec{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;border:1.5px solid transparent}
@@ -299,7 +299,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 .tl .fill{position:absolute;top:22px;left:0;height:2px;width:0;background:var(--grad);transition:width .2s linear}
 .st{position:relative;padding-top:64px}
 .st .n{position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;background:var(--bg);border:2px solid var(--line2);display:grid;place-items:center;font-family:var(--mono);transition:all .4s}
-.st.on .n{border-color:var(--a2);background:var(--a2);color:#06110D;box-shadow:0 0 30px rgba(79,227,193,.5)}
+.st.on .n{border-color:var(--a2);background:var(--a2);color:#06110D;box-shadow:0 0 30px rgba(159,181,140,.5)}
 .st h3{font-size:1.3rem;margin-bottom:8px}
 .st p{color:var(--muted);font-size:.95rem}
 .st .when{font-family:var(--mono);font-size:.74rem;color:var(--a1);margin-bottom:6px;display:block}
@@ -317,7 +317,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 
 /* contact */
 .contact{padding:140px 0 60px;overflow:hidden}
-.contact .glow{position:absolute;left:50%;top:40%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(124,140,255,.25),transparent);pointer-events:none}
+.contact .glow{position:absolute;left:50%;top:40%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(236,106,60,.25),transparent);pointer-events:none}
 .contact h2{font-size:clamp(2.6rem,7.5vw,6rem);max-width:900px}
 .cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
 @media (max-width:860px){.cgrid{grid-template-columns:1fr}}
@@ -335,7 +335,7 @@ footer a{color:var(--muted)}
 .rv.in{opacity:1;transform:none}
 .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
 
-#cursor{position:fixed;left:0;top:0;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(124,140,255,.10),transparent);pointer-events:none;z-index:1;transform:translate(-50%,-50%);transition:opacity .3s}
+#cursor{position:fixed;left:0;top:0;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(236,106,60,.10),transparent);pointer-events:none;z-index:1;transform:translate(-50%,-50%);transition:opacity .3s}
 @media (hover:none){#cursor{display:none}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--card2);border:1px solid var(--a2);padding:12px 18px;border-radius:14px;z-index:70;font-size:.92rem;transition:transform .5s cubic-bezier(.2,.9,.3,1.2);max-width:calc(100% - 32px);box-shadow:0 20px 50px -20px #000}
 .toast.on{transform:translate(-50%,0)}
@@ -346,6 +346,28 @@ footer a{color:var(--muted)}
   .hero h1 .w{opacity:1;transform:none;filter:none}
   html{scroll-behavior:auto}
 }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/house.css">
+<style>
+/* house-style overrides for this page: no particle mesh, cursor glow, glass or bouncing tags */
+#mesh,.aur,#cursor,.contact .glow{display:none!important}
+#prog{background:var(--hs-accent)!important;height:2px!important}
+nav.top{top:0!important}
+nav.top .in{background:var(--hs-bg)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;border-bottom:1px solid var(--hs-line)!important;border-radius:0!important;max-width:none!important;margin:0!important;padding:12px max(18px,calc((100vw - 1132px)/2))!important}
+.logo{font-style:italic;font-weight:600!important;font-size:1.3rem!important}
+.logo i{display:none}
+nav.top ul a{border-radius:0!important;background:none!important;border-bottom:2px solid transparent}
+nav.top ul a:hover,nav.top ul a.on{border-bottom-color:var(--hs-accent)}
+.btn{border-radius:3px!important;box-shadow:none!important}
+.btn.glow{background:var(--hs-accent)!important;color:var(--hs-accent-ink)!important}
+.btn.primary{background:var(--hs-ink)!important;color:var(--hs-bg)!important}
+.float-tag{animation:none!important;backdrop-filter:none!important;background:var(--hs-raised)!important;border-radius:3px!important}
+.pill b{border-radius:2px!important}
+.tilt,.tilt:hover{transform:none!important;box-shadow:none!important;border-radius:4px!important}
+[class*="card"],.ba,.price,.faq details{border-radius:6px!important}
+.eyebrow{color:var(--hs-mustard)!important}
+.cb{background:var(--hs-bg2)!important;border-radius:4px!important}
 </style>
 </head>
 <body>
@@ -363,7 +385,7 @@ footer a{color:var(--muted)}
       <li><a href="#work">Work</a></li>
       <li><a href="#prices">Prices</a></li>
     </ul>
-    <a class="btn glow sm mag" href="#contact">Free mock-up</a>
+    <a class="btn glow sm" href="#contact">Free mock-up</a>
   </div>
 </nav>
 
@@ -372,15 +394,15 @@ footer a{color:var(--muted)}
   <canvas id="mesh" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <span class="pill"><b>OPEN</b><span id="avail">Taking new projects worldwide · replies within 24 hours</span></span>
+      <span class="pill"><b>OPEN</b><span id="avail">Taking new projects, anywhere in the world</span></span>
       <h1 id="h1">
         <span class="w">A</span> <span class="w">website</span> <span class="w">and</span> <span class="w">an</span> <span class="w grad">AI&nbsp;assistant</span> <span class="w">for</span> <span class="w">your</span>
         <span class="w rot" id="rot"><span class="grad on">restaurant.</span><span class="grad">clinic.</span><span class="grad">salon.</span><span class="grad">shop.</span><span class="grad">hotel.</span><span class="grad">gym.</span><span class="grad">law firm.</span></span>
       </h1>
       <p class="lede rv">I'm Muhammad Fahad Asad. I build fast, beautiful websites for small businesses, connect an AI assistant that answers calls, chats and WhatsApp in your customers' language, and help you get found online. Based in Italy, working with clients all over the world.</p>
       <div class="cta rv d1">
-        <a class="btn primary mag" href="#demo">Try the live assistant <span aria-hidden="true">→</span></a>
-        <a class="btn ghost mag" href="#prices">See prices</a>
+        <a class="btn primary" href="#demo">Try the live assistant <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#prices">See prices</a>
       </div>
       <div class="stats rv d2">
         <div><b><span class="cnt" data-to="7">0</span> days</b><span>from go-ahead to a live site</span></div>
@@ -414,15 +436,15 @@ footer a{color:var(--muted)}
       <h2 style="margin-top:14px">Talk to a sample assistant</h2>
       <p class="lede" style="margin-top:18px">Ask anything a customer would: opening hours, prices, a booking. Write in English, Italiano, Español, Français or Deutsch and it answers in your language. Then switch to <b>Voice</b> to hear it take a phone call.</p>
       <div class="tabs" role="tablist" aria-label="Sample business">
-        <button class="tab" role="tab" aria-selected="true" data-biz="clinic">🦷 Dental clinic</button>
-        <button class="tab" role="tab" aria-selected="false" data-biz="resto">🍝 Restaurant</button>
-        <button class="tab" role="tab" aria-selected="false" data-biz="salon">✂️ Hair salon</button>
+        <button class="tab" role="tab" aria-selected="true" data-biz="clinic">Dental clinic</button>
+        <button class="tab" role="tab" aria-selected="false" data-biz="resto">Restaurant</button>
+        <button class="tab" role="tab" aria-selected="false" data-biz="salon">Hair salon</button>
       </div>
       <div class="feat">
-        <div><svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 10.5l3 3L15 6.5" fill="none" stroke="#4FE3C1" stroke-width="2.2" stroke-linecap="round"/></svg><span>Answers phone calls, website chat and WhatsApp</span></div>
-        <div><svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 10.5l3 3L15 6.5" fill="none" stroke="#4FE3C1" stroke-width="2.2" stroke-linecap="round"/></svg><span>Takes bookings when you're busy or closed</span></div>
-        <div><svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 10.5l3 3L15 6.5" fill="none" stroke="#4FE3C1" stroke-width="2.2" stroke-linecap="round"/></svg><span>Hands over to you when a customer wants a person</span></div>
-        <div><svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 10.5l3 3L15 6.5" fill="none" stroke="#4FE3C1" stroke-width="2.2" stroke-linecap="round"/></svg><span>Sends you a summary of every conversation</span></div>
+        <div><svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 10.5l3 3L15 6.5" fill="none" stroke="#9fb58c" stroke-width="2.2" stroke-linecap="round"/></svg><span>Answers phone calls, website chat and WhatsApp</span></div>
+        <div><svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 10.5l3 3L15 6.5" fill="none" stroke="#9fb58c" stroke-width="2.2" stroke-linecap="round"/></svg><span>Takes bookings when you're busy or closed</span></div>
+        <div><svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 10.5l3 3L15 6.5" fill="none" stroke="#9fb58c" stroke-width="2.2" stroke-linecap="round"/></svg><span>Hands over to you when a customer wants a person</span></div>
+        <div><svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 10.5l3 3L15 6.5" fill="none" stroke="#9fb58c" stroke-width="2.2" stroke-linecap="round"/></svg><span>Sends you a summary of every conversation</span></div>
       </div>
       <p class="note">These sample businesses are made up. Your assistant is trained on your real services, prices, hours and booking rules.</p>
     </div>
@@ -626,7 +648,7 @@ footer a{color:var(--muted)}
   <div class="glow" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
     <p class="eyebrow rv">Contact</p>
-    <h2 class="rv" style="margin-top:16px">Let's make your business <span class="grad">impossible to miss.</span></h2>
+    <h2 class="rv" style="margin-top:16px">Want a site like this? <span class="grad">Send me a message.</span></h2>
     <p class="lede rv d1" style="margin-top:22px">Send your business name and website (if you have one). I'll reply within 24 hours with a few ideas and a time for a free call that suits your time zone.</p>
     <div class="cgrid">
       <a class="cb rv" href="mailto:m.fahadasadshaikh@gmail.com?subject=New%20website%20and%20AI%20assistant"><span class="eyebrow">Email</span><span class="v" id="email">m.fahadasadshaikh@gmail.com</span><button type="button" class="cp" data-copy="email">Copy email</button></a>
@@ -692,8 +714,8 @@ if(!RM&&window.matchMedia("(hover:hover)").matches)$$(".mag").forEach(function(b
       for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
         var dx=p.x-mx,dy=p.y-my,d=Math.sqrt(dx*dx+dy*dy);if(d<140){p.x+=dx/d*1.2;p.y+=dy/d*1.2}
         x.fillStyle="rgba(180,190,255,.55)";x.beginPath();x.arc(p.x,p.y,1.4,0,6.3);x.fill();
-        for(var j=i+1;j<pts.length;j++){var q=pts[j],ex=p.x-q.x,ey=p.y-q.y,e2=ex*ex+ey*ey;if(e2<16000){x.strokeStyle="rgba(124,140,255,"+(0.16*(1-e2/16000))+")";x.lineWidth=1;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
-        if(d<180){x.strokeStyle="rgba(79,227,193,"+(0.35*(1-d/180))+")";x.beginPath();x.moveTo(p.x,p.y);x.lineTo(mx,my);x.stroke()}
+        for(var j=i+1;j<pts.length;j++){var q=pts[j],ex=p.x-q.x,ey=p.y-q.y,e2=ex*ex+ey*ey;if(e2<16000){x.strokeStyle="rgba(236,106,60,"+(0.16*(1-e2/16000))+")";x.lineWidth=1;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
+        if(d<180){x.strokeStyle="rgba(159,181,140,"+(0.35*(1-d/180))+")";x.beginPath();x.moveTo(p.x,p.y);x.lineTo(mx,my);x.stroke()}
       }}
     if(!RM)requestAnimationFrame(draw);
   }
@@ -724,7 +746,7 @@ if(!RM&&window.matchMedia("(hover:hover)").matches){document.addEventListener("p
   var row=$("#cities"),html="";
   function fmt(tz){try{return new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:tz}).format(new Date())}catch(e){return "--:--"}}
   function hr(tz){try{return +new Intl.DateTimeFormat("en-GB",{hour:"numeric",hour12:false,timeZone:tz}).format(new Date())}catch(e){return 12}}
-  function render(){html="";for(var k=0;k<2;k++)cities.forEach(function(c){var h=hr(c[1]),day=h>=7&&h<20;html+='<span class="city"><i class="d" style="background:'+(day?"#FFC46B":"#7C8CFF")+'"></i>'+c[0]+' <b>'+fmt(c[1])+'</b>'+(day?"":' <span style="opacity:.7">· assistant on night shift</span>')+'</span>'});row.innerHTML=html}
+  function render(){html="";for(var k=0;k<2;k++)cities.forEach(function(c){var h=hr(c[1]),day=h>=7&&h<20;html+='<span class="city"><i class="d" style="background:'+(day?"#FFC46B":"#ec6a3c")+'"></i>'+c[0]+' <b>'+fmt(c[1])+'</b>'+(day?"":' <span style="opacity:.7">· assistant on night shift</span>')+'</span>'});row.innerHTML=html}
   render();setInterval(render,30000);
   try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone;if(tz){var city=tz.split("/").pop().replace(/_/g," ");$("#you").innerHTML='It\'s <b>&nbsp;'+fmt(tz)+'&nbsp;</b> in '+city.replace(/[<>&]/g,"")+'. I work with businesses in <b>&nbsp;every time zone</b>, and reply within 24 hours.'}}catch(e){}
 })();

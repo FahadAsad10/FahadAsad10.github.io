@@ -22,10 +22,10 @@ from sales_forecaster.model import (
 from sales_forecaster.model import future_frame as make_future
 
 MODEL_DIR = Path("models")
-ACCENT = "#4fd1c5"
-PALETTE = ["#4fd1c5", "#8b7cff", "#f6ad55", "#fc8181", "#63b3ed"]
+ACCENT = "#9fb58c"
+PALETTE = ["#9fb58c", "#ec6a3c", "#e3b34c", "#e07a6a", "#8c7b65"]
 
-st.set_page_config(page_title="Sales Forecaster", page_icon="📈", layout="wide")
+st.set_page_config(page_title="Sales Forecaster", layout="wide")
 
 
 @st.cache_data
@@ -60,12 +60,12 @@ def style(fig: go.Figure, height: int = 340) -> go.Figure:
         margin=dict(l=10, r=10, t=70, b=10),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#c9c9d6"),
+        font=dict(color="#d9cfbf"),
         legend=dict(orientation="h", y=1.02, yanchor="bottom", x=1, xanchor="right", title_text=""),
         hovermode="x unified",
     )
-    fig.update_xaxes(gridcolor="#24242f")
-    fig.update_yaxes(gridcolor="#24242f")
+    fig.update_xaxes(gridcolor="#3a3229")
+    fig.update_yaxes(gridcolor="#3a3229")
     return fig
 
 
@@ -75,14 +75,14 @@ def band_chart(hist: pd.DataFrame, fc: pd.DataFrame, value: str, title: str, hei
         x=hist["date"],
         y=hist[value],
         name="Actual",
-        line=dict(color="#9a9aab", width=1.4),
+        line=dict(color="#b3a692", width=1.4),
     )
     fig.add_scatter(x=fc["date"], y=fc["hi"], line=dict(width=0), showlegend=False, hoverinfo="skip")
     fig.add_scatter(
         x=fc["date"],
         y=fc["lo"],
         fill="tonexty",
-        fillcolor="rgba(79,209,197,.18)",
+        fillcolor="rgba(159,181,140,.18)",
         line=dict(width=0),
         name="80% range",
     )
@@ -96,7 +96,7 @@ data = get_data()
 forecast = baseline_forecast()
 last = data["date"].max()
 
-st.title("📈 Sales Forecaster")
+st.title("Sales Forecaster")
 st.caption(
     f"Forecasts daily demand for {len(STORES)} stores × {len(CATEGORIES)} categories for the next {HORIZON} days, "
     f"then turns the forecast into a reorder plan. Weekly forecast error **{metrics['weekly_wape']['model']:.1%}** "

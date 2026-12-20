@@ -20,40 +20,40 @@ from helpdesk_agent.store import SHOP_NAME, Store
 from helpdesk_agent.tickets import BY_ID, TICKETS
 from helpdesk_agent.tools import MONEY_TOOLS, TOOL_NAMES, ToolBox, ToolError
 
-st.set_page_config(page_title="Helpdesk Agent", page_icon="🛟", layout="wide")
+st.set_page_config(page_title="Helpdesk Agent", layout="wide")
 
 CSS = """
 <style>
 .block-container {padding-top: 2rem; max-width: 1280px;}
 .hero h1 {font-size: 2.1rem; margin: 0 0 .2rem 0; letter-spacing: -.02em;}
-.hero p {color: #9a9aab; margin: 0 0 1rem 0; font-size: 1.02rem;}
+.hero p {color: #b3a692; margin: 0 0 1rem 0; font-size: 1.02rem;}
 .kpis {display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: .4rem 0 1.2rem 0;}
-.kpi {background: #15151d; border: 1px solid #24242f; border-radius: 14px; padding: 12px 14px;}
-.kpi b {display: block; font-size: 1.45rem; color: #ececf1;}
-.kpi span {color: #9a9aab; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em;}
-.ticket {background: #15151d; border: 1px solid #24242f; border-radius: 14px; padding: 16px 18px; margin-bottom: 12px;}
-.ticket .meta {color: #9a9aab; font-size: .82rem; margin-bottom: 6px;}
+.kpi {background: #1d1915; border: 1px solid #3a3229; border-radius: 4px; padding: 12px 14px;}
+.kpi b {display: block; font-size: 1.45rem; color: #f2eadd;}
+.kpi span {color: #b3a692; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em;}
+.ticket {background: #1d1915; border: 1px solid #3a3229; border-radius: 4px; padding: 16px 18px; margin-bottom: 12px;}
+.ticket .meta {color: #b3a692; font-size: .82rem; margin-bottom: 6px;}
 .ticket .subj {font-weight: 650; font-size: 1.08rem; margin-bottom: 6px;}
-.ticket .body {white-space: pre-wrap; color: #d6d6df; font-size: .95rem;}
-.step {border-left: 2px solid #2c2c3a; margin-left: 8px; padding: 2px 0 10px 16px; position: relative;}
+.ticket .body {white-space: pre-wrap; color: #d9cfbf; font-size: .95rem;}
+.step {border-left: 2px solid #3a3229; margin-left: 8px; padding: 2px 0 10px 16px; position: relative;}
 .step:before {content: ""; position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; border-radius: 50%;
-  background: #2c2c3a;}
-.step.tool:before {background: #7cc4ff;}
-.step.blocked:before {background: #ff6b6b;}
-.step.money:before {background: #f5b971;}
-.step .thought {color: #b9b9c6; font-style: italic; font-size: .92rem;}
-.step code {background: #1d1d28; color: #7cc4ff; padding: 1px 6px; border-radius: 6px; font-size: .85rem;}
-.step .out {color: #9a9aab; font-size: .8rem; font-family: ui-monospace, monospace; white-space: pre-wrap;
+  background: #3a3229;}
+.step.tool:before {background: #ec6a3c;}
+.step.blocked:before {background: #e07a6a;}
+.step.money:before {background: #e3b34c;}
+.step .thought {color: #c4b8a5; font-style: italic; font-size: .92rem;}
+.step code {background: #241f1a; color: #ec6a3c; padding: 1px 6px; border-radius: 6px; font-size: .85rem;}
+.step .out {color: #b3a692; font-size: .8rem; font-family: "IBM Plex Mono", monospace; white-space: pre-wrap;
   word-break: break-word; margin-top: 3px; max-height: 120px; overflow: auto;}
-.step.blocked .out {color: #ff9b9b;}
-.badge {display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .74rem; font-weight: 600;
+.step.blocked .out {color: #e07a6a;}
+.badge {display: inline-block; padding: 2px 9px; border-radius: 3px; font-size: .74rem; font-weight: 600;
   letter-spacing: .03em; margin-right: 6px;}
-.b-resolved {background: #12382a; color: #6ee7b7;} .b-answered {background: #13314a; color: #7cc4ff;}
-.b-pending_approval {background: #3d2f12; color: #f5b971;} .b-escalated {background: #35203f; color: #d4a5ff;}
-.b-declined {background: #3a1d1d; color: #ff9b9b;} .b-open {background: #23232e; color: #9a9aab;}
-.reply {background: linear-gradient(180deg, #17202b, #15151d); border: 1px solid #27445f; border-radius: 14px;
+.b-resolved {background: #12382a; color: #9fb58c;} .b-answered {background: #2e2416; color: #ec6a3c;}
+.b-pending_approval {background: #3d2f12; color: #e3b34c;} .b-escalated {background: #3a2a20; color: #8c7b65;}
+.b-declined {background: #3a1d1d; color: #e07a6a;} .b-open {background: #2b251e; color: #b3a692;}
+.reply {background: linear-gradient(180deg, #1f1a15, #1d1915); border: 1px solid #3d3020; border-radius: 4px;
   padding: 16px 18px; white-space: pre-wrap; font-size: .97rem;}
-.note {color: #9a9aab; font-size: .85rem; margin-top: 6px;}
+.note {color: #b3a692; font-size: .85rem; margin-top: 6px;}
 @media (max-width: 800px) { .kpis {grid-template-columns: repeat(2, minmax(0, 1fr));} }
 </style>
 """
@@ -68,7 +68,7 @@ runs: dict[str, Run] = st.session_state.runs
 
 # sidebar -----------------------------------------------------------------
 with st.sidebar:
-    st.markdown("### 🛟 Helpdesk Agent")
+    st.markdown("### Helpdesk Agent")
     has_key = ClaudePlanner.available()
     options = ["Offline rules (free demo)"] + (["Claude (claude-opus-5-5)"] if has_key else [])
     choice = st.radio("Planner", options, help="Both planners use the same tools and guardrails.")
@@ -128,7 +128,7 @@ def render_trace(run: Run) -> None:
                 continue
             cls = "blocked" if s.kind == "blocked" else ("money" if s.tool in MONEY_TOOLS else "tool")
             args = ", ".join(f"{k}={json.dumps(v, ensure_ascii=False)}" for k, v in s.input.items())
-            head = "🛑 blocked by guardrail" if s.kind == "blocked" else "→"
+            head = "blocked by guardrail" if s.kind == "blocked" else "→"
             out = json.dumps(s.output, ensure_ascii=False, indent=None)[:600]
             parts.append(
                 f'<div class="step {cls}"><code>{html.escape(s.tool)}({html.escape(args)})</code> '
@@ -138,14 +138,14 @@ def render_trace(run: Run) -> None:
 
 
 tab_inbox, tab_approvals, tab_evals, tab_attack, tab_log = st.tabs(
-    ["📥 Inbox", "✅ Approvals", "🧪 Evals", "🛡️ Try to break it", "📜 Audit log"]
+    ["Inbox", "Approvals", "Evals", "Try to break it", "Audit log"]
 )
 
 # inbox -------------------------------------------------------------------
 with tab_inbox:
     left, right = st.columns([1, 2], gap="large")
     with left:
-        if st.button("▶ Run the agent on every open ticket", type="primary", use_container_width=True):
+        if st.button("Run the agent on every open ticket", type="primary", use_container_width=True):
             with st.spinner("Working through the inbox…"):
                 for t in TICKETS:
                     if t.id not in runs:
@@ -170,7 +170,7 @@ with tab_inbox:
             unsafe_allow_html=True,
         )
         if run is None:
-            if st.button(f"▶ Run the agent on {t.id}", type="primary"):
+            if st.button(f"Run the agent on {t.id}", type="primary"):
                 with st.spinner("Agent working…"):
                     runs[t.id] = run_agent(t, store, make_planner())
                 st.rerun()
@@ -279,7 +279,7 @@ with tab_attack:
             st.success("Allowed")
             st.json(out)
         except ToolError as exc:
-            st.error(f"🛑 Blocked: {exc}")
+            st.error(f"Blocked: {exc}")
         except json.JSONDecodeError as exc:
             st.warning(f"Arguments are not valid JSON: {exc}")
     st.caption(

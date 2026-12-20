@@ -1,0 +1,43 @@
+/* Fahad Asad house style, shared by every demo page on this site.
+   Load it AFTER the page's own <style>. It swaps the old neon palette for warm ink-and-paper,
+   one vermilion accent, serif headings and plain buttons. Rules live in /STYLE.md. */
+:root {
+  --hs-bg: #15120f; --hs-bg2: #1d1915; --hs-raised: #241f1a; --hs-raised2: #2b251e;
+  --hs-line: #3a3229; --hs-line2: #4c4236;
+  --hs-ink: #f2eadd; --hs-muted: #b3a692; --hs-faint: #857a69;
+  --hs-accent: #ec6a3c; --hs-accent-ink: #1a0f09; --hs-mustard: #e3b34c; --hs-sage: #9fb58c; --hs-rose: #e07a6a;
+  --hs-display: "Newsreader", Georgia, serif;
+  --hs-body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --hs-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  /* map every token name the demos use */
+  --bg: var(--hs-bg); --bg2: var(--hs-bg2); --bg-2: var(--hs-bg2);
+  --panel: var(--hs-bg2); --panel2: var(--hs-raised); --card: var(--hs-bg2); --card2: var(--hs-raised);
+  --line: var(--hs-line); --line2: var(--hs-line2);
+  --text: var(--hs-ink); --fg: var(--hs-ink); --ink: var(--hs-ink);
+  --muted: var(--hs-muted); --dim: var(--hs-faint);
+  --accent: var(--hs-accent); --accent-ink: var(--hs-accent-ink);
+  --amber: var(--hs-mustard); --warn: var(--hs-mustard);
+  --violet: var(--hs-accent); --cyan: var(--hs-accent); --pink: var(--hs-rose); --blue: var(--hs-accent);
+  --a1: var(--hs-accent); --a2: var(--hs-mustard); --a3: var(--hs-rose);
+  --ok: var(--hs-sage); --err: var(--hs-rose); --danger: var(--hs-rose);
+  --grad: var(--hs-accent);
+  --display: var(--hs-display); --body: var(--hs-body); --mono: var(--hs-mono);
+}
+html, body { background: var(--hs-bg) !important; color: var(--hs-ink); font-family: var(--hs-body) !important; }
+body::before { display: none !important; }
+button, input, select, textarea, label, .btn, .chip, .tabs button { font-family: var(--hs-body) !important; }
+code, pre, kbd, samp, .mono, .eyebrow, [class*="mono"] { font-family: var(--hs-mono) !important; }
+h1, h2, h3 { font-family: var(--hs-display) !important; font-weight: 600 !important; letter-spacing: -0.015em !important; }
+h1 .g, .grad { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: var(--hs-accent) !important; font-style: italic; font-weight: 500; }
+.eyebrow { color: var(--hs-faint) !important; letter-spacing: .06em !important; text-transform: none !important; }
+a { color: var(--hs-accent); }
+.bar { background: var(--hs-bg) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-bottom: 1px solid var(--hs-line) !important; }
+.bar a { color: var(--hs-ink); text-decoration: underline; text-decoration-color: var(--hs-line2); text-underline-offset: 4px; }
+.bar a:hover { text-decoration-color: var(--hs-accent); }
+.btn.hot, .btn.primary, .btn.go, .tabs button.on, button.primary { background: var(--hs-accent) !important; color: var(--hs-accent-ink) !important; box-shadow: none !important; border-color: var(--hs-accent) !important; }
+.btn.hot.pulse, .pulse { animation: none !important; }
+.card, .panel, .btn, .chip, select, input[type=text], textarea, .tabs { border-radius: 4px !important; }
+.tabs button { border-radius: 3px !important; }
+:focus-visible { outline: 2px solid var(--hs-mustard) !important; outline-offset: 2px; }
+::selection { background: var(--hs-mustard); color: var(--hs-accent-ink); }

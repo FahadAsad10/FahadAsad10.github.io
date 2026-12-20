@@ -25,10 +25,10 @@ from invoice_extractor.schema import Invoice, LineItem
 
 IN_BROWSER = sys.platform == "emscripten"  # the stlite demo on GitHub Pages
 SAMPLE_DIR = Path("samples")
-ACCENT = "#7f9cf5"
+ACCENT = "#ec6a3c"
 STATUS_ICON = {"Ready": "🟢", "Check": "🟡", "Needs review": "🔴"}
 
-st.set_page_config(page_title="Invoice Extractor", page_icon="🧾", layout="wide")
+st.set_page_config(page_title="Invoice Extractor", layout="wide")
 
 
 def preview_image(name: str, data: bytes | None):
@@ -108,7 +108,7 @@ docs: dict[str, Invoice] = st.session_state.docs
 rows: list[Reviewed] = review(list(docs.items()))
 
 # ---------------------------------------------------------------- header
-st.title("🧾 Invoice Extractor")
+st.title("Invoice Extractor")
 st.caption(
     "Turn a pile of supplier invoices and receipts into a clean spreadsheet. AI reads each PDF or photo, "
     "the app checks the maths, flags duplicates and missing VAT numbers, and you export to Excel or CSV."
@@ -232,19 +232,19 @@ with spend_tab:
             y="Vendor",
             orientation="h",
             title=f"Spend by supplier ({cur})",
-            color_discrete_sequence=[ACCENT, "#f6ad55"],
+            color_discrete_sequence=[ACCENT, "#e3b34c"],
         )
         fig.update_layout(
             height=320,
             margin=dict(l=10, r=10, t=60, b=10),
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
-            font=dict(color="#c9c9d6"),
+            font=dict(color="#d9cfbf"),
             legend=dict(orientation="h", y=1.02, yanchor="bottom", x=1, xanchor="right", title_text=""),
             xaxis_title="",
             yaxis_title="",
         )
-        fig.update_xaxes(gridcolor="#24242f")
+        fig.update_xaxes(gridcolor="#3a3229")
         st.plotly_chart(fig, use_container_width=True)
     with b:
         st.markdown(f"**VAT by rate ({cur})**")

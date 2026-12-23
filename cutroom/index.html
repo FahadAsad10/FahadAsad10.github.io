@@ -18,12 +18,12 @@
 <style>
 :root {
   --bg: #06070c; --panel: #10121a; --panel2: #161925; --line: #232738; --text: #edf0f7; --muted: #949bb2;
-  --cyan: #78c8ff; --violet: #8b7cff; --pink: #ff7ab6; --ok: #5ee6a8; --err: #ff7a85;
-  --grad: linear-gradient(110deg, #78c8ff, #8b7cff 55%, #ff7ab6);
+  --cyan: #ec6a3c; --violet: #e3b34c; --pink: #e07a6a; --ok: #9fb58c; --err: #ff7a85;
+  --grad: linear-gradient(110deg, #ec6a3c, #e3b34c 55%, #e07a6a);
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
-body::before { content: ""; position: fixed; inset: -20% -10% auto; height: 70vh; background: radial-gradient(closest-side, rgba(120,200,255,.10), transparent), radial-gradient(closest-side at 70% 40%, rgba(139,124,255,.13), transparent); pointer-events: none; z-index: -1; }
+body::before { content: ""; position: fixed; inset: -20% -10% auto; height: 70vh; background: radial-gradient(closest-side, rgba(236,106,60,.10), transparent), radial-gradient(closest-side at 70% 40%, rgba(227,179,76,.13), transparent); pointer-events: none; z-index: -1; }
 a { color: var(--cyan); text-decoration: none; } a:hover { text-decoration: underline; }
 button { font: inherit; color: inherit; }
 .bar { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 10px 18px; border-bottom: 1px solid var(--line); font-size: 13.5px; background: rgba(6,7,12,.7); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 5; }
@@ -93,13 +93,59 @@ video { display: none; }
 .transcript { font-size: 13.5px; line-height: 1.75; max-height: 220px; overflow: auto; }
 .transcript span { cursor: pointer; border-radius: 4px; padding: 0 1px; }
 .transcript span.cut { color: #5a5f75; text-decoration: line-through; text-decoration-color: rgba(255,122,133,.7); }
-.transcript span.now { background: rgba(120,200,255,.25); color: #fff; }
+.transcript span.now { background: rgba(236,106,60,.25); color: #fff; }
 .edits { font: 500 12.5px/1.6 "JetBrains Mono", monospace; color: var(--muted); max-height: 160px; overflow: auto; margin: 0; padding-left: 18px; }
 .exp { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .prog { height: 6px; background: #22263a; border-radius: 9px; overflow: hidden; margin-top: 10px; display: none; }
 .prog i { display: block; height: 100%; width: 0; background: var(--grad); }
 .hint { color: var(--muted); font-size: 12.5px; }
 pre { font: 500 12px "JetBrains Mono", monospace; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 10px; white-space: pre-wrap; margin: 8px 0 0; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Fahad Asad house style, shared by every demo page on this site.
+   Load it AFTER the page's own <style>. It swaps the old neon palette for warm ink-and-paper,
+   one vermilion accent, serif headings and plain buttons. Rules live in /STYLE.md. */
+:root {
+  --hs-bg: #15120f; --hs-bg2: #1d1915; --hs-raised: #241f1a; --hs-raised2: #2b251e;
+  --hs-line: #3a3229; --hs-line2: #4c4236;
+  --hs-ink: #f2eadd; --hs-muted: #b3a692; --hs-faint: #857a69;
+  --hs-accent: #ec6a3c; --hs-accent-ink: #1a0f09; --hs-mustard: #e3b34c; --hs-sage: #9fb58c; --hs-rose: #e07a6a;
+  --hs-display: "Newsreader", Georgia, serif;
+  --hs-body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --hs-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  /* map every token name the demos use */
+  --bg: var(--hs-bg); --bg2: var(--hs-bg2); --bg-2: var(--hs-bg2);
+  --panel: var(--hs-bg2); --panel2: var(--hs-raised); --card: var(--hs-bg2); --card2: var(--hs-raised);
+  --line: var(--hs-line); --line2: var(--hs-line2);
+  --text: var(--hs-ink); --fg: var(--hs-ink); --ink: var(--hs-ink);
+  --muted: var(--hs-muted); --dim: var(--hs-faint);
+  --accent: var(--hs-accent); --accent-ink: var(--hs-accent-ink);
+  --amber: var(--hs-mustard); --warn: var(--hs-mustard);
+  --violet: var(--hs-accent); --cyan: var(--hs-accent); --pink: var(--hs-rose); --blue: var(--hs-accent);
+  --a1: var(--hs-accent); --a2: var(--hs-mustard); --a3: var(--hs-rose);
+  --ok: var(--hs-sage); --err: var(--hs-rose); --danger: var(--hs-rose);
+  --grad: var(--hs-accent);
+  --display: var(--hs-display); --body: var(--hs-body); --mono: var(--hs-mono);
+}
+html, body { background: var(--hs-bg) !important; color: var(--hs-ink); font-family: var(--hs-body) !important; }
+body::before { display: none !important; }
+button, input, select, textarea, label, .btn, .chip, .tabs button { font-family: var(--hs-body) !important; }
+code, pre, kbd, samp, .mono, .eyebrow, [class*="mono"] { font-family: var(--hs-mono) !important; }
+h1, h2, h3 { font-family: var(--hs-display) !important; font-weight: 600 !important; letter-spacing: -0.015em !important; }
+h1 .g, .grad { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: var(--hs-accent) !important; font-style: italic; font-weight: 500; }
+.eyebrow { color: var(--hs-faint) !important; letter-spacing: .06em !important; text-transform: none !important; }
+a { color: var(--hs-accent); }
+.bar { background: var(--hs-bg) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-bottom: 1px solid var(--hs-line) !important; }
+.bar a { color: var(--hs-ink); text-decoration: underline; text-decoration-color: var(--hs-line2); text-underline-offset: 4px; }
+.bar a:hover { text-decoration-color: var(--hs-accent); }
+.btn.hot, .btn.primary, .btn.go, .tabs button.on, button.primary { background: var(--hs-accent) !important; color: var(--hs-accent-ink) !important; box-shadow: none !important; border-color: var(--hs-accent) !important; }
+.btn.hot.pulse, .pulse { animation: none !important; }
+.card, .panel, .btn, .chip, select, input[type=text], textarea, .tabs { border-radius: 4px !important; }
+.tabs button { border-radius: 3px !important; }
+:focus-visible { outline: 2px solid var(--hs-mustard) !important; outline-offset: 2px; }
+::selection { background: var(--hs-mustard); color: var(--hs-accent-ink); }
 </style>
 </head>
 <body>
@@ -728,7 +774,7 @@ function drawTimeline() {
   const ctx = tlc.getContext("2d"); ctx.clearRect(0, 0, W, H);
   const x = (t) => (t / tl.duration) * W;
   ctx.fillStyle = "#3a2030"; ctx.fillRect(0, H * 0.12, W, H * 0.5);
-  ctx.fillStyle = "rgba(120,200,255,.85)";
+  ctx.fillStyle = "rgba(236,106,60,.85)";
   for (const [s, e] of tl.keep) ctx.fillRect(x(s), H * 0.12, Math.max(1, x(e) - x(s)), H * 0.5);
   ctx.fillStyle = "rgba(255,255,255,.35)";
   for (const w of words) ctx.fillRect(x(w.start), H * 0.72, Math.max(1, x(w.end) - x(w.start) - dpr), H * 0.12);

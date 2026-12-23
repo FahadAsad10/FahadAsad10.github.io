@@ -24,16 +24,16 @@ from customer_segments.model import (
 )
 
 MODEL_DIR = Path("models")
-ACCENT = "#f6ad55"
+ACCENT = "#e3b34c"
 SEG_COLORS = dict(
     zip(
         SEGMENT_ORDER,
-        ["#f6ad55", "#f6e05e", "#68d391", "#4fd1c5", "#63b3ed", "#fc8181", "#e53e3e", "#a0aec0", "#4a5568"],
+        ["#e3b34c", "#c9a27e", "#9fb58c", "#9fb58c", "#e3b34c", "#e07a6a", "#c4553f", "#b3a692", "#5a4f43"],
         strict=True,
     )
 )
 
-st.set_page_config(page_title="Customer Segments", page_icon="🎯", layout="wide")
+st.set_page_config(page_title="Customer Segments", layout="wide")
 
 
 @st.cache_data
@@ -72,11 +72,11 @@ def style(fig: go.Figure, height: int = 360) -> go.Figure:
         margin=dict(l=10, r=10, t=70, b=10),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#c9c9d6"),
+        font=dict(color="#d9cfbf"),
         legend=dict(orientation="h", y=1.02, yanchor="bottom", x=1, xanchor="right", title_text=""),
     )
-    fig.update_xaxes(gridcolor="#24242f")
-    fig.update_yaxes(gridcolor="#24242f")
+    fig.update_xaxes(gridcolor="#3a3229")
+    fig.update_yaxes(gridcolor="#3a3229")
     return fig
 
 
@@ -87,7 +87,7 @@ summary = segment_summary(scored, "predicted_180d_value")
 risk_segments = ["At risk", "Can't lose them"]
 at_risk = scored[scored["segment"].isin(risk_segments)]
 
-st.title("🎯 Customer Segments")
+st.title("Customer Segments")
 st.caption(
     f"Groups {len(scored):,} online-shop customers by how recently, how often and how much they buy, "
     f"predicts what each will spend in the next {WINDOW} days, and turns it into a marketing playbook."
@@ -128,7 +128,7 @@ with overview:
         barmode="group",
         orientation="h",
         title="Share of customers vs share of revenue",
-        color_discrete_sequence=["#63b3ed", ACCENT],
+        color_discrete_sequence=["#e3b34c", ACCENT],
     )
     fig.update_xaxes(tickformat=".0%")
     fig.update_yaxes(categoryorder="array", categoryarray=SEGMENT_ORDER[::-1], title=None)
@@ -143,7 +143,7 @@ with overview:
         title="Revenue concentration (Pareto curve)",
         color_discrete_sequence=[ACCENT],
     )
-    fig.add_vline(x=0.2, line_dash="dot", line_color="#9a9aab")
+    fig.add_vline(x=0.2, line_dash="dot", line_color="#b3a692")
     fig.update_xaxes(tickformat=".0%", title="Share of customers, best first")
     fig.update_yaxes(tickformat=".0%", title="Share of revenue")
     st.plotly_chart(style(fig, 300), use_container_width=True)
@@ -232,7 +232,7 @@ with clusters:
         x="k",
         y="silhouette",
         title="Silhouette score by k (higher is better)",
-        color_discrete_sequence=["#63b3ed"],
+        color_discrete_sequence=["#e3b34c"],
     )
     left.plotly_chart(style(fig, 380), use_container_width=True)
     sample = scored.sample(min(2500, len(scored)), random_state=0).sort_values("cluster")
@@ -245,7 +245,7 @@ with clusters:
         opacity=0.65,
         title="Customers by recency and lifetime spend",
         labels={"recency_days": "Days since last order", "monetary": "Lifetime spend (€, log)"},
-        color_discrete_sequence=[ACCENT, "#68d391", "#63b3ed", "#fc8181", "#a0aec0", "#f6e05e", "#b794f4"],
+        color_discrete_sequence=[ACCENT, "#9fb58c", "#e3b34c", "#e07a6a", "#b3a692", "#c9a27e", "#8c7b65"],
     )
     right.plotly_chart(style(fig, 380), use_container_width=True)
     ct = pd.crosstab(scored["cluster"], scored["segment"]).reindex(
@@ -255,7 +255,7 @@ with clusters:
         ct,
         text_auto=True,
         aspect="auto",
-        color_continuous_scale=["#15151d", ACCENT],
+        color_continuous_scale=["#1d1915", ACCENT],
         title="Clusters vs RFM segments (customers)",
     )
     fig.update_xaxes(title=None)

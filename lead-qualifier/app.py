@@ -17,17 +17,17 @@ from lead_qualifier.intake import leads_from_csv, leads_from_text
 from lead_qualifier.qualify import MODEL
 from lead_qualifier.samples import PROFILE, sample_csv, sample_leads
 from lead_qualifier.schema import BusinessProfile, Lead, LeadRead, Service
-from lead_qualifier.score import TIER_ICON, TIERS, Rules, score_all
+from lead_qualifier.score import TIERS, Rules, score_all
 
 IN_BROWSER = sys.platform == "emscripten"  # the stlite demo on GitHub Pages
-ACCENT = "#f5b971"
+ACCENT = "#e3b34c"
 TIER_COLOR = {
-    "Hot": "#ff7a59",
-    "Warm": "#f5b971",
-    "Nurture": "#4fd1c5",
-    "Route": "#7f9cf5",
-    "Duplicate": "#6b6b7b",
-    "Disqualified": "#3a3a48",
+    "Hot": "#ec6a3c",
+    "Warm": "#e3b34c",
+    "Nurture": "#9fb58c",
+    "Route": "#ec6a3c",
+    "Duplicate": "#857a69",
+    "Disqualified": "#4c4236",
 }
 SIGNAL_LABEL = {
     "stated_fits": "Budget fits",
@@ -42,21 +42,21 @@ SIGNAL_LABEL = {
     "influencer": "Influencer",
 }
 
-st.set_page_config(page_title="Lead Qualifier", page_icon="🎯", layout="wide")
+st.set_page_config(page_title="Lead Qualifier", layout="wide")
 st.markdown(
     """
 <style>
-[data-testid="stMetric"] {background: linear-gradient(160deg, #17171f 0%, #111118 100%);
-  border: 1px solid #262633; border-radius: 14px; padding: 14px 16px;}
+[data-testid="stMetric"] {background: linear-gradient(160deg, #1b1713 0%, #111118 100%);
+  border: 1px solid #3a3229; border-radius: 4px; padding: 14px 16px;}
 [data-testid="stMetricValue"] {font-size: 1.7rem;}
 .chip {display:inline-block; padding:2px 10px; margin:0 6px 6px 0; border-radius:999px; font-size:0.82rem;
-  background:#1c1c26; border:1px solid #2c2c3a; color:#d9d9e3;}
-.chip.good {border-color:#2f6f5c; color:#7ee2c2;} .chip.bad {border-color:#7a3b34; color:#ff9a85;}
-.msg {background:#13131a; border:1px solid #262633; border-left:3px solid #f5b971; border-radius:10px;
-  padding:12px 14px; white-space:pre-wrap; font-size:0.93rem; color:#e4e4ec;}
-.reason {display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid #1f1f29;
+  background:#221d18; border:1px solid #3a3229; color:#d9cfbf;}
+.chip.good {border-color:#56653f; color:#9fb58c;} .chip.bad {border-color:#7a3b34; color:#e07a6a;}
+.msg {background:#13131a; border:1px solid #3a3229; border-left:3px solid #e3b34c; border-radius:10px;
+  padding:12px 14px; white-space:pre-wrap; font-size:0.93rem; color:#f2eadd;}
+.reason {display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid #241f1a;
   font-size:0.9rem;}
-.reason b.pos {color:#7ee2c2;} .reason b.neg {color:#ff9a85;}
+.reason b.pos {color:#9fb58c;} .reason b.neg {color:#e07a6a;}
 </style>
 """,
     unsafe_allow_html=True,
@@ -242,7 +242,7 @@ rows = score_all([(lead, st.session_state.reads[lead.id]) for lead in leads], fa
 now = datetime.now(UTC)
 
 # ---------------------------------------------------------------- header
-st.title("🎯 Lead Qualifier")
+st.title("Lead Qualifier")
 st.caption(
     "Every inbound lead read, scored and answered in seconds. AI reads what each lead actually says and drafts "
     "a first reply; transparent rules turn that into a score, a priority and a reply deadline, so the best leads "
@@ -263,7 +263,7 @@ tiers = pd.Series([s.tier for s in rows]).value_counts()
 urgent = [s for s in rows if s.tier in ("Hot", "Warm") and s.reply_by and (s.reply_by - now).total_seconds() < 3600]
 c1, c2, c3, c4, c5 = st.columns(5)
 c1.metric("Leads", len(rows))
-c2.metric("🔥 Hot", int(tiers.get("Hot", 0)))
+c2.metric("Hot", int(tiers.get("Hot", 0)))
 c3.metric("Reply within the hour", len(urgent), help="Hot and warm leads that are overdue or due in under an hour")
 c4.metric(
     "Weighted pipeline",
@@ -299,7 +299,7 @@ with queue_tab:
     lead, read, fx = s.lead, s.read, s.facts
     st.caption("Select a row to open that lead.")
 
-    st.subheader(f"{TIER_ICON[s.tier]} {lead.name or lead.email or lead.id} · {lead.company or 'no company'}")
+    st.subheader(f"{lead.name or lead.email or lead.id} · {lead.company or 'no company'}")
     engine = st.session_state.engine.get(lead.id)
     if engine == "keywords":
         st.warning("Read by the offline keyword reader, not AI. Treat the signals and reply as a rough draft.")
@@ -347,7 +347,7 @@ with queue_tab:
             st.markdown("**Pain points**  \n" + "  \n".join(f"• {p}" for p in read.pain_points))
         flags = read.red_flags + [f for f in fx.flags if "earlier lead" not in f]
         if flags:
-            st.markdown("**Red flags**  \n" + "  \n".join(f"⚠️ {f}" for f in flags))
+            st.markdown("**Red flags**  \n" + "  \n".join(f"- {f}" for f in flags))
         if read.questions_to_ask:
             st.markdown("**Ask on the first call**  \n" + "  \n".join(f"→ {q}" for q in read.questions_to_ask))
     with right:
@@ -419,7 +419,7 @@ with pipeline_tab:
     layout = dict(
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font_color="#d9d9e3",
+        font_color="#d9cfbf",
         margin=dict(l=10, r=10, t=40, b=10),
         legend_title_text="",
     )

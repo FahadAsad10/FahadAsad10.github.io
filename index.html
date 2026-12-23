@@ -412,15 +412,15 @@ footer a { text-decoration: none; } footer a:hover { color: var(--accent); }
           </div>
           <a class="viewall" href="https://github.com/FahadAsad10?tab=repositories" target="_blank" rel="noopener">All my repos on GitHub</a>
         </div>
-        <nav class="cats" aria-label="Project categories"><a href="#aws">Everyday tools on AWS</a><a href="#video">Video tools</a><a href="#agents">AI agents</a><a href="#web-design">Web design</a><a href="#analytics">Business analytics</a><a href="#automation">Automation</a></nav>
+        <nav class="cats" aria-label="Project categories"><a href="#aws">Everyday tools</a><a href="#video">Video tools</a><a href="#agents">AI agents</a><a href="#web-design">Web design</a><a href="#analytics">Business analytics</a><a href="#automation">Automation</a></nav>
 
-        <div class="subhead" id="aws">Everyday tools, serverless on AWS</div>
+        <div class="subhead" id="aws">Everyday tools with a real backend</div>
         <div class="bento">
           <article class="card w6">
             <a class="go" href="https://github.com/FahadAsad10/renewals" target="_blank" rel="noopener" aria-label="Renewals on GitHub">code</a>
             <div class="split">
               <div>
-                <span class="tag">Serverless on AWS · Reminders</span>
+                <span class="tag">Serverless · Reminders</span>
                 <h3>Renewals</h3>
                 <div class="impact">
                   <div><small>The problem</small><span>The permesso di soggiorno, the passport, the car insurance, the free trial that turns into a payment. The dates sit on a card in a drawer until it's nearly too late.</span></div>
@@ -428,9 +428,9 @@ footer a { text-decoration: none; } footer a:hover { color: var(--accent); }
                   <div class="res"><small>What it does</small><span>One email a day at most with everything that's due, a calendar feed for your phone, and a 'Renewed it' button that starts the reminders again.</span></div>
                 </div>
                 <div class="kpi"><span>Lambda + DynamoDB</span><span>EventBridge Scheduler</span><span>SES email</span><span>15 tests</span></div>
-                <p class="note">The demo runs in your browser with made-up data. The real version deploys to AWS from one SAM template with one command in CloudShell, and should fit in the free allowance.</p>
+                <p class="note">The demo runs in your browser with made-up data. The repo has two full versions: one for Cloudflare Workers on the free plan, and one for AWS from a single SAM template.</p>
                 <a class="live" href="renewals/">Try the demo</a>
-                <div class="chips"><span>Python</span><span>AWS SAM</span><span>DynamoDB</span><span>SES</span><span>iCalendar</span></div>
+                <div class="chips"><span>Python</span><span>TypeScript</span><span>AWS SAM</span><span>Cloudflare D1</span><span>DynamoDB</span><span>SES</span><span>iCalendar</span></div>
               </div>
               <div class="shot"><img src="assets/renewals.jpg" alt="Renewals: a list of things that expire, with days left and the next reminder date" loading="lazy"></div>
             </div>
@@ -440,7 +440,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--accent); }
             <a class="go" href="https://github.com/FahadAsad10/queue-ticket" target="_blank" rel="noopener" aria-label="Queue Ticket on GitHub">code</a>
             <div class="split">
               <div>
-                <span class="tag">Serverless on AWS · Small shops</span>
+                <span class="tag">Serverless · Small shops</span>
                 <h3>Queue Ticket</h3>
                 <div class="impact">
                   <div><small>The problem</small><span>A barber, a small clinic, the CAF office on a Monday morning: people stand in a small room for an hour because leaving means losing their place.</span></div>
@@ -448,9 +448,9 @@ footer a { text-decoration: none; } footer a:hover { color: var(--accent); }
                   <div class="res"><small>What it does</small><span>No app and no sign-up for customers. Numbers come from an atomic counter, so two phones never get the same one, and a double tap on Next can't skip anyone.</span></div>
                 </div>
                 <div class="kpi"><span>Lambda + API Gateway</span><span>DynamoDB TTL</span><span>QR poster + TV view</span><span>11 tests</span></div>
-                <p class="note">The demo runs in your browser with made-up data. The real version deploys to AWS from one SAM template with one command in CloudShell, and should fit in the free allowance.</p>
+                <p class="note">The demo runs in your browser with made-up data. The repo has two full versions: one for Cloudflare Workers on the free plan, and one for AWS from a single SAM template.</p>
                 <a class="live" href="queue-ticket/">Try the demo</a>
-                <div class="chips"><span>Python</span><span>AWS SAM</span><span>DynamoDB</span><span>Vanilla JS</span></div>
+                <div class="chips"><span>Python</span><span>TypeScript</span><span>AWS SAM</span><span>Cloudflare D1</span><span>DynamoDB</span><span>Vanilla JS</span></div>
               </div>
               <div class="shot"><img src="assets/queue-ticket.jpg" alt="Queue Ticket: the counter view with the number being served and the people waiting" loading="lazy"></div>
             </div>
@@ -460,7 +460,7 @@ footer a { text-decoration: none; } footer a:hover { color: var(--accent); }
             <a class="go" href="https://github.com/FahadAsad10/food-share" target="_blank" rel="noopener" aria-label="Food Share on GitHub">code</a>
             <div class="split">
               <div>
-                <span class="tag">Serverless on AWS · Food waste</span>
+                <span class="tag">Serverless · Food waste</span>
                 <h3>Food Share</h3>
                 <div class="impact">
                   <div><small>The problem</small><span>Italian households throw away about 554 g of food per person every week, a lot of it still good on the day it goes in the bin.</span></div>
@@ -468,9 +468,9 @@ footer a { text-decoration: none; } footer a:hover { color: var(--accent); }
                   <div class="res"><small>What it does</small><span>Portions are claimed in a DynamoDB transaction, so two people can't take the last one. 'Near me' is a geohash index, no geo database needed.</span></div>
                 </div>
                 <div class="kpi"><span>Lambda + DynamoDB</span><span>S3 presigned uploads</span><span>Rekognition moderation</span><span>20 tests</span></div>
-                <p class="note">The demo runs in your browser with made-up data. The real version deploys to AWS from one SAM template with one command in CloudShell, and should fit in the free allowance.</p>
+                <p class="note">The demo runs in your browser with made-up data. The repo has two full versions: one for Cloudflare Workers on the free plan, and one for AWS from a single SAM template.</p>
                 <a class="live" href="food-share/">Try the demo</a>
-                <div class="chips"><span>Python</span><span>AWS SAM</span><span>DynamoDB</span><span>S3</span><span>Rekognition</span></div>
+                <div class="chips"><span>Python</span><span>TypeScript</span><span>AWS SAM</span><span>Cloudflare D1</span><span>DynamoDB</span><span>S3</span><span>Rekognition</span></div>
               </div>
               <div class="shot"><img src="assets/food-share.jpg" alt="Food Share: food posts near Ancona with distance, portions left and pickup time" loading="lazy"></div>
             </div>
@@ -480,17 +480,17 @@ footer a { text-decoration: none; } footer a:hover { color: var(--accent); }
             <a class="go" href="https://github.com/FahadAsad10/uptime-watch" target="_blank" rel="noopener" aria-label="Uptime Watch on GitHub">code</a>
             <div class="split">
               <div>
-                <span class="tag">Serverless on AWS · Monitoring</span>
+                <span class="tag">Serverless · Monitoring</span>
                 <h3>Uptime Watch</h3>
                 <div class="impact">
                   <div><small>The problem</small><span>When a restaurant's booking page or a dentist's site goes down on a Saturday, nobody notices until Monday, and the bookings go somewhere else.</span></div>
                   <div><small>What I made</small><span>A checker that runs every 5 minutes, emails the owner when a site stops answering twice in a row and again when it's back, and gives every site a shareable status page with uptime, daily bars and response times.</span></div>
-                  <div class="res"><small>What it does</small><span>It can't be turned against AWS itself: every check refuses private and metadata addresses and connects only to the IP it approved. A CloudWatch alarm watches the checker.</span></div>
+                  <div class="res"><small>What it does</small><span>It can't be pointed at private networks: checks refuse private and metadata addresses. On the free Cloudflare plan it watches up to 30 sites every 5 minutes.</span></div>
                 </div>
                 <div class="kpi"><span>EventBridge every 5 min</span><span>SSRF guard</span><span>SES alerts</span><span>23 tests</span></div>
-                <p class="note">The demo runs in your browser with made-up data. The real version deploys to AWS from one SAM template with one command in CloudShell, and should fit in the free allowance.</p>
+                <p class="note">The demo runs in your browser with made-up data. The repo has two full versions: one for Cloudflare Workers on the free plan, and one for AWS from a single SAM template.</p>
                 <a class="live" href="uptime-watch/">Try the demo</a>
-                <div class="chips"><span>Python</span><span>AWS SAM</span><span>DynamoDB</span><span>SES</span><span>SVG charts</span></div>
+                <div class="chips"><span>Python</span><span>TypeScript</span><span>AWS SAM</span><span>Cloudflare D1</span><span>DynamoDB</span><span>SES</span><span>SVG charts</span></div>
               </div>
               <div class="shot"><img src="assets/uptime-watch.jpg" alt="Uptime Watch: a status page during an outage with uptime numbers, daily bars and a response time chart" loading="lazy"></div>
             </div>

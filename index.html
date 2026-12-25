@@ -176,6 +176,8 @@ h2 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); letter-spacing: -.02em; line-heigh
 .card ul li::marker { color: var(--accent); }
 .card .live { display: inline-block; align-self: flex-start; margin-top: 18px; font: 600 .92rem var(--body); color: var(--accent-ink); background: var(--accent); padding: 9px 14px; border-radius: 3px; text-decoration: none; }
 .card .live:hover { background: var(--mustard); }
+.card .live.alt { background: transparent; color: var(--ink); border: 1px solid var(--line); margin-left: 6px; }
+.card .live.alt:hover { background: var(--raised); }
 .chips { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: auto; padding-top: 20px; }
 .chips span { font: .76rem var(--mono); color: var(--faint); }
 .chips span + span::before { content: "/ "; color: var(--line-2); margin-left: -8px; }
@@ -427,9 +429,9 @@ footer a { text-decoration: none; } footer a:hover { color: var(--accent); }
                   <div><small>What I made</small><span>A list of everything that expires, with reminder schedules that fit each kind of thing: a permesso reminds you 90, 60, 30 and 7 days before, a free trial 7 days and 1 day before. No account, just a private link.</span></div>
                   <div class="res"><small>What it does</small><span>One email a day at most with everything that's due, a calendar feed for your phone, and a 'Renewed it' button that starts the reminders again.</span></div>
                 </div>
-                <div class="kpi"><span>Lambda + DynamoDB</span><span>EventBridge Scheduler</span><span>SES email</span><span>15 tests</span></div>
-                <p class="note">The demo runs in your browser with made-up data. The repo has two full versions: one for Cloudflare Workers on the free plan, and one for AWS from a single SAM template.</p>
-                <a class="live" href="renewals/">Try the demo</a>
+                <div class="kpi"><span>Cloudflare Workers + D1</span><span>Daily cron job</span><span>Calendar feed</span><span>30 tests</span></div>
+                <p class="note">The live version runs on Cloudflare Workers' free plan. The demo runs in your browser with made-up data. The repo also has a version for AWS, from a single SAM template.</p>
+                <a class="live" href="https://renewals.m-fahadasadshaikh.workers.dev" target="_blank" rel="noopener">Use it live</a> <a class="live alt" href="renewals/">Try the demo</a>
                 <div class="chips"><span>Python</span><span>TypeScript</span><span>AWS SAM</span><span>Cloudflare D1</span><span>DynamoDB</span><span>SES</span><span>iCalendar</span></div>
               </div>
               <div class="shot"><img src="assets/renewals.jpg" alt="Renewals: a list of things that expire, with days left and the next reminder date" loading="lazy"></div>
@@ -447,9 +449,9 @@ footer a { text-decoration: none; } footer a:hover { color: var(--accent); }
                   <div><small>What I made</small><span>A QR code on the door. People take a number on their own phone and wait wherever they like; the page shows how many are ahead and an estimate that learns how long each person really takes. The counter gets one big Next button, a TV view and a printable poster.</span></div>
                   <div class="res"><small>What it does</small><span>No app and no sign-up for customers. Numbers come from an atomic counter, so two phones never get the same one, and a double tap on Next can't skip anyone.</span></div>
                 </div>
-                <div class="kpi"><span>Lambda + API Gateway</span><span>DynamoDB TTL</span><span>QR poster + TV view</span><span>11 tests</span></div>
-                <p class="note">The demo runs in your browser with made-up data. The repo has two full versions: one for Cloudflare Workers on the free plan, and one for AWS from a single SAM template.</p>
-                <a class="live" href="queue-ticket/">Try the demo</a>
+                <div class="kpi"><span>Cloudflare Workers + D1</span><span>No double numbers</span><span>QR poster + TV view</span><span>23 tests</span></div>
+                <p class="note">The live version runs on Cloudflare Workers' free plan. The demo runs in your browser with made-up data. The repo also has a version for AWS, from a single SAM template.</p>
+                <a class="live" href="https://queue-ticket.m-fahadasadshaikh.workers.dev" target="_blank" rel="noopener">Use it live</a> <a class="live alt" href="queue-ticket/">Try the demo</a>
                 <div class="chips"><span>Python</span><span>TypeScript</span><span>AWS SAM</span><span>Cloudflare D1</span><span>DynamoDB</span><span>Vanilla JS</span></div>
               </div>
               <div class="shot"><img src="assets/queue-ticket.jpg" alt="Queue Ticket: the counter view with the number being served and the people waiting" loading="lazy"></div>
@@ -467,9 +469,9 @@ footer a { text-decoration: none; } footer a:hover { color: var(--accent); }
                   <div><small>What I made</small><span>A local board for that day: post the half lasagne or the bakery's leftover bread, neighbours within 1 to 5 km take a portion and get the pickup details. Addresses stay hidden until someone commits, photos are checked by Amazon Rekognition, and posts vanish when the food would.</span></div>
                   <div class="res"><small>What it does</small><span>Portions are claimed in a DynamoDB transaction, so two people can't take the last one. 'Near me' is a geohash index, no geo database needed.</span></div>
                 </div>
-                <div class="kpi"><span>Lambda + DynamoDB</span><span>S3 presigned uploads</span><span>Rekognition moderation</span><span>20 tests</span></div>
-                <p class="note">The demo runs in your browser with made-up data. The repo has two full versions: one for Cloudflare Workers on the free plan, and one for AWS from a single SAM template.</p>
-                <a class="live" href="food-share/">Try the demo</a>
+                <div class="kpi"><span>Cloudflare Workers + D1</span><span>Photos in KV</span><span>Geohash search</span><span>39 tests</span></div>
+                <p class="note">The live version runs on Cloudflare Workers' free plan. The demo runs in your browser with made-up data. The repo also has a version for AWS, from a single SAM template.</p>
+                <a class="live" href="https://food-share.m-fahadasadshaikh.workers.dev" target="_blank" rel="noopener">Use it live</a> <a class="live alt" href="food-share/">Try the demo</a>
                 <div class="chips"><span>Python</span><span>TypeScript</span><span>AWS SAM</span><span>Cloudflare D1</span><span>DynamoDB</span><span>S3</span><span>Rekognition</span></div>
               </div>
               <div class="shot"><img src="assets/food-share.jpg" alt="Food Share: food posts near Ancona with distance, portions left and pickup time" loading="lazy"></div>
@@ -487,9 +489,9 @@ footer a { text-decoration: none; } footer a:hover { color: var(--accent); }
                   <div><small>What I made</small><span>A checker that runs every 5 minutes, emails the owner when a site stops answering twice in a row and again when it's back, and gives every site a shareable status page with uptime, daily bars and response times.</span></div>
                   <div class="res"><small>What it does</small><span>It can't be pointed at private networks: checks refuse private and metadata addresses. On the free Cloudflare plan it watches up to 30 sites every 5 minutes.</span></div>
                 </div>
-                <div class="kpi"><span>EventBridge every 5 min</span><span>SSRF guard</span><span>SES alerts</span><span>23 tests</span></div>
-                <p class="note">The demo runs in your browser with made-up data. The repo has two full versions: one for Cloudflare Workers on the free plan, and one for AWS from a single SAM template.</p>
-                <a class="live" href="uptime-watch/">Try the demo</a>
+                <div class="kpi"><span>Checks every 5 min</span><span>SSRF guard</span><span>Public status pages</span><span>45 tests</span></div>
+                <p class="note">The live version runs on Cloudflare Workers' free plan. The demo runs in your browser with made-up data. The repo also has a version for AWS, from a single SAM template.</p>
+                <a class="live" href="https://uptime-watch.m-fahadasadshaikh.workers.dev" target="_blank" rel="noopener">Use it live</a> <a class="live alt" href="uptime-watch/">Try the demo</a>
                 <div class="chips"><span>Python</span><span>TypeScript</span><span>AWS SAM</span><span>Cloudflare D1</span><span>DynamoDB</span><span>SES</span><span>SVG charts</span></div>
               </div>
               <div class="shot"><img src="assets/uptime-watch.jpg" alt="Uptime Watch: a status page during an outage with uptime numbers, daily bars and a response time chart" loading="lazy"></div>
